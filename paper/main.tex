@@ -599,17 +599,15 @@ c_q(\varnothing):=\bot.
 \label{eq:theory-canonicalizer}
 \end{equation}
 
-Question dependence is restricted to a frozen, jointly measurable public
-metadata projection $u:\mathcal Q\to\mathcal U$, with a globally finite
-vocabulary for quantity kind, dimension, canonical unit, bare-number and
-missing-unit rules, and percentage--ratio scale. Set
-$c_q=\bar c_{u(q)}$. The projection is fixed by preregistered deterministic
-extraction or locked reference-blind annotation before reference access.
-Neither map may inspect hidden reference fields, execute task formulas,
-or select target-specific precision, exponent bounds, or plausibility
-ranges. Explicit task-rounding directives belong to the reference
-function before canonicalization. These restrictions prevent the
-question-dependent evaluator from acting as an answer oracle.
+Let $u:\mathcal Q\to\mathcal U$ be the frozen measurable projection onto
+the finite vocabulary of public target metadata. For each $u\in\mathcal U$,
+let $\bar c_u:\widehat{\mathcal Y}_{\varnothing}\to\mathcal Z_\bot$ be the registered
+canonicalizer for that metadata value; set $c_q=\bar c_{u(q)}$.
+Preregistered extraction or reference-blind annotation fixes $u$ before
+reference access. Neither map may inspect hidden reference fields, execute
+task formulas, or select item-specific precision, exponent bounds, or
+plausibility ranges. Task-specific rounding is part of the reference
+function, not the canonicalizer.
 
 The canonicalizer parses one unambiguous answer field and applies the
 registered exact unit and scale conversions. The accounting seal fixes a
@@ -1311,9 +1309,10 @@ uncertainty instead requires a correspondingly target-dependent response
 kernel, or a declared latent-state kernel with its joint task law; the
 conditional independence and common entropy above need not hold there.
 
-Private policy randomization is represented inside the action kernels. Budget admissibility requires the registered cumulative resource vector through $T_\pi$, including terminal operations, to satisfy $B$. The task law, policy kernels, and environment kernels induce the
-policy-specific law $P^\pi$ by the Ionescu--Tulcea construction
-\citep[Chapter~8]{kallenberg2021foundations}. Stage-specific action, observation, and history spaces may be represented by their standard-Borel disjoint unions. This kernel formulation is what ``nonanticipating end-to-end policy'' means below.
+The task law and registered policy and response kernels induce $P^\pi$
+by the Ionescu--Tulcea construction \citep[Chapter~8]{kallenberg2021foundations}.
+Action kernels include private randomization, and admissibility charges
+cumulative resources through termination against $B$.
 
 An explicit terminal-reserve convention chooses a solving allowance $B_{\mathrm{solve}}$ and a reserve $b_{\mathrm{term}}$ for the registered terminal path before defining the policy families, with declared total $B=B_{\mathrm{solve}}+b_{\mathrm{term}}$ (componentwise for a resource vector). The solving allowance is not the total budget; all charged terminal operations must also be accounted for.
 
@@ -1377,13 +1376,9 @@ L_{s,B}^{\tau}(\rho).
 
 The scored probability is the total mass assigned to every raw output accepted by the evaluator, not the mass assigned to one canonical string. With non-singleton or overlapping accepted sets, $A_{s,B}^{\tau}$ is not generally Shannon conditional entropy, predictive $\mathcal V$-entropy, or a strictly proper score for the full target distribution. In particular, no common-history Shannon-plus-KL decomposition is assumed. It is a restricted, evaluator-aligned set-log functional.
 
-Both $\pi$ and $\rho$ are complete policies with registered
-history-dependent action and stopping rules. Either may randomize
-during interaction. Their distinction is the terminal object: a
-decision policy produces one output, whereas a predictive policy
-reports a distribution over outputs. The rules are registered before
-execution; their realized actions and probability reports depend on
-the history actually encountered.
+Both policy families register the full interaction and stopping rules.
+Decision policies return an output; predictive policies report an output
+distribution.
 
 Throughout, ``budget-preserving'' means that the source policy and its terminal wrapper jointly satisfy $B$. The registered manifest may use the reserve convention above or assign the registered terminal operations zero incremental cost. A reserve provides accounting headroom, but does not itself establish family membership, law-preserving closure, or that every terminal path required by the stated closures fits the reserve; inherited or composed terminal operations must also be counted. If a source policy can exhaust $B$ and the wrapper has positive cost, same-$B$ closure fails. One could instead formulate a comparison from $B$ to $B+b_{\mathrm{wrap}}$, but the results below use the stated same-$B$ closure premise.
 
@@ -1402,7 +1397,9 @@ V_\rho(\cdot\mid H_\rho)
 \right),
 \end{equation}
 
-and then samples exactly from $V_\rho(\cdot\mid H_\rho)$ using a fresh terminal seed $\xi_{\mathrm{term}}\sim\operatorname{Unif}[0,1]$ independent of that tuple. Equivalently, under the preserved coupling,
+It then samples from $V_\rho(\cdot\mid H_\rho)$ using a fresh terminal seed
+$\xi_{\mathrm{term}}\sim\operatorname{Unif}[0,1]$ independent of that tuple.
+Writing $\mathcal L(X\mid W)$ for conditional law, the preserved coupling satisfies
 
 \begin{equation}
 \mathcal L\!\left(
@@ -1454,7 +1451,7 @@ V_{\pi,\delta}(C\mid H_\pi)
 for every measurable $C\subseteq\widehat{\mathcal Y}$. We say that the policy families are \emph{budget-preserving confidence-complete relative to $\nu$} if, for every $\pi$ and $\delta$, there is a predictor policy
 
 \begin{equation}
-C_\delta(\pi)\in\Pi_{s,B}^{\mathrm{pred}}
+\rho_{\pi,\delta}\in\Pi_{s,B}^{\mathrm{pred}}
 \end{equation}
 
 that first executes $\pi$'s complete preterminal interaction unchanged, preserves the joint $P^\pi$-law of
@@ -1463,10 +1460,10 @@ that first executes $\pi$'s complete preterminal interaction unchanged, preserve
 (Q,Y,H_\pi,\widehat Y_\pi),
 \end{equation}
 
-and then reports the kernel in Equation~\eqref{eq:open-confidence-completion}. Under its registered coupling, $H_{C_\delta(\pi)}$ consists of the preserved copy of $H_\pi$ together with its deterministic terminal extension; the displays identify that preserved copy with $H_\pi$. In particular,
+and then reports the kernel in Equation~\eqref{eq:open-confidence-completion}. Under its registered coupling, $H_{\rho_{\pi,\delta}}$ consists of the preserved copy of $H_\pi$ together with its deterministic terminal extension; the displays identify that preserved copy with $H_\pi$. In particular,
 
 \begin{equation}
-L_{s,B}^{\tau}\!\left(C_\delta(\pi)\right)
+L_{s,B}^{\tau}\!\left(\rho_{\pi,\delta}\right)
 =
 \mathbb E_{P^\pi}\!\left[
 -\log_2
@@ -1667,7 +1664,7 @@ $\delta\nu_{Q,\widehat Y_\pi}(\mathcal A_\tau(Q,Y))$.
 Law preservation therefore yields
 \begin{align}
 A_{s,B}^{\tau}
-&\leq L_{s,B}^{\tau}(C_\delta(\pi))\notag\\
+&\leq L_{s,B}^{\tau}(\rho_{\pi,\delta})\notag\\
 &\leq(1-e)[-\log_2(1-\delta)]
  +e[-\log_2\delta]+\mathbb E_{P^\pi}[G_{\tau,\pi}].
 \label{eq:fixed-decision-open-completion-loss}
@@ -2050,44 +2047,15 @@ inverse on $[0,1-1/K]$. Its global maximum is $\log_2K$, and the admissible
 weight $\delta=1-1/K$ gives the uniform canonical kernel.
 \end{proof}
 
-The finite construction resolves the continuous-singleton problem by
-assigning an atom to each canonical representative. Uniformity is a
-chosen terminal wrapper, not an assumption about an LLM's native answers.
-The construction applies also to $K=2$, when the fallback penalty is zero;
-$K=1$ is excluded. Finiteness and the registered renderer supply the
-modulus; law preservation, same-budget implementation, and closure for
-every $0<\delta<1$ remain separate premises. The manifest must report the
-$K$ from Equation~\eqref{eq:theory-canonical-alphabet-size}, its fallback
-penalty, and $\Psi_K$ before claiming quantitative instantiation. Finer
-precision or wider range can weaken the resulting bound.
+The finite renderer supplies atoms over numerical labels, not accepted
+derivations. The stated budget and law-preserving closure premises still
+apply. Quantitative instantiation requires the registered alphabet size
+in Equation~\eqref{eq:theory-canonical-alphabet-size} and its corresponding
+$\Psi_K$.
 
-Apply the same conditional cross-entropy identity policy by policy to
-any finite target $J$ and terminal report $v_\rho$ on its alphabet in a
-declared policy-induced experiment:
-\begin{equation}
-\begin{split}
-\mathbb E_{P^\rho}[-\log_2v_\rho(J\mid H_\rho)]
-={}&H_{P^\rho}(J\mid H_\rho)\\
-&+\mathbb E_{P^\rho}\!\left[
-D_{\mathrm{KL}}\!\left(
-P^\rho_{J\mid H_\rho}\,\middle\|\,v_\rho(\cdot\mid H_\rho)
-\right)\right].
-\end{split}
-\label{eq:policywise-entropy-kl}
-\end{equation}
-As in Equation~\eqref{eq:v-cross-entropy-decomposition}, the identity
-includes extended values. For any fixed finite task-derived target $J=j(Q,Y)$ under
-Equation~\eqref{eq:observed-history-response-kernel}, the entropy term is
-$H_P(J\mid Q)$ for every policy and can be pulled outside the family
-infimum, even though the transcript laws differ. In a broader experiment
-with hidden-source-revealing observations and correspondingly extended
-response kernels, entropy may instead depend on the policy; an infimum
-of these sums then cannot generally be separated into two infima.
-No common-entropy claim is made for an arbitrary policy-specific $J$.
+Since $Q$ is in every $H_\rho$ and determines $Z$, the conditional law of
+$Z$ given $H_\rho$ is $\delta_Z$. The conditional cross-entropy identity then yields
 
-Because every $H_\rho$ contains $Q$ and $Z$ is determined by $Q$, its
-conditional law is $\delta_Z$ and its conditional entropy is zero.
-Equation~\eqref{eq:policywise-entropy-kl} therefore gives
 
 \begin{align}
 \mathbb E_{P^\rho}\!\left[
@@ -2115,12 +2083,10 @@ D_{\mathrm{KL}}\!\left(
 \label{eq:canonical-accessibility-gap}
 \end{align}
 
-This is an infimum of policy-specific KL approximation risks.  It is not a
-single Shannon-plus-KL or predictive-$\mathcal V$ decomposition under a common
-transcript law.
+Thus the infimum is over policy-specific KL risks, not under a common
+transcript law. Every implemented $\pi_{\mathrm{impl}}\in\Pi_{s,B}^{\mathrm{dec}}$
+provides an upper bound:
 
-The relations are family-level converses, not empirical estimators.  For any
-implemented $\pi_{\mathrm{impl}}\in\Pi_{s,B}^{\mathrm{dec}}$,
 
 \begin{equation}
 R_{s,B}^{\star,\mathrm{can}}
@@ -2131,12 +2097,9 @@ P^{\pi_{\mathrm{impl}}}\!\left\{
 \label{eq:implemented-risk-upper-bounds-optimum}
 \end{equation}
 
-Consequently, positive error by a tested policy cannot establish a
-positive family optimum or an accessibility lower bound. Selective
-improvement after relevant support is introduced can be circumstantial
-evidence for an accessibility explanation, subject to the scope in
-Section~\ref{subsec:identification-pilot}; it does not supply the premise
-$A_{s,B}^{\mathrm{can}}\geq c$.
+Positive error by a tested policy does not lower-bound the family optimum
+or establish $A_{s,B}^{\mathrm{can}}\geq c$; see
+Section~\ref{subsec:identification-pilot}.
 
 \subsection{An Idealized Model of Procedural Reuse}
 \label{subsec:verified-procedural-growth}
@@ -2192,9 +2155,9 @@ canonicalization. The decomposition must satisfy
 \quad\text{almost surely}.
 \label{eq:reuse-solution-stage-equivalence}
 \end{equation}
-Thus every retained dependency is covered by a stage contract. A
-discarded intermediate attempt is not itself an $E_{i,t}$ failure when
-the stage completes a valid repair before commitment.
+A repaired attempt discarded before commitment does not invalidate a stage.
+An invalid retained dependency precludes full-solution credit even when
+the final numerical answer is correct.
 
 Equation~\eqref{eq:reuse-solution-stage-equivalence} is a substantive
 interface requirement, not a consequence of listing the architecture's
@@ -2209,8 +2172,8 @@ changing decompositions.
 Write $P_t$ for the complete law induced by the specified controller,
 store, and interaction environment. Let $\mathcal H_{i-1,t}$ be its
 history before the stage-$i$ route is chosen, including $Q$. On a valid
-prefix, let $A_{i,t}\in\{0,1\}$ indicate use of the admitted-procedure
-route; $A_{i,t}=0$ invokes the registered baseline fallback. Routing
+prefix, let $M_{i,t}\in\{0,1\}$ indicate use of the admitted-procedure
+route; $M_{i,t}=0$ invokes the registered baseline fallback. Routing
 occurs before stage execution using the observed history and permitted
 applicability checks. It does not require detecting an incorrect
 baseline answer before selecting stored support. Any bounded repair
@@ -2235,7 +2198,7 @@ an applicable object, supplies valid semantic bindings, respects its
 dependencies, and executes it correctly. Its final stage output is
 therefore valid:
 \begin{equation}
-P_t(E_{i,t}\mid\mathcal H_{i-1,t},A_{i,t}=1)=1
+P_t(E_{i,t}\mid\mathcal H_{i-1,t},M_{i,t}=1)=1
 \quad\text{on }C_{i-1,t}.
 \label{eq:reuse-supported-soundness}
 \end{equation}
@@ -2244,7 +2207,7 @@ P_t(E_{i,t}\mid\mathcal H_{i-1,t},A_{i,t}=1)=1
 There are measurable functions $p_i:\mathcal Q\to[0,1]$, common to all
 store versions, such that
 \begin{equation}
-P_t(E_{i,t}\mid\mathcal H_{i-1,t},A_{i,t}=0)=p_i(Q)
+P_t(E_{i,t}\mid\mathcal H_{i-1,t},M_{i,t}=0)=p_i(Q)
 \quad\text{on }C_{i-1,t}.
 \label{eq:reuse-stable-fallback}
 \end{equation}
@@ -2259,7 +2222,7 @@ name or type does not establish this condition.
 \item \textbf{Monotone useful coverage.}
 There are measurable $a_{i,t}:\mathcal Q\to[0,1]$ such that
 \begin{equation}
-P_t(A_{i,t}=1\mid\mathcal H_{i-1,t})=a_{i,t}(Q)
+P_t(M_{i,t}=1\mid\mathcal H_{i-1,t})=a_{i,t}(Q)
 \quad\text{on }C_{i-1,t},
 \qquad
 a_{i,t+1}(q)\geq a_{i,t}(q)
@@ -2279,28 +2242,17 @@ preserved fallback and continuation by adding uncharged work.
 
 \end{enumerate}
 
-The conditional displays are kernel requirements on registered valid
-interfaces. Conditional behavior for a route assigned probability zero
-can be specified by its registered stage kernel without conditioning on
-a positive-probability event. Likewise, kernels may be defined at valid
-interfaces that a particular controller never reaches. The derivation below
-uses recursions and does not divide by a zero prefix probability.
-Conditioning on a valid prefix in the analysis does not give the
-controller a runtime oracle for whether that prefix is valid.
-
-The history conditions in
-Equations~\eqref{eq:reuse-stable-fallback}--\eqref{eq:reuse-monotone-coverage}
-are stronger than comparing unconditional stage success rates from two
-logs. They prevent a change in the mixture of histories or fallback
-inputs from being hidden inside a supposedly unchanged $p_i(q)$.
-No independence of stage errors is separately assumed.
+The registered kernels specify behavior on valid interfaces, including
+unused routes. Conditioning on a valid prefix supplies no runtime oracle.
+The history-wise conditions exclude changes hidden by averaging over
+different prefixes; no independence of stage errors is required.
 
 \paragraph{Stage reliability and full-solution accuracy.}
 
 Soundness of active stores follows by induction from the initial-store
 and admission assumptions. Correct supported use then gives a valid
 stage output on the supported route. Conditional total probability over
-$A_{i,t}$ gives stage reliability
+$M_{i,t}$ gives stage reliability
 \begin{equation}
 s_{i,t}(q):=p_i(q)+a_{i,t}(q)\bigl(1-p_i(q)\bigr).
 \label{eq:reuse-stage-reliability}
@@ -2412,7 +2364,7 @@ The product and gain calculations also apply when the supported route
 has a registered measurable success kernel $w_i:\mathcal Q\to[0,1]$
 instead of certainty:
 \[
-P_t(E_{i,t}\mid\mathcal H_{i-1,t},A_{i,t}=1)=w_i(Q)
+P_t(E_{i,t}\mid\mathcal H_{i-1,t},M_{i,t}=1)=w_i(Q)
 \quad\text{on }C_{i-1,t}.
 \]
 This replaces the perfect-supported-route premise; the valid interfaces,
@@ -2535,142 +2487,53 @@ J(\sigma):=\sum_{t=1}^{T}n_t
 Linearity of expectation suffices; no independence across these uses is
 needed. Equal final accuracy does not determine $J(\sigma)$.
 
-For a counterexample to immediate-gain greedy admission, let half the
-questions have two fallible stages with baseline success $0.5$ each.
-Motifs $A$ and $B$ fully cover the respective stages and raise each
-supported success probability to $0.9$. The other half have one fallible
-stage with baseline success $0.65$, raised to $0.9$ by motif $C$.
-All other stages succeed surely, so both question types fit one common
-decomposition. Assume equal admission costs and durations, no changes
-to the specified kernels, and 100 future questions after each admission.
-Baseline accuracy is $0.45$. Alone, $A$ or $B$ adds $0.10$, whereas
-$C$ adds $0.125$, so greedy admission chooses $C$ first.
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Order & After 1 & After 2 & After 3 & Expected correct / 300\\
-\midrule
-$C,A,B$ & $0.575$ & $0.675$ & $0.855$ & $210.5$\\
-$A,B,C$ & $0.550$ & $0.730$ & $0.855$ & $213.5$\\
-\bottomrule
-\end{tabular}
-\caption{Illustrative admission paths with the same endpoint accuracy.
-Every entry follows from the specified conditional stage model.}
-\label{tab:reuse-admission-order-example}
-\end{table}
-Interchanging $A$ and $B$ gives the same respective totals. Both greedy
-tie-breakings after $C$ therefore yield fewer expected correct solutions
-than admitting $A,B$ first. This establishes that immediate-gain greedy
-admission is not generally optimal for cumulative accuracy, even with
-equal costs. The example is not an estimate from FormulaReasoning.
-General adaptive order dependence is treated in
-Section~\ref{subsec:adaptive-path-dependence}; cumulative gains and costs
-meet in Equation~\eqref{eq:order-cumulative-net-value}.
+Immediate-gain greedy admission need not maximize $J$. Consider equally
+likely task types with stage reliabilities $(0.5,0.5)$ and $(0.65,1)$.
+Motifs $A,B$ separately raise the first type's stage reliabilities to
+$0.9$, while $C$ raises the second type's fallible stage to $0.9$. With
+equal costs and durations and 100 questions per admission, the initial
+gains of $A,B,C$ are $0.10,0.10,0.125$. Greedy therefore starts with $C$;
+either tie-breaking yields $210.5$ expected correct solutions, against
+$213.5$ for $A,B,C$, with identical endpoint accuracy. This is a model
+example, not a FormulaReasoning estimate. See
+Section~\ref{subsec:adaptive-path-dependence} for adaptive order dependence
+and Equation~\eqref{eq:order-cumulative-net-value} for resource accounting.
 
-\subsubsection{The induced solution-distribution log-loss interpretation}
+\paragraph{Induced full-solution log loss.}
 \label{subsubsec:reuse-log-loss}
-
-Let $\mathsf K_t^{\mathrm{sol}}(do\mid q)$ be the output kernel induced by the complete
-implemented controller under store $M_t$, after integrating over its
-internal interaction and randomization. This kernel describes the
-distribution of complete submitted solution records. It need not be a
-probability report produced by that controller.
-
-For deterministic FormulaReasoning targets,
-\[
-S_t^{\mathrm{sol}}(q)
-=\mathsf K_t^{\mathrm{sol}}\!\left(\mathcal A^{\mathrm{sol}}
-(q,f_{\mathrm{FR}}(q))\mid q\right).
-\]
-Define its accepted-solution log loss by
+Under the stage model, the implemented controller's induced success
+probability gives
 \begin{equation}
 \mathcal L_t^{\mathrm{sol}}
-:=
-\mathbb E_Q[-\log_2 S_t^{\mathrm{sol}}(Q)]
-\in[0,\infty].
+:=\mathbb E_Q[-\log_2 S_t^{\mathrm{sol}}(Q)]
+=\mathbb E_Q\!\left[\sum_i-\log_2 s_{i,t}(Q)\right].
 \label{eq:reuse-induced-log-loss}
 \end{equation}
-This scores total probability of all accepted complete solutions; it
-does not select one reference derivation as the unique correct string.
-
-Under the stage model, taking the negative logarithm of
-Equation~\eqref{eq:reuse-success-product} gives
+This loss is nonincreasing under pointwise success improvement, with
+$-\log_2 0=+\infty$; the decrease is strict if the initial loss is finite
+and success increases on a set of positive probability. Let
+$v_t(\cdot\mid q)$ be the distribution of the submitted record's canonical
+answer after mapping invalid records to $\bot$. For the deterministic
+true label $Z\ne\bot$ almost surely, $v_t(Z\mid Q)=S_t^{\mathrm{sol}}(Q)$, hence
 \begin{equation}
 \mathcal L_t^{\mathrm{sol}}
-=\mathbb E_Q\!\left[\sum_{i=1}^{m}-\log_2s_{i,t}(Q)\right],
-\qquad
-\mathcal L_{t+1}^{\mathrm{sol}}\leq\mathcal L_t^{\mathrm{sol}}.
-\label{eq:reuse-log-loss-monotonicity}
-\end{equation}
-These relations hold in the extended reals, including $+\infty$ when a
-factor is zero. Pointwise success is nondecreasing, so its negative
-logarithm is nonincreasing and expectation preserves the order. If
-$\mathcal L_t^{\mathrm{sol}}<\infty$ and success increases on a set of
-positive probability, the integrable loss difference is nonnegative
-everywhere and positive on that set; the expected log-loss decrease is
-then strict.
-
-An analytical pushforward expresses this loss in KL notation. Define
-\begin{equation}
-\begin{aligned}
-\chi_q(o)&:=
-\begin{cases}
-c_q(\operatorname{ans}(o)),&\operatorname{Valid}(q,o)=1,\\
-\bot,&\operatorname{Valid}(q,o)=0,
-\end{cases}\\
-v_t(z\mid q)&:=\mathsf K_t^{\mathrm{sol}}(\chi_q^{-1}(\{z\})\mid q).
-\end{aligned}
-\label{eq:reuse-validity-pushforward}
-\end{equation}
-Measurability of validity, answer extraction, and canonicalization makes
-this a measurable evaluation map and $v_t$ a probability kernel. For
-$P_Q$-almost every $q$, the true label
-$z(q):=c_q(f_{\mathrm{FR}}(q))$ is different from $\bot$, and
-\[
-\chi_q(o)=z(q)
-\quad\Longleftrightarrow\quad
-o\in\mathcal A^{\mathrm{sol}}(q,f_{\mathrm{FR}}(q)).
-\]
-Thus $v_t(z(q)\mid q)=S_t^{\mathrm{sol}}(q)$. Applying the same
-conditional cross-entropy identity to the deterministic target $z(Q)$
-under this implemented-controller law gives
-\begin{equation}
-\mathcal L_t^{\mathrm{sol}}
-=\mathbb E_Q\!\left[
-D_{\mathrm{KL}}\!\left(
-\delta_{c_Q(f_{\mathrm{FR}}(Q))}
-\,\middle\|\,v_t(\cdot\mid Q)\right)\right].
+=\mathbb E_Q D_{\mathrm{KL}}\!\left(\delta_Z\,\middle\|\,v_t(\cdot\mid Q)\right).
 \label{eq:reuse-log-loss-kl}
 \end{equation}
+This induced distribution need not be reportable or computable within
+$B$ and is not the predictive-family optimum. Average log loss does not
+order average accuracy, and full-solution accuracy does not order
+numerical accuracy across releases.
 
-The validity map $\chi_q$ is analytical and can require substantive
-mathematical checking. Neither it nor $v_t$ is assumed computable within
-$B$ or reported by the solver. Accordingly,
-$\mathcal L_t^{\mathrm{sol}}$ is not identified with the predictive-family
-optimum $A_{s,B}^{\mathrm{can}}$. A full-solution completion would need
-its own fallback over accepted derivations and law- and budget-preserving
-closure; numerical representatives alone do not supply them.
-
-Pointwise success improvement proves both the accuracy and log-loss
-comparisons. Average log loss alone does not generally order average
-accuracy. Full-solution improvement also need not improve answer-only
-accuracy, since numerical successes produced by invalid derivations can
-be lost. The experiment therefore retains both endpoints.
 
 \subsection{Restricted Risk for Versioned Systems}
 \label{subsec:restricted-risk}
 
-Real releases can change more than the useful coverage isolated above.
-We therefore define whole-system risk and its family-optimum accounting
-without assuming that successive releases improve. This separates a
-specified performance comparison from the architectural record of what
-support was available and used.
-
-The operational comparison fixes a common evaluation law $P_{Q,Y}$,
-the registered canonicalizer, and the terminal solution-record space
-$\mathcal O$ defined above. The canonical numerical loss is
+Real revisions need not satisfy the stage model's preservation assumptions.
+We distinguish implemented risk, family-optimal risk, and their
+difference, the realization gap. Fix the common task law $P_{Q,Y}$,
+registered canonicalizer, and terminal record space $\mathcal O$.
+Canonical loss is
 \begin{equation}
 \ell^{\mathrm{can}}(q,y,o)
 :=
@@ -2686,37 +2549,22 @@ Pointwise, $\ell^{\mathrm{can}}\leq\ell^{\mathrm{sol}}$. The same
 inequality holds between their risks for one policy, but it does not
 order their changes between two policies.
 
-Terminal actions mapped to $\bot$ fail both endpoints. The theoretical
-policies terminate with records almost surely; empirical nonlaunch or
-catastrophic incompleteness without a record supplies no fabricated
-policy output. Empirical inclusion rules are fixed prospectively;
-Section~\ref{subsec:pilot-outcomes} specifies them for the pilot.
+Terminal actions mapped to $\bot$ fail both endpoints. Empirical treatment
+of noncompletion is specified in Section~\ref{subsec:pilot-outcomes}.
 
-For release $S_t$ and execution regime $\gamma$, fix the realized state
-$s_t$, budget $B_{t,\gamma}$, and interaction environment
-$\mathsf E_{t,\gamma}$. Development uses $B_t$; the confirmatory
-comparison of $S_0,S_D$ uses $B_{\mathrm{eval}}$. Environments retain
-any branch-, call-, or time-specific kernels; one common
-$\mathsf E_{\mathrm{eval}}$ denotes a separately standardized estimand.
-This indexing does not assume empirical knowledge or stability of an
-opaque provider's kernels.
-
+For release $S_t$ in execution regime $\gamma$, retain the realized
+state $s_t$, budget $B_{t,\gamma}$, and environment $\mathsf E_{t,\gamma}$.
+Write $\mathsf E_{\mathrm{eval}}$ for a separately standardized environment.
 Let
 \begin{equation}
 \Pi_{t,\gamma}^{\mathrm{dec}}
 :=
 \Pi_{s_t,B_{t,\gamma},\mathsf E_{t,\gamma},P_{Q,Y}}^{\mathrm{dec}}
 \end{equation}
-be the registered nonempty family of admissible end-to-end decision
-policies. The branch- and phase-specific execution manifest is part
-of the regime. Every action and terminal operation is charged.
-Each $\pi$ induces its own history $H_{t,\gamma,\pi}$, terminal record
-$O_{t,\gamma,\pi}$, and law $P_{t,\gamma}^{\pi}$, with
-\[
-\left(P_{t,\gamma}^{\pi}\right)_{Q,Y}=P_{Q,Y}.
-\]
-The terminal record is measurable from that policy's complete history.
-Histories and their distributions need not be common across policies.
+be the registered nonempty family. The policy construction of
+Section~\ref{subsubsec:acceptance-set-accessibility} gives each $\pi$ its own law
+$P_{t,\gamma}^{\pi}$ and terminal record $O_{t,\gamma,\pi}$, with common
+marginal $P_{Q,Y}$.
 
 Define
 \begin{align}
@@ -2779,41 +2627,15 @@ environment or an identifying design. If task laws, budgets, or
 endpoint definitions change, separately indexed arithmetic identities
 still hold, but they no longer compare the same evaluation problem.
 
-The reuse model in Section~\ref{subsec:verified-procedural-growth} supplies a different
-claim: its local assumptions directly order the full-solution risks of
-the specified implemented controllers. It does not obtain that ordering
-by decomposing or estimating a family optimum. Conversely, improving a
-family optimum does not ensure that an implementation realizes the
-improvement. Retrieval interference, incorrect binding, or a harmful
-revision can increase its realization gap.
-
-The empirical summaries below concern realized records. They do not
-separate implementation risk, family-optimal risk, or the realization
-gap in Equation~\eqref{eq:versioned-risk-accounting}.
+Under its preservation assumptions, the stage model directly orders
+implemented full-solution risks. In general, the realization gap can
+increase even as the family optimum improves. The empirical trajectory
+does not identify the optimum and gap separately.
 
 \subsection{Prospective Development-Trajectory Estimands}
 \label{subsec:adaptive-estimands}
 
-We next distinguish summaries of a recorded development path from
-population targets under declared task and execution laws. This provides
-an evaluation language without treating procedural-use evidence as an
-identified performance effect.
-
-Fix arbitrary positive integers $D$ and $H$, denoting the registered number
-of development episodes and terminal questions. The design has an isolated
-frozen-$S_0$ shadow, exposed-item replays, and an endpoint comparison of
-$S_0$ with $S_D$. The equations below define its descriptive summaries and
-conditional population targets; they do not depend on $D=8$ or $H=4$.
-There are $2D$ planned first-contact cells and $D+2H$ planned confirmatory
-records ($D$ final-development and $2H$ terminal), before accounting for
-nonlaunch or other noncompletion.
-Section~\ref{sec:pilot-design} specifies that concrete pilot instantiation.
-Its execution, disclosure, and abort gates are given in
-Sections~\ref{subsec:pilot-development-episode}
-and~\ref{subsec:execution-confirmatory}. Other sizes require their own
-prospectively registered operational rules; the pilot sections do not
-supply an arbitrary-size protocol. No registered gate is relaxed by
-taking a statistical summary.
+Let $D,H$ be positive integers giving the registered development and terminal panel sizes. The design pairs adaptive first contacts with an isolated frozen-$S_0$ shadow, replays exposed items, and compares $S_0$ with $S_D$ on the terminal panel. It plans $2D$ first-contact cells and $D+2H$ confirmatory records. Section~\ref{sec:pilot-design} instantiates the design; Sections~\ref{subsec:pilot-development-episode} and~\ref{subsec:execution-confirmatory} specify its gates. Other panel sizes require their own registered protocol.
 
 Every denominator below contains only launched, analysis-valid,
 target-loss-eligible cells with sealed terminal actions. A sealed
@@ -2862,12 +2684,7 @@ Equation~\eqref{eq:versioned-canonical-loss}, define
 \label{eq:prequential-paired-contrast}
 \end{align}
 
-A positive paired contrast means lower realized adaptive loss on the
-included pairs. It equals the difference of branch means when both
-branches have the same included set, in particular when all $D$ pairs
-are included. With unequal denominators, that equality need not hold.
-The outcome matrix, paired transitions, dispositions, and resources
-accompany the means.
+Positive contrasts favor the adaptive branch. The paired contrast equals the difference of branch means on identical included sets. Report the outcome matrix, transitions, dispositions, and resources.
 
 Let $\mathcal T_{\mathrm{pair},2{:}D}^{\mathrm{valid}}
 :=\mathcal T_{\mathrm{pair}}^{\mathrm{valid}}
@@ -2888,19 +2705,9 @@ When nonempty, report
 \label{eq:prequential-paired-contrast-2-D}
 \end{equation}
 
-These are descriptive contrasts, released only after the required
-sealing point. At $t=1$ both branches run $S_0$; that pair is reported
-separately as duplicate same-release executions. Pairing holds item
-identity fixed but does not identify an adaptation effect: releases are
-history-dependent, not randomized, and provider responses may vary.
+Report the $t=1$ pair separately as duplicate executions of $S_0$. Release the descriptive summaries only after the registered seal. Item matching does not identify an adaptation effect under history-dependent releases and potentially differing execution kernels.
 
-The following population comparison requires a declared stream law,
-sampling from that law, and the specified conditional execution kernels.
-It concerns policies that launch, remain analysis-valid, and are eligible
-almost surely. Conditioning a complete-case pilot summary on realized
-inclusion does not establish these premises. An unconditional
-planned-cell estimand would additionally model launch and outcome or
-specify its own intention-to-treat coding rule.
+The population comparison requires a declared stream law, sampling and execution assumptions, and almost-sure launch, analysis validity, and eligibility. Complete-case filtering does not establish these premises. A planned-cell estimand requires a launch/outcome model or explicit intention-to-treat coding.
 
 For comparison, let $\mathcal F_{t-1}^{\mathrm{dev}}$ contain the complete record available before first exposure to $Q_t$, and require $S_{t-1}$ to be $\mathcal F_{t-1}^{\mathrm{dev}}$-measurable. Suppose that the latent pair $(Q_t,Y_t)\sim\mathcal P$ independently of $\mathcal F_{t-1}^{\mathrm{dev}}$; only $Q_t$, not the sealed target, is exposed to either branch. For branch $b\in\{\mathrm{shadow},\mathrm{adapt}\}$, episode $t$, and archived release $S$, let $\pi_{t,b}^{\mathrm{impl}}(S)$ denote the implemented end-to-end policy executed in the registered branch-specific environment, and let $P_{t,b}^{\pi(S)}$ be its induced law. Conditional on $\mathcal F_{t-1}^{\mathrm{dev}}$, fresh environment responses and policy randomization are assumed to follow the indexed kernels defining $P_{t,b}^{\pi(S)}$ and to depend on prior history only through the displayed release, branch, episode, and environment indices. Define
 
@@ -2949,18 +2756,9 @@ R_{\mathcal P,t}^{\mathrm{adapt},\mathrm{can}}(S_{t-1})
 \label{eq:population-online-adaptation-contrast}
 \end{equation}
 
-The expectation includes streams, API randomness, environments, and the
-specified distribution of revisions. Branch indices can be dropped only
-under a common execution kernel. The human-guided pilot does not specify
-this updater on all histories and does not identify this expectation.
+The expectation averages over streams, execution, and registered revision behavior. Branch indices remain unless the execution kernel is common. The pilot specifies neither an updater on all histories nor an identifying design for this expectation.
 
-After authorized adaptive feedback, an accepted change schedules one
-official replay under $(S_t,B_t)$; a no-change episode is structurally
-inapplicable. Replay and freeze permissions follow the prospectively
-registered protocol; Section~\ref{subsec:execution-confirmatory} gives
-the pilot's concrete gates. A replay on the exposed
-item records fit; an incorrect-to-correct pair is an observed transition,
-not evidence identifying its cause or recurrence.
+An accepted change schedules one official exposed-item replay under $(S_t,B_t)$; no change makes it inapplicable. The registered gates govern replay and freeze (Section~\ref{subsec:execution-confirmatory}). Replay tracks fit, not causal attribution or recurrence.
 
 If $\Delta_t^{\mathrm{acc}}$ denotes the accepted bundle of proposed changes, the realized transition is recorded as
 
@@ -2973,7 +2771,6 @@ S_{t-1}\oplus\Delta_t^{\mathrm{acc}}
 \label{eq:version-transition}
 \end{equation}
 
-This is a versioned historical transition, not an assertion that the human revision process is autonomous, stationary, or reproducible as an algorithm.
 
 \Needspace{8\baselineskip}
 The final development replay applies frozen $S_D$ under
@@ -2995,10 +2792,7 @@ Y_t,
 \label{eq:regression-risk}
 \end{equation}
 
-This is retained development fit, not fresh generalization evidence.
-Official within-episode replays use $B_t$, whereas this batch uses
-$B_{\mathrm{eval}}$; observed differences are not automatically
-budget-equivalent or evidence identifying forgetting or interference.
+This is exposed-item fit. It uses $B_{\mathrm{eval}}$, not the within-episode replay budget $B_t$; differences do not isolate forgetting or interference.
 
 The untouched terminal panel compares $\mathcal J=\{0,D\}$ on $H$
 questions under matched $B_{\mathrm{eval}}$ and the registered
@@ -3008,7 +2802,7 @@ a later release follow the registered protocol;
 Section~\ref{subsec:pilot-final-replay-terminal} specifies the pilot's
 concrete schedule.
 
-For $j\in\mathcal J$, let $\mathcal I_{j}^{\mathrm{valid}}\subseteq\{1,\ldots,H\}$ be the terminal questions on which the scheduled branch actually launches, the execution is analysis-valid, and the item remains eligible for the registered target-loss analysis, and let $\widehat O_{j,h}^{\mathrm{term}}$ be its terminal action for $h\in\mathcal I_j^{\mathrm{valid}}$. Provided $\mathcal I_j^{\mathrm{valid}}$ is nonempty, define the release-specific analysis-valid executed-cell canonical-loss mean
+For $j\in\mathcal J$, let $\mathcal I_j^{\mathrm{valid}}\subseteq\{1,\ldots,H\}$ be its included terminal indices under the common denominator rule, and let $\widehat O_{j,h}^{\mathrm{term}}$ be the corresponding sealed terminal actions. Define
 
 \begin{equation}
 \widehat R_{\mathrm{term}}^{\mathrm{can}}(S_j)
@@ -3044,20 +2838,9 @@ Q_h^{\mathrm{term}},Y_h^{\mathrm{term}},
 \label{eq:terminal-paired-contrast}
 \end{equation}
 
-With all $H$ pairs included, the paired contrast equals the difference
-of release means, and each binary outcome changes a release's proportion
-by $1/H$. Report the raw $2\times H$ matrix, actual branch and paired
-denominators, and the registered noncompletion sensitivities. There are
-$H$ paired item units, not $2H$ independent questions. In the $H=4$ pilot,
-each included outcome changes a complete-panel release proportion by
-25 percentage points.
+Report the $2\times H$ outcome matrix, actual branch and paired denominators, and registered noncompletion sensitivities. The panel has $H$ paired item units, not $2H$ independent questions.
 
-Prospective nonexposure does not establish absence from model pretraining
-or undocumented historical work. Population interpretation requires
-probability sampling from a declared population and suitable execution
-assumptions. These definitions do not supply those premises; the four-item
-pilot remains descriptive and imprecise. Pairing does not remove provider
-variability or selection through noncompletion.
+Prospective nonexposure does not establish absence from pretraining or undocumented earlier work. These paired observations do not eliminate provider variability or selection through noncompletion.
 
 For a population endpoint, first fix the common standardized confirmatory interaction environment $\mathsf E_{\mathrm{eval}}$ and matched outer budget $B_{\mathrm{eval}}$. For each archived release $S$, let $\pi_{\mathrm{eval}}^{\mathrm{impl}}(S)$ be the implemented end-to-end policy determined by its release and evaluation manifests, let $P_{\mathrm{eval}}^{\pi(S)}$ be the induced law with task marginal $\mathcal P$, and define
 
@@ -3082,13 +2865,7 @@ R_{\mathcal P,\mathrm{eval}}^{\mathrm{can}}(S_D).
 \label{eq:conditional-terminal-population-contrast}
 \end{equation}
 
-This estimand conditions on the archived releases, standardized
-environment, and matched budget. If actual kernels differ, retain their
-indices; a release-only effect does not follow. An updater-level target
-would also average over development streams and revision behavior.
-The proposed $D=8$, $H=4$ pilot does not identify either expectation.
-Larger registered sizes alone would not supply a sampling law, standardized
-execution kernels, or a specified updater.
+The contrast conditions on the realized releases. Nonstandardized kernels require distinct indices; an updater-level estimand also averages over development streams and revisions. Design-based inference requires probability sampling from $\mathcal P$ under the stated execution conditions. The pilot does not identify either population target.
 
 For any nonempty evaluated set $\mathcal I$ of launched, analysis-valid, target-loss-eligible cells and version $S_j$, let $O_{i,j}$ denote the sealed terminal action and define
 
@@ -3156,24 +2933,7 @@ gain. The common noncompletion rules above still apply.
 \subsubsection{Full-solution assessments and unresolved judgments}
 \label{subsubsec:full-solution-assessments}
 
-For each launched, analysis-valid, target-loss-eligible record, the
-study separately assesses the retained derivation under the frozen
-rubric. A completed assessment is one of \emph{valid}, \emph{invalid}, or
-\emph{unassessable}. At a declared reporting cutoff, separately retain
-whether checking is not started, in progress, completed, or has a failed
-attempt. A pending report marker is not a fourth completed judgment and
-does not fabricate work. It covers assessment still permitted under the
-original gates, cap, and retry rules, including work awaiting its gate.
-Failed attempts retain their reasons and resources. If no supported
-completed judgment is available and no permitted checking remains, the
-registered procedure records unassessable unless an established defect
-supports invalidity; cap exhaustion and deviation
-dispositions cannot be bypassed by leaving work pending. A validity
-judgment requires support for the
-required retained claims and dependencies; the absence of a detected
-defect is insufficient. The sealed submission cannot be repaired during
-adjudication. Assessments use the same phase-specific isolation and
-release gates as other outcome-bearing evaluation material.
+Assess sealed derivations under the frozen rubric and phase-specific access gates (Section~\ref{subsec:pilot-solution-adjudication}). Completed verdicts are \emph{valid}, \emph{invalid}, or \emph{unassessable}. Record checking status and failed attempts, with reasons and resources, separately. At cutoff, \emph{pending} applies only while checking remains permitted under the original gates, cap, and retry rules; otherwise an unsupported verdict becomes unassessable. Validity requires affirmative support for the retained claims and dependencies. Adjudication does not repair a sealed submission.
 
 Let $\mathcal C_g$ be the eligible executed cells for a specified
 branch and phase $g$, with $n_g:=|\mathcal C_g|>0$. Write
@@ -3183,8 +2943,7 @@ precedence whenever a supported retained defect has been established
 under the registered rubric and access gates; otherwise use the supported
 completed judgment when available, and \emph{pending} while permitted
 assessment work remains.
-An incomplete assessment cannot support a valid verdict. Partition this
-denominator into
+Partition the included cells as follows:
 \begin{align}
 \mathcal P_g^{\mathrm{sol}}
 &:=\{c\in\mathcal C_g:k_c=1,\ \widetilde d_c=\mathrm{valid}\},
@@ -3197,17 +2956,11 @@ denominator into
 &:=\{c\in\mathcal C_g:k_c=1,\ \widetilde d_c\in\{\mathrm{unassessable},\mathrm{pending}\}\}.
 \label{eq:solution-assessment-partition}
 \end{align}
-These are assessed passes, assessed failures, and unresolved
-full-solution outcomes. In particular, canonical failure settles
-full-solution failure even when the derivation is unassessable or pending.
 
 Report all three counts, their common denominator, and the assessed
 pass fraction $|\mathcal P_g^{\mathrm{sol}}|/n_g$, with pending and
 completed-unassessable counts separate inside $\mathcal U_g^{\mathrm{sol}}$.
-Neither pending work nor unassessability overrides an established
-canonical failure or retained defect. The possible empirical
-error fractions obtained by completing only the unresolved judgments
-lie in
+The error fraction over completions of the unresolved judgments lies in
 \begin{equation}
 \left[
 \frac{|\mathcal F_g^{\mathrm{sol}}|}{n_g},
@@ -3216,12 +2969,7 @@ lie in
 \right].
 \label{eq:solution-assessment-range}
 \end{equation}
-This is an unresolved-assessment range conditional on accepting the
-resolved judgments. It is not a confidence interval, a correction for
-adjudicator error, or a guarantee about mathematical validity. A
-mistaken resolved judgment can place the true full-solution error
-outside the range. The counts and supporting audit records therefore
-remain visible.
+The range conditions on the resolved judgments; it is neither a confidence interval nor a correction for adjudicator error.
 
 For paired contrasts, retain the common eligible executed-cell
 intersection used by the corresponding canonical comparison; do not
@@ -3245,25 +2993,12 @@ baseline-minus-revised error contrast is
 \right].
 \label{eq:solution-paired-assessment-range}
 \end{equation}
-Each endpoint follows by minimizing or maximizing the paired
-difference over the unresolved binary losses. The same qualifications
-about resolved judgments apply.
 
-The same assessment summaries apply to each phase under its registered
-gates and common executed-cell sets. Full-solution checking requires the
-separately registered rubric, evidence, and resources, instantiated for
-the pilot in Section~\ref{subsec:pilot-solution-adjudication}; canonical
-scoring alone does not supply a derivation judgment.
 
 \subsection{Accumulation, Order, and Adaptive Path Dependence}
 \label{subsec:adaptive-path-dependence}
 
-Section~\ref{subsubsec:reuse-complementarity} distinguishes identical
-endpoint coverage from cumulative accuracy. Its order comparison holds
-conditional mechanisms fixed. General adaptive development can change
-the artifacts, controller, coverage, or continuation resources themselves.
-
-One useful Shannon identity about accumulation survives, but only for a fixed random collection of artifacts in a declared counterfactual ensemble. To express that identity at FormulaReasoning's registered scoring resolution, let
+Unlike the fixed stage mechanisms in Section~\ref{subsubsec:reuse-complementarity}, adaptive revisions can change the artifacts, controller, or continuation resources. For a fixed artifact tuple in a counterfactual ensemble, let
 
 \begin{equation}
 \widetilde Z^\star
@@ -3292,7 +3027,7 @@ G_{\sigma(1:r-1)}
 \label{eq:artifact-information-chain-rule}
 \end{align}
 
-The cumulative mutual information is nondecreasing in $t$ because every increment is nonnegative. Individual increments may depend on the prefix through redundancy or complementarity. If every order exposes the same jointly distributed final tuple up to permutation, the endpoint mutual information is order-invariant.
+The sum is nondecreasing in the prefix length. If orders expose the same final tuple up to permutation, the endpoint information is order-invariant, though increments can differ.
 
 That endpoint statement does not apply automatically to the present development process because its artifacts and other system revisions are created adaptively. If a counterfactual order analysis additionally specifies an updater $\mathfrak U_t$ for every admissible history and order, then for a hypothetical order $\sigma$ let $\mathcal H_t^\sigma$ denote the post-seal episode information made available to that updater after item $\sigma(t)$, including the permitted reference, canonical adjudication, diagnostic record, tests, and human decisions. One may then write schematically
 
@@ -3312,15 +3047,7 @@ S_{t-1}^\sigma\oplus\Delta_t^\sigma
 \label{eq:adaptive-path}
 \end{align}
 
-Each realized state $S_t^\sigma$, together with its registered environment and budget, determines an admissible family $\Pi_{t,\sigma}^{\mathrm{dec}}$ and one implemented policy $\pi_{t,\sigma}^{\mathrm{impl}}$. Policies in that family induce their own histories and laws. Order dependence may therefore enter through the artifacts and code in the state, the admissible family, the environment, the laws induced by its members, the implemented policy, or the realization gap.
-
-Admissible histories obey the prospectively registered feedback
-restrictions, instantiated for the pilot in
-Section~\ref{subsec:execution-confirmatory}. The changes
-$\{\Delta_t^\sigma\}$ generally are not a permutation of fixed objects:
-orders can elicit different diagnoses, motifs, code, tests, and release
-decisions. Equal final store hashes therefore do not imply equal
-complete states or induced laws.
+Order may change the realized artifacts and code, admissible policies, execution environment, or realization gap. The permitted histories follow the registered feedback rules (Section~\ref{subsec:execution-confirmatory}); equal store hashes do not identify equal system states or induced laws.
 
 The pilot records one path, not $\mathfrak U_t$ on alternative histories,
 and identifies no order contrast. On its operational task law,
@@ -3331,20 +3058,12 @@ $G$ satisfies
 I(Z;G\mid Q)=0.
 \end{equation}
 
-The computational mechanism in the stage model is compatible with this
-zero-information identity; its induced KL interpretation is
-Equation~\eqref{eq:reuse-log-loss-kl}.
+This is compatible with the computational gain in Section~\ref{subsec:verified-procedural-growth}.
 
 \subsection{Prospective Resource and Lifecycle Accounting}
 \label{subsec:adaptive-resource-accounting}
 
-The primitive ledger records physical consumption, including unsuccessful
-construction, admission, runtime checking, repair, and external
-assessment. The accounting boundary, scopes, reporting cutoff, and
-reconciliation rules are fixed prospectively;
-Section~\ref{subsec:pilot-resource-ledger} and
-Appendix~\ref{app:ledgers-manifest} specify the pilot's rules and schemas.
-The definitions here connect such records to lifecycle comparisons.
+The physical ledger records consumption within the prospective boundary and reconciliation rules in Section~\ref{subsec:pilot-resource-ledger}, including unsuccessful work.
 
 Registration fixes a finite coordinate dimension $d_{\mathrm{res}}$,
 an accounting seal before study-specific reference/evaluator work, and
@@ -3564,12 +3283,6 @@ When the lower bound remains negative, it cannot certify break-even,
 but it does not establish an actual loss; the true gain may exceed $g$
 or the true cost may be below its bound.
 
-For an arithmetic illustration, use the hypothetical gain
-$g=0.013718$ from the four-stage example and posit $F=100$ cost units,
-$v=10$ cost units per additional fully correct solution, and
-$c_{\mathrm{use}}=0.02$ cost units per question. Then
-$vg-c_{\mathrm{use}}=0.11718$, so $N=854$ suffices under these
-assumptions. None of these values is an estimate from the pilot.
 
 For an order $\sigma$ generated by a specified updater, let
 $\Delta_{\sigma,n}^{\mathrm{sol}}$ be the expected accuracy gain over a
@@ -3582,16 +3295,8 @@ include incremental lifecycle costs through that horizon. Then
 -\mathbb E[\Delta C_\sigma^\lambda(N)].
 \label{eq:order-cumulative-net-value}
 \end{equation}
-Equation~\eqref{eq:reuse-order-cumulative-accuracy} supplies the accuracy
-part under the stage model. In Table~\ref{tab:reuse-admission-order-example},
-equal total costs make the expected value advantage of $A,B,C$ equal to
-$3v$ over the 300 uses. Other costs, admission durations, or task mixes
-must enter the comparison explicitly. Equal endpoint accuracy alone
-does not determine cumulative value.
+Equation~\eqref{eq:reuse-order-cumulative-accuracy} supplies the accuracy term under the stage model. Costs, admission durations, and task mixes can change the ranking even at equal endpoint accuracy.
 
-The gain, cost bounds, valuation, and future-use conditions are scenario
-premises. Resource records alone do not establish them or identify the
-incremental contribution of admission certification.
 
 \subsection{Limits of Interpretation}
 \label{subsec:identification-pilot}
@@ -3713,36 +3418,7 @@ error.}
 \label{tab:interpretive-levels}
 \end{table}
 
-The framework separates conditional theory from observed evidence.
-Representation converses need an independently justified source ensemble
-and rate premise. Calibration needs its registered policy families and
-closures. The reuse and complementarity calculations need stable stage
-kernels and feasible coverage comparisons. The lifecycle calculation
-additionally needs future-use, valuation, and cost premises. None is
-established merely by a successful trace or a larger store.
-
-The pilot documents realized applications, retained derivations,
-failures, revisions, and prospective costs. Exposed-item replays measure
-fit; the proposed $D=8$, $H=4$ protocol has four planned paired endpoint
-units. These records can expose particular failures of the proposed mechanism and
-provide circumstantial evidence for useful reuse. They do not establish
-population superiority, an optimal admission order, or the distinct
-effect of certification. The complete empirical scope is stated in
-Section~\ref{subsec:pilot-scope}.
-
-Together, the architecture, conditional analyses, and prospective protocol
-connect scoped procedural support to the evidence required for claims about
-its use, effect, and lifecycle value. The mathematical results specify
-comparisons in which useful reuse follows from explicit premises; the
-records permit inspection of actual applications without upgrading them
-to those comparisons. This synthesis is broader than the particular
-feasibility study and does not depend on that study validating every layer.
-
-A shared procedural commons would additionally require evidence of
-cross-user applicability, sound governance, manageable correlated
-failures, and sufficient reuse to cover continuing assurance and
-maintenance. The conditional calculations identify quantities to study;
-the protocol makes one development path and its costs auditable.
+Section~\ref{subsec:pilot-scope} specifies the empirical scope. A shared procedural commons additionally requires cross-user applicability, sound governance, manageable correlated failures, and sufficient reuse to cover continuing assurance and maintenance.
 \FloatBarrier
 
 \section{The Courtroom Loop}
