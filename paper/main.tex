@@ -102,19 +102,17 @@ to improve full-solution accuracy, explains cross-stage complementarity
 and admission-order effects on cumulative performance, and supports
 conditional lifecycle break-even calculations.
 
-An evidence framework distinguishes support availability, particular
-use, comparative effect, and lifecycle value. Availability and assessed
-valid use do not by themselves establish comparative effect or lifecycle
-value. We instantiate it in a proposed FormulaReasoning
-feasibility protocol with $D=8$ sequential development questions, an
-isolated frozen-baseline shadow, sealed replays, and a matched-budget
-comparison on $H=4$ prospectively untouched terminal questions. Exact
-canonical numerical scores and fallible retained-derivation assessments,
-including unassessable judgments and explicitly pending assessments,
-remain separate. The protocol is
-designed to document one development trajectory and its costs, not to
-estimate family optima, identify component effects, or establish
-population superiority. No prospective outcomes are reported.
+An evidence framework distinguishes support availability, particular use,
+comparative effect, and lifecycle value. We propose a frozen three-arm
+FormulaReasoning panel, targeting 100 questions subject to verification
+of the eligible roster and prospective registration. Each question is
+scheduled for populated-store Courtroom, the same workflow with an
+\mbox{empty store}, and a one-call baseline using the same model. The primary paired
+comparison measures the difference in canonical correctness and solve-time
+resources between the two Courtroom arms; comparisons with the one-call
+baseline are secondary. Retained-derivation assessments are separate and
+fallible. The panel does not measure the effect of building a store or
+establish lifecycle value. No prospective outcomes are reported.
 
 \end{abstract}
 
@@ -266,18 +264,19 @@ Application validity concerns compliance with a declared contract;
 attribution concerns the difference made by a specified change, which a
 trace alone cannot establish.
 
-\paragraph{A prospective feasibility protocol.}
+\paragraph{A prospective frozen-panel comparison.}
 
-Section~\ref{sec:pilot-design} proposes a FormulaReasoning feasibility
-study with $D=8$ sequential development questions, an isolated frozen
-baseline shadow, exposed-item replays, and a matched-budget comparison on
-$H=4$ prospectively untouched terminal questions. The sealed records
-separate canonical numerical scores, derivation assessments, and costs.
-One adaptive trajectory and four paired terminal items support descriptive
-claims, not component attribution or population superiority. A separate
-proposed frozen-panel comparison (Section~\ref{subsec:frozen-three-arm-panel})
-asks what access to a fixed store changes at solve time. No prospective
-outcomes are reported.
+Section~\ref{sec:panel-design} proposes a FormulaReasoning panel with an
+intended 100 questions, conditional on verification of the eligible roster
+and prospective registration. Each question is scheduled in three isolated
+arms using the same model and numerical scoring rule: Courtroom with the
+frozen populated store, the same workflow with an empty store, and a
+direct one-call baseline. The first two arms compare accuracy and resources
+with and without store access, holding the workflow and caps fixed. The
+direct arm compares complete approaches under their specified call limits.
+Panel questions do not inform development or revision. The panel does not
+estimate construction or maintenance effects, family optima, or
+population superiority. No prospective outcomes are reported.
 
 \paragraph{Positioning and longer-term motivation.}
 
@@ -343,7 +342,7 @@ Courtroom's contribution is the connection among scoped reusable-object
 assurance, particular-application validity, whole-system development,
 conditional reuse and lifecycle calculations, and a sealed prospective
 protocol. It does not originate reusable stores, admission gates,
-versioning, or procedural composition. The pilot does not isolate
+versioning, or procedural composition. The panel does not isolate
 certification's incremental value over runtime validation.
 
 Collective skill evolution and reusable skill knowledge bases also
@@ -353,15 +352,15 @@ maintenance, retrieval interference, correlated failures, and renewed
 validation remain concerns. The conditional
 calculations identify what would need to hold for such a commons to be
 worthwhile; cross-user applicability and lifecycle value need evidence
-beyond this pilot.
+beyond this panel.
 
 \paragraph{Roadmap.}
 
 Section~\ref{sec:courtroom-orientation} fixes the system terminology;
 Section~\ref{sec:theory} develops the conditional theory;
 Section~\ref{sec:the-courtroom-loop} specifies the operational architecture.
-The appendices give the prospective designs and the feasibility protocol's
-execution, trace coding, and registration rules.
+The appendices specify the prospective frozen-panel design, execution,
+trace coding, and registration rules.
 
 
 
@@ -398,8 +397,8 @@ for these operations.
 \label{sec:theory}
 
 The representation, accessibility, and reuse analyses below state separate
-conditional results; Section~\ref{subsec:identification-pilot} relates
-them to the evidence available from the proposed pilot.
+conditional results; Section~\ref{subsec:identification-panel} relates
+them to the evidence available from the proposed panel.
 
 \paragraph{Conventions and common acceptance rule.}
 
@@ -479,7 +478,7 @@ The canonicalizer parses one unambiguous answer field and applies the
 registered exact unit and scale conversions. The accounting seal fixes a
 positive integer precision $p_{\mathrm{FR}}$ and global integer exponents
 $e_{\min}\leq e_{\max}$ before reference inspection; these choices remain
-common to all items. The proposed pilot sets $p_{\mathrm{FR}}=6$. Nonzero
+common to all items. The proposed panel sets $p_{\mathrm{FR}}=6$. Nonzero
 values are rounded once in normalized decimal scientific form to
 $p_{\mathrm{FR}}$ significant decimal digits, using round-to-nearest,
 ties-to-even; a significand carry is
@@ -489,7 +488,7 @@ floating-point adjudication. Signed zeros share one label. Malformed,
 ambiguous, incompatible, nonfinite, and out-of-range outputs map to
 $\bot$; out-of-range nonzero values are neither clipped nor replaced by
 zero. The complete parsing, unit, affine-conversion, and conformance
-rules are specified in Section~\ref{subsec:pilot-question-sets}.
+rules are specified in Section~\ref{subsec:panel-question-sets}.
 The finite numerical grid is
 
 \begin{equation}
@@ -1101,7 +1100,7 @@ The completion below instead starts from any registered decision rule.
 Estimating the family optimum requires a specified, optimizable family
 and uncertainty analysis. Canonical probabilities aggregate all complete
 outputs in each preimage; the token probability of one emitted string is
-insufficient. The pilot performs neither family optimization nor
+insufficient. The panel performs neither family optimization nor
 canonical probability reporting.
 
 \subsubsection{General evaluator-aligned acceptance-set accessibility}
@@ -1803,7 +1802,7 @@ and rendering the selected representative must be registered mechanical
 operations within $B$, not an uncharged second solver.  A compact indexed
 implementation may be used; the condition does not require materializing all
 $K-1$ alternatives.  Closure for every $0<\delta<1$ is a substantive
-family-level premise and is not established by the feasibility study.
+family-level premise and is not established by the panel.
 
 For the registered finite fallback, the accepted mass is $1/(K-1)$ on
 every canonical error. Thus the error-event code cost is
@@ -1909,7 +1908,7 @@ P^{\pi_{\mathrm{impl}}}\!\left\{
 
 Positive error by a tested policy does not lower-bound the family optimum
 or establish $A_{s,B}^{\mathrm{can}}\geq c$; see
-Section~\ref{subsec:identification-pilot}.
+Section~\ref{subsec:identification-panel}.
 
 \subsection{An Idealized Model of Procedural Reuse}
 \label{subsec:verified-procedural-growth}
@@ -2357,7 +2356,7 @@ inequality holds between their risks for one policy, but it does not
 order their changes between two policies.
 
 Terminal actions mapped to $\bot$ fail both endpoints. Empirical treatment
-of noncompletion is specified in Section~\ref{subsec:pilot-outcomes}.
+of noncompletion is specified in Section~\ref{subsec:panel-outcomes}.
 
 For release $S_t$ in execution regime $\gamma$, retain the realized
 state $s_t$, budget $B_{t,\gamma}$, and environment $\mathsf E_{t,\gamma}$.
@@ -2436,241 +2435,70 @@ still hold, but they no longer compare the same evaluation problem.
 
 Under its preservation assumptions, the stage model directly orders
 implemented full-solution risks. In general, the realization gap can
-increase even as the family optimum improves. The empirical trajectory
-does not identify the optimum and gap separately.
+increase even as the family optimum improves. The frozen panel does not identify the optimum and gap separately.
 
-\subsection{Prospective Development-Trajectory Estimands}
-\label{subsec:adaptive-estimands}
+\subsection{Frozen-Panel Estimands}
+\label{subsec:panel-estimands}
 
-Let $D,H$ be positive integers giving the registered development and terminal panel sizes. The design pairs adaptive first contacts with an isolated frozen-$S_0$ shadow, replays exposed items, and compares $S_0$ with $S_D$ on the terminal panel. It plans $2D$ first-contact cells and $D+2H$ confirmatory records. Section~\ref{sec:pilot-design} instantiates the design; Sections~\ref{subsec:pilot-development-episode} and~\ref{subsec:execution-confirmatory} specify its gates. Other panel sizes require their own registered protocol.
+Let $\mathcal J=\{\mathrm{on},\mathrm{empty},\mathrm{direct}\}$ index the
+three arms in Section~\ref{subsec:panel-arms}. Let
+$\mathcal I_{\mathrm P}=\{1,\ldots,n_{\mathrm P}\}$ index the frozen
+question roster; its intended size is 100, subject to eligibility
+verification and prospective registration. Each question is one paired
+item unit, with one scheduled cell for each arm. Let $O_{i,j}$ be the sealed
+terminal action when present and $\mathcal I_j$ the indices of launched,
+analysis-valid, target-loss-eligible cells with a sealed terminal action.
+An eligible, analysis-valid solver terminal no-answer incurs loss one,
+including one sealed after a handled failure. Nonlaunch and control-only
+records with no solver terminal action have no ordinary loss, even when
+the transport or infrastructure incident has settled. All denominators and reasons
+remain visible (Section~\ref{subsec:panel-outcomes}).
 
-Every denominator below contains only launched, analysis-valid,
-target-loss-eligible cells with sealed terminal actions. A sealed
-no-answer or handled-failure action remains an error. Nonlaunch and
-catastrophic incompleteness without a terminal action supply no ordinary
-loss. Planned-cell noncompletion sensitivities remain separately
-registered; Section~\ref{subsec:pilot-outcomes} gives the pilot's
-specification. All means are undefined for empty
-denominators, and all inclusion and exclusion counts remain reported.
-
-For $b\in\{\mathrm{adapt},0\}$, let
-$\mathcal T_b^{\mathrm{valid}}\subseteq\{1,\ldots,D\}$ be that branch's
-included first contacts, and let
-$\mathcal T_{\mathrm{pair}}^{\mathrm{valid}}
-:=\mathcal T_{\mathrm{adapt}}^{\mathrm{valid}}
-\cap\mathcal T_0^{\mathrm{valid}}$.
-Their terminal actions are $\widehat O_t^{\mathrm{adapt}}$ under
-$(S_{t-1},B_{t-1})$ and $\widehat O_t^0$ under $(S_0,B_0)$.
-Using $\ell^{\mathrm{can}}$ from
-Equation~\eqref{eq:versioned-canonical-loss}, define
-
-\begin{align}
-\widehat R_{\mathrm{adapt}}^{\mathrm{preq}}
-&:=
-\frac{1}{|\mathcal T_{\mathrm{adapt}}^{\mathrm{valid}}|}
-\sum_{t\in\mathcal T_{\mathrm{adapt}}^{\mathrm{valid}}}
-\ell^{\mathrm{can}}\!\left(Q_t,Y_t,\widehat O_t^{\mathrm{adapt}}\right),
-\label{eq:adaptive-prequential-risk}
-\\
-\widehat R_0^{\mathrm{shadow}}
-&:=
-\frac{1}{|\mathcal T_0^{\mathrm{valid}}|}
-\sum_{t\in\mathcal T_0^{\mathrm{valid}}}
-\ell^{\mathrm{can}}\!\left(Q_t,Y_t,\widehat O_t^0\right),
-\label{eq:shadow-risk}
-\\
-\widehat\Delta_{\mathrm{preq}}
-&:=
-\frac{1}{|\mathcal T_{\mathrm{pair}}^{\mathrm{valid}}|}
-\sum_{t\in\mathcal T_{\mathrm{pair}}^{\mathrm{valid}}}
-\left[
-\ell^{\mathrm{can}}\!\left(Q_t,Y_t,\widehat O_t^0\right)
--
-\ell^{\mathrm{can}}\!\left(Q_t,Y_t,\widehat O_t^{\mathrm{adapt}}\right)
-\right].
-\label{eq:prequential-paired-contrast}
-\end{align}
-
-Positive contrasts favor the adaptive branch. The paired contrast equals the difference of branch means on identical included sets. Report the outcome matrix, transitions, dispositions, and resources.
-
-Let $\mathcal T_{\mathrm{pair},2{:}D}^{\mathrm{valid}}
-:=\mathcal T_{\mathrm{pair}}^{\mathrm{valid}}
-\cap\{t\in\mathbb N:2\leq t\leq D\}$ exclude the duplicate starting-release
-pair. When $D=1$, this set is empty and its contrast is undefined.
-When nonempty, report
-
+For nonempty $\mathcal I_j$, the descriptive canonical risk is
 \begin{equation}
-\widehat\Delta_{\mathrm{preq}}^{2{:}D}
+\widehat R_j^{\mathrm{can}}
 :=
-\frac{1}{|\mathcal T_{\mathrm{pair},2{:}D}^{\mathrm{valid}}|}
-\sum_{t\in\mathcal T_{\mathrm{pair},2{:}D}^{\mathrm{valid}}}
-\left[
-\ell^{\mathrm{can}}(Q_t,Y_t,\widehat O_t^0)
--
-\ell^{\mathrm{can}}(Q_t,Y_t,\widehat O_t^{\mathrm{adapt}})
-\right].
-\label{eq:prequential-paired-contrast-2-D}
+\frac{1}{|\mathcal I_j|}
+\sum_{i\in\mathcal I_j}\ell^{\mathrm{can}}(Q_i,Y_i,O_{i,j}).
+\label{eq:panel-arm-risk}
 \end{equation}
-
-Report the $t=1$ pair separately as duplicate executions of $S_0$. Release the descriptive summaries only after the registered seal. Item matching does not identify an adaptation effect under history-dependent releases and potentially differing execution kernels.
-
-The population comparison requires a declared stream law, sampling and execution assumptions, and almost-sure launch, analysis validity, and eligibility. Complete-case filtering does not establish these premises. A planned-cell estimand requires a launch/outcome model or explicit intention-to-treat coding.
-
-Let $\mathcal F_{t-1}^{\mathrm{dev}}$ be the record before first exposure
-to $Q_t$, with $S_{t-1}$ measurable in that record. Suppose the fresh
-pair $(Q_t,Y_t)\sim\mathcal P$ is independent of
-$\mathcal F_{t-1}^{\mathrm{dev}}$ and only $Q_t$ reaches either branch.
-Write $R_{\mathcal P,t}^{b,\mathrm{can}}(S)$ for the implemented risk
-of Section~\ref{subsec:restricted-risk} with regime indexed by episode
-$t$ and branch $b\in\{\mathrm{shadow},\mathrm{adapt}\}$. Conditional on the
-record, fresh responses and policy randomization follow the registered
-kernels for that release, branch, episode, and environment; there is no
-additional dependence on prior history.
-
-Conditional on the registered branch environments and call kernels,
-
-\begin{align}
-&\mathbb E\!\left[
-\ell^{\mathrm{can}}\!\left(Q_t,Y_t,\widehat O_t^0\right)
--
-\ell^{\mathrm{can}}\!\left(Q_t,Y_t,\widehat O_t^{\mathrm{adapt}}\right)
-\,\middle|\,
-\mathcal F_{t-1}^{\mathrm{dev}}
-\right]
-\notag\\
-&\qquad=
-R_{\mathcal P,t}^{\mathrm{shadow},\mathrm{can}}(S_0)
--
-R_{\mathcal P,t}^{\mathrm{adapt},\mathrm{can}}(S_{t-1}).
-\label{eq:conditional-first-contact-target}
-\end{align}
-
-Only if both branches use the same release-conditional implemented policy and execution environment may the right side be written with one common $R_{\mathcal P,t}^{\mathrm{can}}(S)$. If that policy and environment are also stable across episodes, the time index may be dropped. Without these assumptions, the contrast is branch- and episode-conditional and must not be rewritten as a difference of two time-invariant release risks.
-
-For a fully specified update policy $\mathfrak U$, a future replicated study could target
-
+For arms $j$ and $k$, let $\mathcal I_{j,k}:=\mathcal I_j\cap\mathcal I_k$.
+If this set is nonempty, the paired correctness difference favoring $j$ is
 \begin{equation}
-\tau_{\mathrm{online}}^{\mathrm{can}}(\mathfrak U,D)
+\widehat\Delta_{j:k}^{\mathrm{can}}
 :=
-\frac1D
-\sum_{t=1}^{D}
-\mathbb E_{\mathfrak U}\!\left[
-R_{\mathcal P,t}^{\mathrm{shadow},\mathrm{can}}(S_0)
--
-R_{\mathcal P,t}^{\mathrm{adapt},\mathrm{can}}(S_{t-1})
-\right],
-\label{eq:population-online-adaptation-contrast}
+\frac{1}{|\mathcal I_{j,k}|}
+\sum_{i\in\mathcal I_{j,k}}
+\bigl[
+\ell^{\mathrm{can}}(Q_i,Y_i,O_{i,k})
+-\ell^{\mathrm{can}}(Q_i,Y_i,O_{i,j})
+\bigr].
+\label{eq:panel-paired-contrast}
 \end{equation}
+The primary contrast uses $(j,k)=(\mathrm{on},\mathrm{empty})$; the two
+comparisons against $\mathrm{direct}$ are secondary. Use a separate
+intersection for each contrast, not a required three-way complete case.
+Report correctness transitions and noncompletion alongside the
+contrasts; a mean with an empty denominator is undefined. Planned-cell
+noncompletion sensitivities do not replace these descriptive estimates.
 
-The expectation averages over streams, execution, and registered revision behavior. Branch indices remain unless the execution kernel is common. The pilot specifies neither an updater on all histories nor an identifying design for this expectation.
+For a native solve-time resource coordinate, compare paired consumption
+on the stated comparable set for which both measurements are available,
+keeping that resource denominator separate from the correctness
+denominator. Report native arm totals and incomplete or unavailable
+coordinates even when a cell cannot enter the paired comparison. An
+unknown charge is not zero, and a failed attempt may consume resources.
+Post-seal study assessment and historic construction are not solve-time
+consumption (Section~\ref{subsec:panel-resources}).
 
-An accepted change schedules one official exposed-item replay under $(S_t,B_t)$; no change makes it inapplicable. The registered gates govern replay and freeze (Section~\ref{subsec:execution-confirmatory}). Replay tracks fit, not causal attribution or recurrence.
+The matched question controls item identity, not provider variability,
+noncompletion, or undocumented exposure. Designs for population inference
+require a declared task law, sampling and execution assumptions, and a
+justified missingness treatment. The fixed arms compare operational
+configurations; the panel does not evaluate an update policy, alternative
+admission orders, or the separate value of individual motifs or checks.
 
-If $\Delta_t^{\mathrm{acc}}$ denotes the accepted bundle of proposed changes, the realized transition is recorded as
-
-\begin{equation}
-S_t
-=
-\operatorname{Freeze}\!\left(
-S_{t-1}\oplus\Delta_t^{\mathrm{acc}}
-\right).
-\label{eq:version-transition}
-\end{equation}
-
-
-\Needspace{8\baselineskip}
-The final development replay applies frozen $S_D$ under
-$B_{\mathrm{eval}}$ to the $D$ exposed questions. Let
-$\mathcal D_{\mathrm{valid}}^{\mathrm{final\mbox{-}dev}}$ be its
-included indices under the common rules above, with terminal actions
-$\widehat O_{D,t}^{\mathrm{final\mbox{-}dev}}$. Define
-
-\begin{equation}
-\widehat R_{\mathrm{final\mbox{-}dev}}^{\mathrm{can}}(S_D)
-:=
-\frac{1}{|\mathcal D_{\mathrm{valid}}^{\mathrm{final\mbox{-}dev}}|}
-\sum_{t\in\mathcal D_{\mathrm{valid}}^{\mathrm{final\mbox{-}dev}}}
-\ell^{\mathrm{can}}\!\left(
-Q_t,
-Y_t,
-\widehat O_{D,t}^{\mathrm{final\mbox{-}dev}}
-\right).
-\label{eq:regression-risk}
-\end{equation}
-
-This is exposed-item fit. It uses $B_{\mathrm{eval}}$, not the within-episode replay budget $B_t$; differences do not isolate forgetting or interference.
-
-The untouched terminal panel compares $\mathcal J=\{0,D\}$ on $H$
-questions under matched $B_{\mathrm{eval}}$ and the registered
-client-visible configuration. Internal policies and actual provider
-kernels may differ. Batch sealing and the prohibition on feedback into
-a later release follow the registered protocol;
-Section~\ref{subsec:pilot-final-replay-terminal} specifies the pilot's
-concrete schedule.
-
-For $j\in\mathcal J$, let $\mathcal I_j^{\mathrm{valid}}\subseteq\{1,\ldots,H\}$ be its included terminal indices under the common denominator rule, and let $\widehat O_{j,h}^{\mathrm{term}}$ be the corresponding sealed terminal actions. Define
-
-\begin{equation}
-\widehat R_{\mathrm{term}}^{\mathrm{can}}(S_j)
-:=
-\frac{1}{|\mathcal I_j^{\mathrm{valid}}|}
-\sum_{h\in\mathcal I_j^{\mathrm{valid}}}
-\ell^{\mathrm{can}}\!\left(
-Q_h^{\mathrm{term}},
-Y_h^{\mathrm{term}},
-\widehat O_{j,h}^{\mathrm{term}}
-\right),
-\label{eq:terminal-risk}
-\end{equation}
-
-Let $\mathcal I_{0,D}^{\mathrm{pair}}:=\mathcal I_0^{\mathrm{valid}}\cap\mathcal I_D^{\mathrm{valid}}$. When this set is nonempty, define the paired endpoint contrast
-
-\begin{equation}
-\widehat\Delta_{\mathrm{term}}^{0\to D,\mathrm{can}}
-:=
-\frac{1}{|\mathcal I_{0,D}^{\mathrm{pair}}|}
-\sum_{h\in\mathcal I_{0,D}^{\mathrm{pair}}}
-\left[
-\ell^{\mathrm{can}}\!\left(
-Q_h^{\mathrm{term}},Y_h^{\mathrm{term}},
-\widehat O_{0,h}^{\mathrm{term}}
-\right)
--
-\ell^{\mathrm{can}}\!\left(
-Q_h^{\mathrm{term}},Y_h^{\mathrm{term}},
-\widehat O_{D,h}^{\mathrm{term}}
-\right)
-\right].
-\label{eq:terminal-paired-contrast}
-\end{equation}
-
-Report the $2\times H$ outcome matrix, actual branch and paired denominators, and registered noncompletion sensitivities. The panel has $H$ paired item units, not $2H$ independent questions.
-
-Prospective nonexposure does not establish absence from pretraining or undocumented earlier work. These paired observations do not eliminate provider variability or selection through noncompletion.
-
-For the population comparison, use the implemented release risk
-$R_{\mathcal P,\mathrm{eval}}^{\mathrm{can}}(S)$ of
-Section~\ref{subsec:restricted-risk}, with regime $\mathrm{eval}$ fixing
-a common standardized environment $\mathsf E_{\mathrm{eval}}$ and
-matched outer budget $B_{\mathrm{eval}}$. Conditional on the realized
-releases, the contrast is
-
-\begin{equation}
-\tau_{\mathcal P}^{0\to D,\mathrm{can}}(S_0,S_D)
-:=
-R_{\mathcal P,\mathrm{eval}}^{\mathrm{can}}(S_0)
--
-R_{\mathcal P,\mathrm{eval}}^{\mathrm{can}}(S_D).
-\label{eq:conditional-terminal-population-contrast}
-\end{equation}
-
-Without standardization, retain the environment indices. An updater-level
-target additionally averages over development streams and revisions.
-Design-based inference requires probability sampling from $\mathcal P$
-under the specified execution conditions; the pilot identifies neither
-population target.
-
-For any nonempty evaluated set $\mathcal I$ of launched, analysis-valid, target-loss-eligible cells and version $S_j$, let $O_{i,j}$ denote the sealed terminal action and define
+For any nonempty evaluated set $\mathcal I$ of launched, analysis-valid, target-loss-eligible cells for arm $j$, let $O_{i,j}$ denote the sealed terminal action and define
 
 \begin{equation}
 \widehat Y_{i,j}
@@ -2705,7 +2533,7 @@ c_{Q_i}(Y_i)
 using the common exact-canonical contract. Define
 
 \begin{equation}
-\widehat{\operatorname{Cov}}_{\mathcal I}(S_j)
+\widehat{\operatorname{Cov}}_{\mathcal I}(j)
 :=
 \frac{1}{|\mathcal I|}
 \sum_{i\in\mathcal I}I_{i,j}^{\mathrm{ans}},
@@ -2715,7 +2543,7 @@ using the common exact-canonical contract. Define
 and, when at least one semantic answer is released,
 
 \begin{equation}
-\widehat R_{\mathcal I}^{\mathrm{accepted}}(S_j)
+\widehat R_{\mathcal I}^{\mathrm{accepted}}(j)
 :=
 \frac{
 \sum_{i\in\mathcal I}
@@ -2736,10 +2564,10 @@ gain. The common noncompletion rules above still apply.
 \subsubsection{Full-solution assessments and unresolved judgments}
 \label{subsubsec:full-solution-assessments}
 
-Assess sealed derivations under the frozen rubric and phase-specific access gates (Section~\ref{subsec:pilot-solution-adjudication}). Completed verdicts are \emph{valid}, \emph{invalid}, or \emph{unassessable}. Record checking status and failed attempts, with reasons and resources, separately. At cutoff, \emph{pending} applies only while checking remains permitted under the original gates, cap, and retry rules; otherwise an unsupported verdict becomes unassessable. Validity requires affirmative support for the retained claims and dependencies. Adjudication does not repair a sealed submission.
+Assess sealed derivations under the frozen rubric and phase-specific access gates (Section~\ref{subsec:panel-solution-adjudication}). Completed verdicts are \emph{valid}, \emph{invalid}, or \emph{unassessable}. Record checking status and failed attempts, with reasons and resources, separately. At cutoff, \emph{pending} applies only while checking remains permitted under the original gates, cap, and retry rules; otherwise an unsupported verdict becomes unassessable. Validity requires affirmative support for the retained claims and dependencies. Adjudication does not repair a sealed submission.
 
 Let $\mathcal C_g$ be the eligible executed cells for a specified
-branch and phase $g$, with $n_g:=|\mathcal C_g|>0$. Write
+arm or registered analysis stratum $g$, with $n_g:=|\mathcal C_g|>0$. Write
 $k_c\in\{0,1\}$ for canonical correctness and $\widetilde d_c$ for
 the derivation reporting value at that cutoff: \emph{invalid} takes
 precedence whenever a supported retained defect has been established
@@ -2783,9 +2611,9 @@ for each cell
 \qquad
 \overline\ell_c:=1-\mathbf 1\{c\in\mathcal P^{\mathrm{sol}}\}.
 \]
-For a nonempty paired set $\mathcal I$ comparing a baseline $0$ with
-a supported or revised system $1$, the completion range for the
-baseline-minus-revised error contrast is
+For a nonempty paired set $\mathcal I$ comparing a comparator $0$ with
+an evaluated arm $1$, the completion range for the
+comparator-minus-evaluated error contrast is
 \begin{equation}
 \left[
 \frac1{|\mathcal I|}\sum_{i\in\mathcal I}
@@ -2832,7 +2660,7 @@ G_{\sigma(1:r-1)}
 
 The sum is nondecreasing in the prefix length. If orders expose the same final tuple up to permutation, the endpoint information is order-invariant, though increments can differ.
 
-That endpoint statement does not apply automatically to the present development process because its artifacts and other system revisions are created adaptively. If a counterfactual order analysis additionally specifies an updater $\mathfrak U_t$ for every admissible history and order, then for a hypothetical order $\sigma$ let $\mathcal H_t^\sigma$ denote the post-seal episode information made available to that updater after item $\sigma(t)$, including the permitted reference, canonical adjudication, diagnostic record, tests, and human decisions. One may then write schematically
+That endpoint statement need not apply to adaptive development, whose artifacts and revisions can depend on earlier observations. If a counterfactual order analysis additionally specifies an updater $\mathfrak U_t$ for every admissible history and order, then for a hypothetical order $\sigma$ let $\mathcal H_t^\sigma$ denote the post-seal episode information made available to that updater after item $\sigma(t)$, including the permitted reference, canonical adjudication, diagnostic record, tests, and human decisions. One may then write schematically
 
 \begin{align}
 \Delta_t^\sigma
@@ -2850,10 +2678,13 @@ S_{t-1}^\sigma\oplus\Delta_t^\sigma
 \label{eq:adaptive-path}
 \end{align}
 
-Order may change the realized artifacts and code, admissible policies, execution environment, or realization gap. The permitted histories follow the registered feedback rules (Section~\ref{subsec:execution-confirmatory}); equal store hashes do not identify equal system states or induced laws.
+Order may change the realized artifacts and code, admissible policies,
+execution environment, or realization gap. A study of adaptive development
+would need its own registered feedback rules; equal store hashes do not
+identify equal system states or induced laws.
 
-The pilot records one path, not $\mathfrak U_t$ on alternative histories,
-and identifies no order contrast. On its operational task law,
+The frozen panel does not run an updater $\mathfrak U_t$ or compare
+alternative admission orders. On the operational FormulaReasoning task law,
 $Z=c_Q(Y)$ is determined by $Q$, so any jointly defined artifact packet
 $G$ satisfies
 
@@ -2866,7 +2697,7 @@ This is compatible with the computational gain in Section~\ref{subsec:verified-p
 \subsection{Prospective Resource and Lifecycle Accounting}
 \label{subsec:adaptive-resource-accounting}
 
-The physical ledger records consumption within the prospective boundary and reconciliation rules in Section~\ref{subsec:pilot-resource-ledger}, including unsuccessful work.
+The physical ledger records consumption within the prospective boundary and reconciliation rules in Section~\ref{subsec:panel-resources}, including unsuccessful work.
 
 Registration fixes a finite coordinate dimension $d_{\mathrm{res}}$,
 an accounting seal before study-specific reference/evaluator work, and
@@ -3107,17 +2938,17 @@ Equation~\eqref{eq:reuse-order-cumulative-accuracy} supplies the accuracy term u
 
 
 \subsection{Limits of Interpretation}
-\label{subsec:identification-pilot}
+\label{subsec:identification-panel}
 
-Two identification failures delimit the interpretation of the recorded
-trajectory.
+Two identification failures delimit the interpretation of the proposed
+panel and of comparisons across releases.
 
 For the representation question, suppose the latent representation
 $\Theta$ is unobserved and no capacity or structural restriction excludes
 augmenting it with the source $U$. Any compatible observable law can
 then also be reproduced using $\widetilde\Theta=(\Theta,U)$, with every
 system and audit kernel ignoring the added coordinate. This preserves
-both the observed trajectory law and the source-generated condition
+both the observable law and the source-generated condition
 $\widetilde\Theta\perp\widetilde Q\mid U$. Yet the finite canonical target
 $\widetilde Z=c_{\widetilde Q}(\widetilde f(U,\widetilde Q))$ is determined
 by $(\widetilde Q,U)$, so
@@ -3129,7 +2960,7 @@ I(\widetilde Z;\widetilde E\mid\widetilde Q,\widetilde\Theta)=0.
 Observed canonical errors or gains after exposing support therefore
 cannot establish a positive representation residual without further
 restrictions. A justified rate, capacity, or structural premise could
-block this construction; the observed trajectory alone does not
+block this construction; the panel observations alone do not
 supply that premise.
 
 For component attribution, suppose a release changes a set
@@ -3189,16 +3020,15 @@ Realization accounting
 & Common endpoint and task law, indexed environments, and
 implemented-policy membership. The study does not separate the terms.\\
 \addlinespace
-Observed trajectory
-& First contacts, replays, $2\times H$ terminal matrix
-& Sealed records, isolation, explicit denominators, canonical scores,
-and full-solution assessments on a $D$-item development path and $H$
-terminal questions; the proposed pilot fixes $D=8$, $H=4$.\\
+Observed frozen panel
+& Paired three-arm comparison
+& Common question roster, fixed arms, sealed canonical scores, separate
+derivation assessments, and explicit denominators and solve-time resources.\\
 \addlinespace
 Components and order
 & Partial-update and alternative-order contrasts
 & Identifying interventions or additional structural assumptions.
-Neither is identified by one bundled revision path.\\
+The fixed-store contrast does not identify single-component effects or admission-order differences.\\
 \addlinespace
 Resources and lifecycle value
 & Native resource totals; $N(vg-c_{\mathrm{use}})-F$
@@ -3213,7 +3043,7 @@ error.}
 \label{tab:interpretive-levels}
 \end{table}
 
-Section~\ref{subsec:pilot-scope} specifies the empirical scope. A shared procedural commons additionally requires cross-user applicability, sound governance, manageable correlated failures, and sufficient reuse to cover continuing assurance and maintenance.
+Section~\ref{subsec:panel-scope} specifies the empirical scope. A shared procedural commons additionally requires cross-user applicability, sound governance, manageable correlated failures, and sufficient reuse to cover continuing assurance and maintenance.
 \FloatBarrier
 
 \section{The Courtroom Loop}
@@ -3229,9 +3059,9 @@ preservation premises of Section~\ref{subsec:verified-procedural-growth}.
 \subsection{Versioned System State, Manifests, and Isolation}
 \label{subsec:courtroom-state}
 
-For a registered development horizon $D\geq1$, let $S_0$ be the starting
+For a versioned development sequence, let $S_0$ be the starting
 release and $S_t$ the complete registered client-visible release after
-development episode $t\in\{1,\ldots,D\}$, with active motif and graph store
+development episode $t$, with active motif and graph store
 \[
 M_t:=\operatorname{mem}(S_t).
 \]
@@ -3249,14 +3079,14 @@ release clone; question-local state cannot modify the release or enter
 another runtime session directly. A seal commits the record and its
 configuration; later adjudication or correction creates a linked
 append-only record. Evaluation details are in
-Sections~\ref{subsec:pilot-question-sets}--\ref{subsec:pilot-solution-adjudication};
+Sections~\ref{subsec:panel-question-sets}--\ref{subsec:panel-solution-adjudication};
 manifest, session, cache, and sealing rules are in
-Appendix~\ref{app:execution-replay}.
+Appendix~\ref{app:panel-execution}.
 
 \subsection{Inner Loop: Question-Specific Use}
 \label{subsec:courtroom-inner-loop}
 
-Fix $S_{t-1}$ and development question $Q_t$. The following seven
+Fix a release and a question. The following seven
 functions may recur within the frozen stopping rules. They are
 architectural functions, not the common semantic-stage decomposition
 required by the reuse model.
@@ -3325,8 +3155,8 @@ In a mass calculation $m=\rho V$, multiplying density by ten and dividing
 volume by ten can yield the right number while leaving an invalid retained
 derivation. Empirical adjudicators apply the frozen rubric to sealed
 evidence; they cannot repair or replace the submission. See
-Section~\ref{subsec:pilot-solution-adjudication} for the assessment protocol
-and Appendix~\ref{app:audit-microscopes} for trace coding.
+Section~\ref{subsec:panel-solution-adjudication} for the assessment protocol
+and Appendix~\ref{app:panel-trace-audit} for trace coding.
 
 \subsection{Outer Loop: Audit, Revision, Admission, and Release}
 \label{subsec:courtroom-outer-loop}
@@ -3346,14 +3176,25 @@ $S_t=S_{t-1}$. Revisions must respect the immutable outer caps and study
 invariants. A co-bundled admission-policy revision cannot lower a
 candidate's standard retroactively.
 
+If $\Delta_t^{\mathrm{acc}}$ denotes the accepted bundle of proposed changes, the realized transition is recorded as
+
+\begin{equation}
+S_t
+=
+\operatorname{Freeze}\!\left(
+S_{t-1}\oplus\Delta_t^{\mathrm{acc}}
+\right).
+\label{eq:version-transition}
+\end{equation}
+
 Reference access does not authorize runtime memorization of the
 motivating item. Releases cannot contain item identifiers, literal or
 paraphrased questions, reference answers, source-instance keys, or
 equivalent lookups. Reference-derived fixtures remain in the isolated
 test partition; reusable proposals retain scope and provenance.
-The pilot's embargo, launch, adaptation, and replay rules are specified in
-Sections~\ref{subsec:pilot-development-episode}
-and~\ref{subsec:execution-confirmatory}.
+No outer-loop update may use panel evidence or modify an arm within the
+registered comparison. Panel execution and disclosure follow
+Section~\ref{subsec:panel-execution} and Appendix~\ref{app:panel-execution}.
 
 \subsection{Assurance-Bearing Procedural Store}
 \label{subsec:courtroom-store}
@@ -3391,8 +3232,8 @@ the registered bounded route.
 
 \item[Escalation.]
 A bounded channel requests permitted evidence or review without bypassing
-sealing, admission, or release control. The primary first-contact study
-permits no live operator assistance.
+sealing, admission, or release control. The frozen panel permits no live
+operator assistance.
 \end{description}
 These channels can share models, tools, assumptions, and blind spots;
 their errors are not assumed independent. Failed and inconclusive checks
@@ -3406,7 +3247,7 @@ native resource events and active human effort without overwriting
 earlier records. Section~\ref{subsec:adaptive-resource-accounting}
 specifies accounting conventions; Section~\ref{subsubsec:reuse-lifecycle-value}
 gives the conditions for lifecycle comparisons.
-Section~\ref{subsec:pilot-resource-ledger} and
+Section~\ref{subsec:panel-resources} and
 Appendix~\ref{app:ledgers-manifest} specify phase accounting and ledger schemas.
 
 
@@ -3415,92 +3256,68 @@ Appendix~\ref{app:ledgers-manifest} specify phase accounting and ledger schemas.
 
 \appendix
 
-\section{Prospective FormulaReasoning Feasibility Protocol}
+\section{Prospective FormulaReasoning Frozen Three-Arm Panel}
+\label{sec:panel-design}
 
-\label{sec:pilot-design}
+The proposed study evaluates access to one fixed procedural store at solve
+time. The intended panel size is 100 questions, conditional on verifying
+the final eligible roster and count and completing prospective registration.
+The panel contains no adaptation or revision stage. This is a protocol
+design, not a registration or a report of prospective outcomes.
 
-This appendix specifies a prospective evidence-collection protocol within
-the Courtroom framework, instantiating its trajectory summaries with $D=8$
-development episodes and $H=4$ terminal questions. The concrete counts,
-balanced schedules, resource allocations, and disclosure gates for that
-study belong to this $D=8$, $H=4$ protocol. A different development-study
-size, or the separate frozen-panel outline in
-Section~\ref{subsec:frozen-three-arm-panel}, requires its own prospective registration.
+\subsection{Registration and Access Boundary}
+\label{subsec:panel-registration}
 
-The study records one prospective human--API development path: eight
-sequential development questions, paired adaptive and isolated frozen-$S_0$
-first contacts, post-update and final-development replays, and a matched-budget
-$S_0$--$S_8$ comparison on four prospectively untouched questions. It
-documents the support available in each release, its attempted and assessed
-valid uses, numerical and assessed full-solution outcomes, and construction,
-assurance, revision, and execution resources.
+A dated first seal fixes the accounting boundary, dataset and eligibility
+rules, exposure audit, sampling and arm-order procedures, releases and
+resource limits, numerical and solution contracts, access authority,
+stopping and sealing rules, and planned analyses before study-specific
+reference inspection. The second seal commits the realized eligible roster,
+order, manifests, public metadata, and privately verified references produced
+under those rules before any scheduled solver execution. Reference
+inspection does not permit changing sealed constants or inspecting
+prospective outputs. Missing prerequisites stop the design before execution;
+material amendments require a dated successor protocol and preserve
+prior records and expenditure. Appendix~\ref{app:ledgers-manifest} specifies
+the manifests and ledgers.
 
-The numerical endpoint uses exact equality after canonicalization;
-full-solution assessment separately evaluates the retained derivation.
+Conformance tests use permitted non-panel examples and cover the numerical
+evaluator, terminal interface, and derivation rubric. Keep references,
+exposure decisions, unreleased inputs, and allocation outside development
+and runtime. The question and shared public metadata enter the selected
+isolated runtime only at the scheduled launch. No live operator assistance,
+in-panel tuning, outcome-driven replacement, or return of panel evidence
+into any scheduled arm is allowed.
 
-\Needspace{7\baselineskip}
-\subsection{Study Objective and Registration Boundary}
+\subsection{Panel Eligibility and Reference-Isolated Adjudication}
+\label{subsec:panel-question-sets}
 
-\label{subsec:pilot-registration}
+Register the exact FormulaReasoning release, repository revision, splits,
+file hashes, data provenance, sampling rule and any strata before drawing
+the panel \citep{li2026formulareasoning}. An outcome-blind exposure census
+uses available notebooks, historical run artifacts, caches, prompts,
+diagnostic logs, tests, and motif/store provenance. Exclude known tuning,
+certification and other development questions and their direct source,
+generated, and template siblings under the registered dependence-family
+rule. Report counts at each stage, audit limitations, and any remaining
+possible exposure. Preserve family identifiers in the custodied roster;
+shared formula families can remain and can induce dependence. These
+controls cannot establish independence, absence of undocumented use, or
+absence from pretraining. Overlap in reusable procedure scope is permitted;
+item-specific storage and direct source leakage are not.
 
-The two-stage registration in Section~\ref{subsec:ledger-registration}
-seals all prespecified rules, $S_0$, permissions and resource bounds before
-reference audit, then commits only their realized outputs before the first
-prospective item is revealed. Reference inspection cannot change an evaluator
-constant, rule, seed, permission or cap. Until the commitment exists, this is
-a design to be registered. Section~\ref{subsec:ledger-resources} governs the
-disclosure of historical work in $S_0$.
+The reference custodian fixes the solver-visible metadata without hidden
+values, then independently derives and verifies the exact typed reference.
+For eligible item $i$, let $Q_i$ be its complete question and set $Y_i$
+to the verified pre-canonical reference $Y_i^{\mathrm{ver}}$. Keep the
+published value $Y_i^{\mathrm{pub}}$ separately for reconciliation, not as
+a source of padded digits. A candidate without a certified reference under
+the frozen contract is ineligible. Keep its disposition and reasons. Apply the
+registered selection rule only to eligible items and commit the realized
+roster before solver access. Log any shortfall; do not report a 100-question
+panel unless the committed count is 100.
 
-A reference custodian is technically and procedurally isolated from
-development, runtime, retrieval, revision tests, and confirmatory execution.
-Locked forms and reconciliation rules govern reference audit and eligibility.
-Unreleased questions, targets, programs, annotations, eligibility decisions,
-and allocations cannot pass from that role into those channels.
-Section~\ref{subsec:execution-development} specifies the current-item gate;
-Section~\ref{subsec:execution-confirmatory} governs later disclosure.
-
-Pre-execution conformance checks use registered synthetic or otherwise
-permitted non-study examples for the numerical evaluator and retained
-solution interface. The latter includes valid alternative derivations,
-binding and unit mistakes, cancelling errors, unsupported answers, stale
-dependencies, valid repairs, ambiguous evidence, and assessment-cap
-exhaustion. A canonicalizer or required-solution-interface defect, or an
-insufficient eligible pool, stops
-the study before the first question is revealed. Repair requires a dated
-successor protocol and seal; superseded commitments and all costs from the
-original accounting boundary remain recorded under their original scopes.
-
-Registration constrains human information, authority, budgets, stopping and
-records, not a deterministic history-to-revision algorithm.
-
-\Needspace{7\baselineskip}
-\subsection{Question Sets, Dependence-Family Separation, and Reference-Isolated Adjudication}
-
-\label{subsec:pilot-question-sets}
-
-FormulaReasoning provides formula-structured numerical tasks and an external
-formula database \citep{li2026formulareasoning}. Registration identifies the
-exact dataset release, repository revision, selected split, and file hashes.
-The registered question sets are
-
-\begin{align}
-\mathcal I_{\mathrm{dev}}
-&:=
-\bigl((Q_t,Y_t)\bigr)_{t=1}^{D},
-\label{eq:pilot-development-stream}\\
-\mathcal I_{\mathrm{term}}
-&:=
-\bigl\{(Q_h^{\mathrm{term}},Y_h^{\mathrm{term}}):h=1,\ldots,H\bigr\}.
-\label{eq:pilot-terminal-panel}
-\end{align}
-
-For every candidate entering reference audit, the record keeps the published benchmark value $Y_i^{\mathrm{pub}}$ separate from any verified pre-canonical target. An item is eligible only if the frozen procedure successfully produces and certifies an exact typed computational target $Y_i^{\mathrm{ver}}$; for eligible items, set $Y_i:=Y_i^{\mathrm{ver}}$. The published record is a reconciliation datum, not a source of padded digits. The pool-flow report lists every disagreement among the verified target, the published answer, and the released repository metric. Six significant digits is a study-defined computational-resolution convention that treats displayed problem constants as exact task constants; it is not a claim about physical measurement precision or the benchmark authors' intended significant figures.
-
-The eligible FormulaReasoning pool is grouped before sampling by underlying source problem, generated direction or variant, and direct template sibling. An exclusion census searches every available historical notebook, run artifact, cache, prompt, microscope log, test fixture, and motif/store provenance record. Every question whose prior use in prompt design, code development, motif construction, certification trials, regression testing, or item-level microscopes is known to the team or identified by the registered census is excluded together with its direct source, generated, and template siblings. Candidate-pool counts and exclusions are reported at each stage, together with the residual possibility of undocumented historical exposure. The eight development questions and four terminal questions are drawn from twelve distinct registered dependence-family clusters. This construction removes the declared direct relationships; it does not prove statistical independence because broader formula, template, or latent source conventions may still be shared, and it does not establish that a hosted model did not encounter an item during pretraining. Identifiers and order are hidden from the human operator and runtime system until the registered controller releases them. Here $Q_i$ denotes the complete benchmark input, including all evidence supplied with the question.
-
-The development questions are prospectively fresh at first contact, but they cease to be held out as soon as their question, answer, or trace is used in revision. The terminal panel is \emph{prospectively untouched}: its identities and contents remain inaccessible to the human--API development process throughout the registered experiment. Only after $S_8$ and the adaptation ledger have been frozen and the complete final-development replay batch has been sealed may the reference-stripped terminal items be released to the isolated terminal-execution controller. Neither terminal inputs nor terminal outcomes may return to the development process or trigger another release. Reusable motif-family overlap is permitted and logged because procedural transfer is part of the object of study; reuse of the same source instance or a direct sibling is prohibited leakage.
-
-The canonicalization and adjudication contract is frozen before reference inspection and execution. Let $u(q)$ be the frozen metadata projection containing only the registered target quantity kind, dimension, canonical unit, bare-number and missing-unit rules, and percentage--ratio scale. Its vocabulary is finite. The projection is obtained either by deterministic extraction from named public question fields or by reference-blind annotation finalized on a locked form before the annotator may inspect any hidden reference value, reference program, canonical target, adjudication field, or system output; provenance and the frozen conflict-resolution rule are retained. The finalized item-level $u(q)$ record is included in the reference-stripped runtime item and exposed identically to every evaluated release and to any registered terminal wrapper using the finite-canonical construction. The same solver-relevant output schema, unit vocabulary, and scale conventions are exposed to every evaluated release. The scorer uses $c_q=\bar c_{u(q)}$ and may not execute the problem's formulas, inspect a reference value or program, or choose an item-specific precision, exponent interval, or plausibility range. Any explicit task-rounding directive is frozen separately as part of the reference function and applied before canonicalization. Let $\mathcal O$ be the common terminal action space, and let
+The canonicalization and adjudication contract is frozen before reference inspection and execution. Let $u(q)$ be the frozen metadata projection containing only the registered target quantity kind, dimension, canonical unit, bare-number and missing-unit rules, and percentage--ratio scale. Its vocabulary is finite. The projection is obtained either by deterministic extraction from named public question fields or by reference-blind annotation finalized on a locked form before the annotator may inspect any hidden reference value, reference program, canonical target, adjudication field, or system output; provenance and the frozen conflict-resolution rule are retained. The finalized item-level $u(q)$ record is included in the reference-stripped runtime item and exposed identically to every arm and to any registered terminal wrapper using the finite-canonical construction. The same solver-relevant output schema, unit vocabulary, and scale conventions are exposed to every arm. The scorer uses $c_q=\bar c_{u(q)}$ and may not execute the problem's formulas, inspect a reference value or program, or choose an item-specific precision, exponent interval, or plausibility range. Any explicit task-rounding directive is frozen separately as part of the reference function and applied before canonicalization. Let $\mathcal O$ be the common terminal action space, and let
 
 \begin{equation}
 \operatorname{ans}:\mathcal O
@@ -3508,13 +3325,13 @@ The canonicalization and adjudication contract is frozen before reference inspec
 \widehat{\mathcal Y}_{\varnothing}
 \end{equation}
 
-return the complete released raw answer object carried by the terminal solution record $o$, with $\operatorname{ans}(o)=\varnothing$ for a no-answer, deferral, cap-exhausted, or launched-branch infrastructure-failure disposition. The complete solution record may contain many intermediate numbers, but $\operatorname{ans}$ reads only the registered terminal-answer fields and may not promote an intermediate value to the final answer. Multiple numerical candidates, ambiguous parses, or extra answer-bearing fields remain represented in the raw object and are malformed under $c_q$, which maps them to $\bot$; no parser may select a favorable last number. Recall that the registered canonicalizer satisfies $c_q(\varnothing)=\bot$. For each eligible item $i$, define
+return the complete released raw answer object carried by the terminal solution record $o$, with $\operatorname{ans}(o)=\varnothing$ for a sealed solver terminal no-answer, including registered deferral, cap exhaustion, or a handled runtime failure that produces such a disposition. The complete solution record may contain many intermediate numbers, but $\operatorname{ans}$ reads only the registered terminal-answer fields and may not promote an intermediate value to the final answer. Multiple numerical candidates, ambiguous parses, or extra answer-bearing fields remain represented in the raw object and are malformed under $c_q$, which maps them to $\bot$; no parser may select a favorable last number. Recall that the registered canonicalizer satisfies $c_q(\varnothing)=\bot$. For each eligible item $i$, define
 
 \begin{equation}
 Z_i:=c_{Q_i}(Y_i),
 \qquad
 Z_i\neq\bot,
-\label{eq:pilot-canonical-target}
+\label{eq:panel-canonical-target}
 \end{equation}
 
 where applying $c_{Q_i}$ to the verified reference uses the jointly measurable reference renderer registered in Section~\ref{sec:theory}. The exact canonical numerical acceptance flag and loss are
@@ -3525,14 +3342,14 @@ where applying $c_{Q_i}$ to the verified reference uses the jointly measurable r
 \mathbf 1\!\left\{
 c_{Q_i}\!\left(\operatorname{ans}(o)\right)=Z_i
 \right\},
-\label{eq:pilot-adjudication-predicate}
+\label{eq:panel-adjudication-predicate}
 \\
 \ell_i^{\mathrm{can}}(o)
 &:=
 1-\operatorname{ok}^{\mathrm{can}}_i(o)
 =
 \ell^{\mathrm{can}}(Q_i,Y_i,o).
-\label{eq:pilot-item-loss}
+\label{eq:panel-item-loss}
 \end{align}
 
 The raw answer and reference renderer use the same typed schema and exact
@@ -3545,13 +3362,13 @@ tolerance. Answer-release coverage uses
 $I_i^{\mathrm{ans}}(o):=\mathbf 1\{\operatorname{ans}(o)\neq\varnothing\}$.
 A malformed, ambiguous, nonfinite, dimensionally incompatible, or out-of-range
 supplied answer is answered but incorrect; a no-answer, deferral,
-cap-exhausted, or handled launched-failure disposition is unanswered and
-maps to $\bot$. On eligible analysis-valid executions both have loss one.
+cap-exhausted, or handled runtime-failure disposition is unanswered when
+it is a sealed solver terminal action and maps to $\bot$. On eligible analysis-valid executions both have loss one.
 Coverage, accepted-answer
 risk, dispositions, and resources are reported separately from numerical
 loss; any composite utility is secondary and prospectively specified.
 
-Before prospective execution, every reference record must be recomputed and validated with exact rational or decimal arithmetic, or with certified interval arithmetic. Any explicit instruction such as ``round to the nearest integer'' belongs to the reference function before canonicalization and does not change the global precision. The renderer retains guard digits; it does not render to six digits and then quantize a second time. The formula, bound values, quantity kind, dimensions, units, and published answer are independently checked. A published answer that is coarser than six digits is not padded or silently replaced: the recomputation must be compatible with its implied rounding cell, or the item is declared ineligible under the frozen preallocation rule.
+Before prospective execution, every reference record must be independently recomputed and validated with exact rational or decimal arithmetic, or with certified interval arithmetic. Any explicit instruction such as ``round to the nearest integer'' belongs to the reference function before canonicalization and does not change the global precision. The renderer retains guard digits; it does not render to six digits and then quantize a second time. The formula, bound values, quantity kind, dimensions, units, and published answer are independently checked. A published answer that is coarser than six digits is not padded or silently replaced: the recomputation must be compatible with its implied rounding cell, or the item is declared ineligible under the frozen preallocation rule.
 
 The sole primary precision in this prospective protocol is
 
@@ -3563,7 +3380,7 @@ significant decimal digits, not decimal places. The registered normalized-expone
 
 \begin{equation}
 K=\lvert\mathcal Z_{\bot}\rvert=2+18\cdot10^5N_e,
-\label{eq:pilot-canonical-alphabet-size}
+\label{eq:panel-canonical-alphabet-size}
 \end{equation}
 
 including normalized zero and $\bot$. The exponent bounds are global operational-contract choices made before
@@ -3578,38 +3395,40 @@ ties, significand carry, exponent boundaries, signed zero, and malformed,
 ambiguous, nonfinite, and out-of-range values. A preregistered wider-bound
 sensitivity reports verdict changes.
 
-Only after the full confirmatory sealing point has been reached does the isolated adjudication process compute or reveal preregistered secondary sensitivity summaries at five and seven significant digits and reproduce the released FormulaReasoning baseline's strict $1\%$ relative-error implementation. These secondary adjudications and all of their derivatives remain unavailable to the outer development process and confirmatory-execution controllers before that point. Any repository-metric edge case, including a zero denominator, is reported as the released implementation handles it and is not silently repaired post hoc. These secondary scores never alter the six-digit primary verdict, and every item whose verdict changes across rules is listed. Historical outputs scored only under an earlier $5\%$ rule are labeled noncomparable and are not imported into a primary denominator.
+After the panel sealing gate, the isolated adjudication process computes the registered secondary sensitivity summaries at five and seven significant digits and reproduces the released FormulaReasoning baseline's strict $1\%$ relative-error implementation. No secondary scoring may change a frozen arm or feed into any scheduled execution. Any repository-metric edge case, including a zero denominator, is reported as the released implementation handles it and is not silently repaired post hoc. These secondary scores never alter the six-digit primary verdict, and every item whose verdict changes across rules is listed. Historical outputs scored only under an earlier $5\%$ rule are labeled noncomparable and are not imported into a primary denominator.
 
 Runtime and adjudication records are physically separated. Each model-visible
 item contains the complete question and supplied evidence, public $u(q)$,
 safe nonidentifying metadata, and an opaque cell identifier. Dataset, source,
-variant, template, allocation, future-phase, reference, grading, and target
+variant, template, allocation, reference, grading, and target
 identifiers or fields remain in custodied ledgers. No within-question solver,
 retriever, binder, executor, validator, repair, escalation, or pre-seal
-certification channel receives adjudication records. Authorized developmental
-feedback must pass through the release process. Batch scoring, shadow scoring,
-and external assessment obey Section~\ref{subsec:execution-confirmatory}.
+certification channel receives adjudication records. Outcome disclosure and external
+assessment obey Appendix~\ref{app:panel-execution}; no panel evidence
+can modify a scheduled arm.
 The reference custodian remains output-blind and cannot exercise
 output-specific scoring discretion; an unresolved output parse maps to $\bot$.
 
-Target-loss eligibility and exclusion are output-blind: they may not depend on a system output, correctness verdict, release, or branch. Wherever operationally possible, the isolated reference custodian applies the frozen rule without access to system outcomes. An item is never silently replaced after results are observed. A later-discovered contamination is retained in the public as-run record, assigned a deviation code, and excluded from any analysis whose registration requires uncontaminated status. A later discovery that an item is ill posed, that its reference maps to $\bot$, or that an item- or reference-level canonical contract is inapplicable may justify exclusion only when established independently of every solver output under the frozen rule. The record is retained without replacement, and the effect on every planned, launched, analysis-valid, target-loss-eligible, primary-included, and paired denominator is reported; scheduled and planned counts remain fixed, and the exclusion count is reported separately. A solver-output parse, grammar, ambiguity, or range edge case maps to $\bot$ under the frozen scorer and cannot retroactively make the item ineligible; a scorer-software defect is handled as a protocol deviation and sensitivity analysis rather than an output-conditioned exclusion. Because one terminal item has high leverage, release-specific late-exclusion sensitivities code each affected cell as loss zero and loss one. For a paired contrast, the reported lower and upper sensitivities are the minimum and maximum over the Cartesian product of the four assignments $(0,0)$, $(0,1)$, $(1,0)$, and $(1,1)$ for every excluded terminal pair. If a cell is both unlaunched and later found item-ineligible, item ineligibility takes precedence: the cell remains outside both the primary and pessimistic noncompletion denominators and enters only the registered late-exclusion sensitivity. None of these sensitivities is relabelled as the registered primary analysis.
+Target-loss eligibility and exclusion are output-blind: they may not depend on a system output, correctness verdict, release, or arm. Wherever operationally possible, the isolated reference custodian applies the frozen rule without access to system outcomes. An item is never silently replaced after results are observed. A later-discovered contamination is retained in the public as-run record, assigned a deviation code, and excluded from any analysis whose registration requires uncontaminated status. A later discovery that an item is ill posed, that its reference maps to $\bot$, or that an item- or reference-level canonical contract is inapplicable may justify exclusion only when established independently of every solver output under the frozen rule. The record is retained without replacement, and the effect on every planned, launched, analysis-valid, target-loss-eligible, primary-included, and paired denominator is reported; scheduled and planned counts remain fixed, and the exclusion count is reported separately. A solver-output parse, grammar, ambiguity, or range edge case maps to $\bot$ under the frozen scorer and cannot retroactively make the item ineligible; a scorer-software defect is handled as a protocol deviation and sensitivity analysis rather than an output-conditioned exclusion. For registered late-exclusion sensitivity, vary the affected
+binary losses jointly within each paired comparison and report the range;
+do not recode this as the primary comparison. Item ineligibility takes
+precedence over noncompletion in the intended eligible denominator.
 
-\Needspace{7\baselineskip}
 \subsection{Retained Solutions and Full-Solution Adjudication}
-\label{subsec:pilot-solution-adjudication}
+\label{subsec:panel-solution-adjudication}
 
 The mathematical endpoint is
 $\ell^{\mathrm{sol}}(q,y,o)$ from
 Equation~\ref{eq:theory-full-solution-loss}: the canonical answer
 must be correct and the retained derivation must be valid. The study
-assesses this endpoint using a frozen evidence contract and rubric.
+assesses comparable submitted evidence using a frozen contract and rubric.
 An empirical assessment is not infallible access to
 $\operatorname{Valid}(q,o)$.
 
 \paragraph{The sealed solution record.}
 
 Every launched policy uses the same terminal evidence contract, fixed at
-the accounting seal and disclosed to every release. The sealed solution
+the accounting seal and disclosed to every arm. The sealed solution
 identifies the target, givens, assumptions and unit/sign conventions;
 retained claims, semantic bindings, inputs and justifications; dependencies
 to the answer, including used object/relation versions, scope and checks;
@@ -3629,12 +3448,14 @@ must replace or justify affected claims and recompute or revalidate surviving
 dependents; changed flags, stale descendants and cancelling mistakes do not
 suffice. Construction, selection, rendering and checking consume runtime
 resources. Later assessors cannot supply missing work or select a more
-favorable graph after reference access.
+favorable graph after reference access. The direct arm is asked for a released answer and
+brief supporting derivation in its one call. Missing evidence is not
+filled in by requesting another call or inspecting hidden reasoning.
 
 Failure dispositions may retain partial or empty derivations with reasons;
 canonical failure already settles full-solution failure. Catastrophic
 incompleteness without a terminal action has no fabricated solution or
-assessment (Section~\ref{subsec:pilot-retry-policy}). By contrast, missing
+assessment (Section~\ref{subsec:panel-execution}). By contrast, missing
 or unassessable evidence on an existing terminal submission does not erase
 its numerical execution record.
 
@@ -3642,11 +3463,12 @@ its numerical execution record.
 
 The accounting seal fixes assessor roles/qualifications or automated
 configurations, evidence, tools, reconciliation and record requirements,
-and common per-record cap $B_{\mathrm{assess}}$ across versions and phases.
-Checking is charged to adaptation or evaluation without enlarging runtime
-budgets or authorizing corrective solver calls. The assessor is separate
-from runtime validation, admission and the microscope, and cannot change
-a submission or output-blind eligibility.
+and common per-record cap $B_{\mathrm{assess}}$ across arms for comparable
+evidence. Post-seal checking is charged to evaluation without enlarging
+runtime budgets or authorizing corrective solver calls. The assessor's
+role is separate from runtime validation, admission, and post-seal
+trace coding. The assessor cannot change a submission or output-blind
+eligibility.
 
 The rubric checks interpretation/assumptions, formula scope, binding,
 dimensions/units/signs, arithmetic or justified approximation, dependency and
@@ -3654,7 +3476,7 @@ repair integrity, and support for the answer. Alternative valid derivations
 are accepted without matching the reference's wording or order.
 
 Each read-only pseudonymized packet contains the question, public metadata,
-submitted derivation and permitted evidence. Mask branch, release, phase,
+submitted derivation and permitted evidence. Mask arm, release,
 and comparative outcomes where unnecessary. Mask the canonical verdict
 throughout the first assessment pass. Neutral identifiers link objects to
 custodied hashes. Record recognizable
@@ -3666,14 +3488,14 @@ The first pass records checked evidence and invalid/unresolved dependencies
 before joining the canonical verdict. Further reference-assisted checking
 requires its registered procedure and release gate. Preserve initial and
 reconciled judgments, reasons, responsible identities/configurations and
-resources; neither operator nor microscope can override them to make an
-episode successful.
+resources; neither the operator nor a diagnostic coder can override a
+judgment to make a cell successful.
 
 For a sealed record $o$, the final derivation assessment is
 \begin{equation}
 d_i(o)\in
 \{\mathrm{valid},\mathrm{invalid},\mathrm{unassessable}\}.
-\label{eq:pilot-derivation-assessment}
+\label{eq:panel-derivation-assessment}
 \end{equation}
 Here \emph{valid} means that the assessor has checked the required
 retained claims and dependencies and recorded supporting evidence.
@@ -3726,7 +3548,7 @@ Define the assessed full-solution status at that cutoff by
 &\operatorname{ok}^{\mathrm{can}}_i(o)=1,\
 \widetilde d_i(o)\in\{\mathrm{unassessable},\mathrm{pending}\}.
 \end{cases}
-\label{eq:pilot-solution-status}
+\label{eq:panel-solution-status}
 \end{equation}
 Missing or unresolved derivation evidence does not make an item ineligible,
 remove it from the canonical denominator, or turn it into an unlaunched cell.
@@ -3737,833 +3559,248 @@ conditionally on the resolved judgments; they do not correct for
 mistaken valid or invalid judgments.
 
 \paragraph{Timing and feedback authority.}
-A sealed adaptive assessment may inform authorized development under
-Section~\ref{subsec:execution-development}. Replay feedback and confirmatory
-assessment follow Section~\ref{subsec:execution-confirmatory}.
-Log each assessment's gate, evidence access, and checking resources.
+Assessment follows the panel sealing and disclosure rules in
+Appendix~\ref{app:panel-execution}. Log each assessment's gate, evidence
+access, and checking resources. Assessors cannot alter an arm or reopen a
+scheduled cell.
 
-\Needspace{7\baselineskip}
-\subsection{Frozen Releases and the Starting Shadow}
 
-\label{subsec:pilot-frozen-releases}
+\subsection{Arm Definitions}
+\label{subsec:panel-arms}
 
-The complete release after episode $t$ is $S_t$, with a content-addressed
-manifest and development budget $B_t$. The requested base model, provider,
-decoding configuration and provider-retry policy are invariant through $S_8$.
-Each attempt uses a read-only release clone. Runtime components, the separate
-frozen evaluation manifest, execution observations and comparability are
-specified in Section~\ref{subsec:execution-manifests}. The evaluation manifest
-also fixes item assignment and $B_{\mathrm{eval}}$ under
-Section~\ref{subsec:ledger-registration}. ``Frozen'' is client-visible,
-not a guarantee against hidden provider drift.
+Every question is scheduled in each of the following three arms, with the
+same requested base model, exact reference-stripped question, shared public
+metadata, and frozen numerical scoring contract.
 
-For each development item $Q_t$, two first-contact branches are scheduled before the reference is revealed. A launched adaptive cell executes under $(S_{t-1},B_{t-1})$, while a launched shadow cell executes under $(S_0,B_0)$. Here and below, $\operatorname{Run}(S,Q;\xi)$ also depends on the applicable branch- and phase-specific execution manifest, interaction environment, budget, cache, and reset policy; suppressing those indices does not make $S$ alone determine the execution or its law. Let $\mathsf{Rec}_t^{\mathrm{adapt}}$ and $\mathsf{Rec}_t^0$ denote the sealed scheduled-branch records. For a launched branch that durably seals a terminal action, the corresponding record and action satisfy
-
-\begin{align}
-\mathsf{Rec}_t^{\mathrm{adapt}}
-&:=
-\operatorname{Seal}\!\left(
-\operatorname{Run}(S_{t-1},Q_t;\xi_t^{\mathrm{adapt}})
-\right),
-\label{eq:pilot-adaptive-first-contact}\\
-\mathsf{Rec}_t^{0}
-&:=
-\operatorname{Seal}\!\left(
-\operatorname{Run}(S_0,Q_t;\xi_t^{0})
-\right),
-\label{eq:pilot-shadow-first-contact}\\
-\widehat O_t^{\mathrm{adapt}}
-&:=\operatorname{term}(\mathsf{Rec}_t^{\mathrm{adapt}}),
-\qquad
-\widehat O_t^0
-:=\operatorname{term}(\mathsf{Rec}_t^0).
-\label{eq:pilot-first-contact-actions}
-\end{align}
-
-The variables $\xi_t^{\mathrm{adapt}}$ and $\xi_t^0$ collect observable or
-controllable randomness and provider metadata; request identifiers are not
-seeds. The map $\operatorname{term}$ extracts the sealed terminal solution
-record and its immutable evidence links. Every scheduled cell receives an
-execution or status record, but an unlaunched or catastrophically incomplete
-cell has no fabricated terminal action or loss. Launch and failure rules are
-defined in Section~\ref{subsec:pilot-retry-policy}.
-
-Development pairing is a whole-system comparison: the adaptive budget
-$B_{t-1}$ may differ from the shadow's $B_0$. The separate matched
-$B_{\mathrm{eval}}$ applies only to final-development and terminal evaluation.
-Branch caps and realized consumption accompany outcomes. At $t=1$, both
-branches use $S_0$ in two isolated realizations.
-
-The shadow is evaluation instrumentation and supplies no developmental
-feedback. Its outcome-bearing records remain embargoed until the
-\emph{confirmatory sealing point}: $S_8$ and the adaptation ledger are frozen
-and all sixteen final-development and terminal records have sealed.
-Sections~\ref{subsec:execution-development}--\ref{subsec:execution-isolation}
-specify fixed branch slots, quotas, provider-plane separation, computation
-and disclosure gates, and the alternative irrevocable abort-sealing
-certificate. A premature shadow disclosure loses the isolated-shadow
-interpretation under Section~\ref{subsec:ledger-deviations}.
-
-\Needspace{7\baselineskip}
-\subsection{Sequential Development Episode}
-
-\label{subsec:pilot-development-episode}
-
-For $t=1,\ldots,D$, the controller follows this sequence.
-\begin{enumerate}[leftmargin=*,itemsep=4pt,topsep=4pt]
-\item \textbf{Reveal, run, and seal first contact.}
-Release only the current reference-stripped runtime item to the scheduled
-adaptive $S_{t-1}$ and shadow $S_0$ branches. Each uses fresh local state and
-its frozen policy without human intervention. The terminal answer, retained
-derivation, and supporting evidence seal together.
-
-\item \textbf{Adjudicate and diagnose through the adaptive gate.}
-At the adaptive gate in Section~\ref{subsec:execution-development}, score
-and assess the sealed terminal action under
-Section~\ref{subsec:pilot-solution-adjudication}. The operator and bounded
-microscope may inspect only authorized, available evidence.
-
-\item \textbf{Propose and test reusable revisions.}
-The operator may change permitted runtime prompts, controller code, schemas,
-parsers, tools, retrieval, validators, executors, motifs, relations, tests,
-or development budgets. The study invariants in
-Section~\ref{subsec:pilot-frozen-releases} and all sealing rules remain fixed.
-A proposal may be motivated by the current question but may not branch on
-its identifier, embed its answer, hide a literal or paraphrased question
-as a runtime exemplar, encode a source-instance lookup, or introduce an
-unreported item-specific exception. Reference-derived current-item fixtures
-stay in an isolated test partition unavailable to runtime and retrieval.
-Reusable rules retain scope and provenance. All tests and external accesses
-obey the frozen corpus, synthetic-generation, repository, and egress rules;
-unrevealed candidates and answer sources may not be searched.
-
-\item \textbf{Decide every candidate.}
-Record Accept, Reject, Defer, or Ambiguous, with reasons, tests, and costs.
-Only accepted candidates enter the release. Motif and relation candidates
-use the admission policy active at the start of the episode. A co-bundled
-policy revision takes effect only after those decisions and cannot certify
-its own candidates retroactively. Numerical success, assessed full-solution
-success, or a runtime-validator pass does not automatically admit working
-nodes or relations. Every reusable claim needs its own scoped admission
-evidence; invalid or unresolved intermediate material remains audit evidence
-unless a separately checked repair or resolution supports a candidate.
-
-\item \textbf{Freeze the next release.}
-For accepted bundle $\Delta_t^{\mathrm{acc}}$, set
-\begin{equation}
-S_t=\operatorname{Freeze}\!\left(S_{t-1}\oplus\Delta_t^{\mathrm{acc}}\right).
-\label{eq:pilot-version-transition}
-\end{equation}
-Seal the full diff, component hashes, tests, rationale, and resource links.
-If no change is accepted, record $S_t=S_{t-1}$.
-
-\item \textbf{Replay after a changed release.}
-Apply the same-item replay rule and episode-8 evaluation boundary in
-Section~\ref{subsec:execution-confirmatory}.
-\end{enumerate}
-
-Register immutable caps on calls, native tokens, charges, tools/compute,
-elapsed time and active human effort. Each cap is registered as
-episode-limiting, adaptation-stream-limiting, cell-nonlaunching, or globally
-stopping; its treatment is fixed before outcomes. Release budgets $B_t$ stay
-within this envelope. Exhausting the adaptation allocation stops revisions
-and yields later no-change releases while protecting the reserved evaluation
-allocation, unless a global stop applies. The field-by-field matched outer
-$B_{\mathrm{eval}}$ uses frozen endpoint-configuration hashes, leaves internal
-routing/stopping intact and permits different realized consumption.
-
-Replay fit and numerical/full-solution transitions have the descriptive
-interpretation in Section~\ref{subsec:audit-interpretation}, not identified
-causal repair or fresh transfer.
-
-\Needspace{7\baselineskip}
-\subsection{Inference, Retry, and Branch-Stopping Rules}
-
-\label{subsec:pilot-retry-policy}
-
-The manifest fixes a phase-independent launch boundary. A scheduled cell becomes launched at the earliest of (i) durable handoff of $Q$ or any question-bearing field to a branch-visible component and (ii) commencement of any branch-specific operation of the frozen within-question policy, including a registered local operation. The controller atomically appends the launch event at or before that handoff or operation. An unlaunched cell therefore means that the question remained confined to the isolated schedule controller and was never visible to the solver, retriever, tools, branch-local infrastructure, human operator, or microscope. Exact-response reuse is permitted only in the separately labelled secondary deployment-cache condition and never constitutes a primary scheduled cell. A failure before the launch boundary produces an explicit unexecuted record; after that boundary, a failure cannot be reclassified as nonlaunch. Any physically executed preflight, control, or infrastructure events are logged separately. If an adaptive first-contact cell does not launch, the episode records no target loss and permits no question-, output-, or adjudication-driven diagnosis or revision; absent a separately registered study-stop rule, it freezes a no-change release.
-
-Every released system fixes its own inference budget and terminal policy within the immutable study caps. In the proposed pilot implementation, the language model proposes one local action per call. A formally invalid, unparsable, or schema-invalid returned action consumes one semantic action attempt. At most two action attempts are permitted for a step, and the manifest also fixes finite question-level maxima for total semantic actions, model calls, tool calls, and runtime. Reaching any maximum stops that branch with the registered no-answer, cap-exhausted, or infrastructure disposition. A semantically poor but formally legal action is not intercepted merely because an auditor would prefer another reasoning path. It proceeds under the frozen system until a terminal proposal or another registered stopping condition is reached.
-
-Provider retries are distinct from semantic action retries. Retry eligibility is content-independent and limited to preregistered transport or service states for which no usable response was returned. An eligible retry repeats the identical request hash; every physical call is logged and charged. A timeout is recorded as an execution of unknown remote completion status and is charged whenever observed or billed. The first eligible usable response is the response used: the controller may not choose among returned responses on the basis of their content. The manifest fixes eligible status codes, maximum provider attempts, backoff, timeout, and exhaustion disposition.
-
-Repair, deferral, and escalation inside a runtime attempt are available only if they are already encoded in the released system. Their prompts, evidence interfaces, call limits, deterministic rechecks, and fallbacks are frozen in that version. No active branch may expand into an unbounded sequence of corrective calls. Once a scheduled branch has launched, exhaustion of its frozen runtime budget or a provider/infrastructure failure handled by its retry rule ordinarily produces a controller-sealed registered terminal disposition, maps to $\bot$, and receives canonical and full-solution loss one when the execution is otherwise analysis-valid and the item is target-loss eligible. If a catastrophic post-launch failure prevents even the preregistered watchdog from durably sealing that disposition, the record is launched-but-incomplete and analysis-invalid, with null terminal-action and loss fields; the controller does not fabricate an output. Any later response from the failed or timed-out request is quarantined and may neither replace the sealed record nor enter a later-visible cache. By contrast, a study-level cap or infrastructure failure that prevents the branch from launching yields an unexecuted scheduled cell: it is recorded as missing and as protocol noncompletion, not as an answer produced by the scheduled release. The mandatory pessimistic eligible planned-cell feasibility summary assigns such an otherwise target-loss-eligible cell loss one while preserving its nonoutput status; it is not substituted for the primary analysis-valid executed-cell canonical-loss summary.
-
-\Needspace{7\baselineskip}
-\subsection{Runtime Assurance and Post-Seal Microscopes}
-
-\label{subsec:pilot-runtime-assurance}
-
-The reference-blind runtime validator can route the active execution;
-the post-seal microscope can propose later revisions
-(Section~\ref{subsec:audit-authority}); the external assessor judges the
-sealed submission (Section~\ref{subsec:pilot-solution-adjudication}).
-Neither post-seal channel can amend it. Prompt, validator,
-admission-policy, and repair changes are versioned and charged within the
-whole-system bundle.
-
-\Needspace{7\baselineskip}
-\subsection{Final Replay and Terminal Evaluation}
-
-\label{subsec:pilot-final-replay-terminal}
-
-Subject to the gates in Section~\ref{subsec:execution-confirmatory},
-schedule one final $S_8$ replay per development question under
-$B_{\mathrm{eval}}$. These eight replays measure exposed-item fit under
-the terminal budget; official within-episode replays use $B_t$.
-For the four reference-stripped terminal questions, schedule both $S_0$ and
-$S_8$ under matched $B_{\mathrm{eval}}$. A frozen algorithm and seed
-balance version-first order as far as four items permit. Retain timing,
-returned provider identifiers, and usage for both batches.
-
-Applying two versions to four questions schedules eight version--item cells across four planned paired terminal dependence-family units. For $j\in\{0,8\}$, let $\mathcal I_j^{\mathrm{valid}}$ contain exactly the terminal-item indices for which cell $(j,h)$ launches, is analysis-valid, and remains target-loss eligible. Define
-\begin{equation}
-\mathcal I_{0,8}^{\mathrm{pair}}
-:=
-\mathcal I_0^{\mathrm{valid}}\cap\mathcal I_8^{\mathrm{valid}}.
-\end{equation}
-
-Retain the raw $2\times4$ matrix, including missing, invalid and excluded
-cells. Both readouts use the same eligible executed-cell paired intersection,
-including unresolved derivations. It has at most four item units; its
-contrast is undefined if empty and can differ from the difference of release
-means under asymmetric inclusion. Report the sole planned $S_0\to S_8$
-contrast and all release/pair counts under
-Section~\ref{subsec:pilot-outcomes}.
-
-\Needspace{7\baselineskip}
-\subsection{Caches, State Isolation, and Immutable Artifacts}
-
-\label{subsec:pilot-isolation}
-
-Sections~\ref{subsec:execution-isolation} and
-\ref{subsec:execution-manifests} specify isolation, caches, and artifact
-identity.
-
-\Needspace{7\baselineskip}
-\subsection{Evidence About Procedural Reuse}
-\label{subsec:pilot-reuse-evidence}
-
-Apply the trace audit in Section~\ref{subsec:audit-interpretation}. Record
-how operations and repairs map to descriptive stages. Across releases
-retain admissions, replacements, revocations, unused support, and changes
-to interfaces, prompts, fallback, validation, stopping, and budgets.
-
-\Needspace{7\baselineskip}
-\subsection{Prospective Resource Ledger}
-
-\label{subsec:pilot-resource-ledger}
-
-Report the resource vectors by immutable scope and the exact-once physical
-total at $T_{\mathrm{report}}$
-(Equation~\ref{eq:physical-study-resources}) under
-Section~\ref{subsec:ledger-resources}. Report known subtotals and
-unavailable-event counts for incomplete coordinates; do not claim to
-measure unreported provider-internal work. Scheduled but unperformed
-work consumes nothing; actual prelaunch work is charged.
-
-The operational lifecycle vectors in
-Equations~\eqref{eq:prospective-lifecycle-resources}--\eqref{eq:average-prospective-lifecycle-resources}
-use actual registered deployments; absent those deployments, lifecycle
-costs are projections. Report optional scenarios separately from native
-resource and correctness readouts.
-
-\Needspace{7\baselineskip}
-\subsection{Outcomes and Planned Analysis}
-
-\label{subsec:pilot-outcomes}
-
-The primary development readout is the planned paired first-contact record matrix
-
-\begin{equation}
-\left\{
-\bigl(
-\mathsf{Rec}_t^{\mathrm{adapt}},
-\mathsf{Rec}_t^0,
-Z_t
-\bigr)
-:
- t=1,\ldots,D
-\right\}.
-\label{eq:pilot-first-contact-matrix}
-\end{equation}
-
-The displayed target is an authorized post-embargo join, not evidence of
-development access after adaptive nonlaunch. Report each branch's planned,
-launched, analysis-valid, target-eligible and included counts, with the
-available paired count. Sixteen first-contact cells are planned ($D=8$ per
-branch). Only eligible valid executed cells with sealed actions enter the
-primary summaries in Section~\ref{subsec:adaptive-estimands}; nonlaunch,
-incompleteness, exclusions and invalidity remain visible without fabricated
-losses. Distinguish correct, answered-incorrect and no-answer transitions;
-the latter two have loss one when included.
-
-For each sealed terminal action, available separately sealed numerical
-and derivation adjudication records are joined under the applicable
-disclosure gate. An absent terminal action has no fabricated score or
-full-solution status; its corresponding fields remain null. Full-solution
-statuses and the cross-tabulation
-with canonical correctness accompany every phase's record matrix,
-with noncompletion and analysis-invalid cells identified separately.
-
-The shadow matrix and every summary derived from it are computed only after the confirmatory sealing point and the shadow embargo has been lifted. Because the $t=1$ pair uses $S_0$ in both branches, that available pair is reported separately. The study reports both the full available-pair prequential contrast and the contrast on the available paired subset of $t=2,\ldots,8$; neither is an adaptation-effect estimator. Under asymmetric nonlaunch, analysis invalidity, or target-loss exclusion, either paired contrast uses the common primary-included intersection and need not equal the difference between the corresponding branch-specific means.
-
-\Needspace{5\baselineskip}
-The study additionally reports:
-
-\begin{itemize}
-
-    \item the originally sealed first-contact record and the one official post-update same-item replay for each changed release, with no-change episodes marked structurally inapplicable and unlaunched scheduled replays marked missing;
-
-    \item the planned eight-cell final-$S_8$ development-replay matrix, its analysis-valid executed-cell canonical-loss mean when defined, and its planned, launched, analysis-valid, target-loss-eligible, and primary-included counts;
-
-    \item the planned $S_0$--$S_8$ $2\times4$ terminal matrix, both release-specific analysis-valid executed-cell canonical-loss means when defined, each release's planned, launched, analysis-valid, target-loss-eligible, and primary-included counts, the available-pair denominator, and the planned $S_0\to S_8$ paired endpoint contrast when at least one complete pair is available;
-
-    \item canonical coverage and accepted-answer risk alongside end-to-end
-    canonical loss on the same launched, analysis-valid,
-    target-loss-eligible cells for the relevant phase and release;
-
-    \item assessed full-solution passes, failures, and unresolved
-    outcomes, their common denominators, unresolved-assessment and
-    paired-contrast ranges, and the reasons and resources for
-    unresolved judgments;
-
-    \item terminal dispositions, runtime-validation routes, repair, deferral, and escalation where present;
-
-    \item prompt, motif, graph, code, validator, and tool changes by episode;
-
-    \item accepted, rejected, deferred, and ambiguous revision counts;
-
-    \item the four scope-specific prospective resource vectors, their exact-once physical-study total, cumulative adaptation vectors and any preregistered dated valuations, and---only where actual registered deployments occur---the version-specific deployment, prospective-lifecycle, and per-deployment-average vectors; and
-
-    \item trace-supported procedural-use and failure categories, retained dependency defects, assessment disagreements, regressions, and protocol deviations.
-
-\end{itemize}
-
-A launched non-answer disposition---including no-answer, deferral, cap exhaustion, or handled failure---counts as noncoverage and remains in the end-to-end loss denominator with loss one when the cell is otherwise analysis-valid and target-loss eligible. An unlaunched cell is excluded from the primary coverage denominator and reported separately through the planned, launched, analysis-valid, target-loss-eligible, and primary-included counts, so protocol noncompletion is not conflated with system abstention. Let $g$ identify the reported phase--branch or phase--release collection. Let $\mathcal C_g$ be its launched, analysis-valid, target-loss-eligible scheduled cells; let $\widehat O_i$ be the sealed terminal action for $i\in\mathcal C_g$; and let $\mathcal N_g$ be its scheduled unlaunched cells that remain otherwise eligible under the frozen output-blind item and deviation rules. The mandatory pessimistic feasibility summary for collection $g$ is
-
-\begin{equation}
-\widehat R_{\mathrm{plan},1}^{\mathrm{can}}(g)
-:=
-\frac{
-\sum_{i\in\mathcal C_g}\ell_i^{\mathrm{can}}(\widehat O_i)+|\mathcal N_g|
-}{
-|\mathcal C_g|+|\mathcal N_g|
-},
-\label{eq:pilot-pessimistic-planned-cell-risk}
-\end{equation}
-
-when the denominator is nonzero. Launched analysis-invalid cells, target-ineligible or late-excluded cells, and contaminated cells lie outside both $\mathcal C_g$ and $\mathcal N_g$ and remain visible in the scheduled matrix and exclusion counts. Equation~\ref{eq:pilot-pessimistic-planned-cell-risk} is labelled \emph{eligible planned-cell noncompletion coding}, not a solver output or a substitute for the analysis-valid executed-cell canonical-loss mean. The scheduled-cell matrices and completion counts remain the primary record; the executed-cell and pessimistically coded summaries are complementary views, and neither is reported alone as ``the'' accuracy. Every branch mean, paired contrast, coverage fraction, accepted-answer risk, or pessimistic summary is reported as undefined when its defining set or denominator is empty; in particular, the $t=2{:}8$ paired contrast can be undefined even when the full $t=1{:}8$ paired contrast is defined.
-
-\paragraph{Full-solution summaries on the same executed cells.}
-
-For every reported collection $g$, use the same eligible executed-cell
-set $\mathcal C_g$ for both correctness readouts. Partition it into
-$\mathcal P_g^{\mathrm{sol}}$,
-$\mathcal F_g^{\mathrm{sol}}$, and
-$\mathcal U_g^{\mathrm{sol}}$ according to
-Equation~\ref{eq:pilot-solution-status}. The last set contains unresolved solution assessments, including pending
-work at the declared cutoff, and is distinct from the unlaunched
-set $\mathcal N_g$. Report pending counts and process states separately
-from completed-unassessable judgments, without changing the common
-denominator or overriding an established failure.
-Report all three counts, the assessed-pass fraction, and
-\begin{equation}
-\widehat{\mathcal R}^{\mathrm{sol}}(g)
-:=
-\left[
-\frac{|\mathcal F_g^{\mathrm{sol}}|}{|\mathcal C_g|},
-\frac{|\mathcal F_g^{\mathrm{sol}}|
-+|\mathcal U_g^{\mathrm{sol}}|}{|\mathcal C_g|}
-\right],
-\qquad |\mathcal C_g|>0.
-\label{eq:pilot-solution-assessment-range}
-\end{equation}
-This range varies only the unresolved binary losses, conditionally on the
-resolved judgments; it is not a population confidence interval. An assessed-pass fraction is labelled as such;
-its complement includes unresolved records and is not labelled an
-observed mathematical error rate.
-
-For paired summaries, retain the canonical comparison's common eligible
-executed-cell intersection, including pairs with unassessable or pending derivations.
-Use the lower and upper contrast bounds in
-Equation~\ref{eq:solution-paired-assessment-range}, together with the
-underlying paired statuses. Do not restrict the comparison to whichever
-records happen to be assessable. A canonical incorrect-to-correct
-transition and an assessed full-solution fail-to-pass transition are
-reported separately; an unresolved-to-pass transition is not relabelled
-as a confirmed error correction.
-
-The planned-cell noncompletion sensitivity can also accompany this
-endpoint. With $n_g=|\mathcal C_g|$ and
-$m_g=|\mathcal N_g|$, its completion range is
-\begin{equation}
-\left[
-\frac{|\mathcal F_g^{\mathrm{sol}}|+m_g}{n_g+m_g},
-\frac{|\mathcal F_g^{\mathrm{sol}}|
-+|\mathcal U_g^{\mathrm{sol}}|+m_g}{n_g+m_g}
-\right],
-\qquad n_g+m_g>0.
-\label{eq:pilot-solution-planned-range}
-\end{equation}
-It explicitly codes eligible nonlaunch as failure without creating a
-solution record. It has the same exclusions and protocol interpretation
-as Equation~\ref{eq:pilot-pessimistic-planned-cell-risk}.
-
-Report the full cross-tabulation of canonical correctness and
-derivation assessment, including numerical passes obtained with
-identified retained defects. Supporting evidence, disagreements,
-assessment effort, the reason for every unassessable judgment, and the
-cutoff/process state for every pending assessment accompany the counts. The study does not elicit predictive-policy
-probability kernels, estimate the induced solution-distribution log
-loss, or use a token probability as either quantity.
-
-Report item-level outcomes, complete release diffs, and cumulative resource
-paths. Executed-cell fractions condition on the realized included cells;
-planned-cell and late-exclusion sensitivities retain their stated codings.
-The population, causal, and replication limits are collected in
-Section~\ref{subsec:pilot-scope}.
-
-Any descriptive statement that improvement followed a \emph{relevant}
-admitted motif uses a mapping produced by a preregistered outcome-blind
-procedure after $S_8$ and the adaptation ledger are frozen and all terminal
-records have sealed, but before any terminal output or adjudication is
-unsealed for analysis or full-solution assessment. The isolated reference
-role maps terminal question requirements to the then-frozen motif-type
-vocabulary; the resulting artifact remains inside the isolated reference
-archive and is unavailable to the terminal-execution controller.
-
-The execution trace separately records whether each mapped motif was
-actually retrieved, bound, executed, checked, and retained. The derivation
-assessment separately records whether that retained use was judged valid,
-invalid, or unassessable.
-
-\Needspace{7\baselineskip}
-\subsection{Integrity Checks and Deviation Handling}
-
-\label{subsec:pilot-integrity}
-
-The controller checks authorized information access, seal timing, release
-and configuration hashes, caps and retries, revision provenance, cache and
-write barriers, evidence immutability, adjudication rules, and ledger
-reconciliation. Appendix~\ref{app:ledgers-manifest} provides the finite
-deviation-to-analysis map and cross-ledger checks. A prohibited disclosure
-contaminates every downstream release or execution for which it was available,
-whether or not influence can be proved. Preserve the as-run record and all
-dated corrections. A defect limited to one endpoint or resource coordinate
-does not silently invalidate unaffected outcomes; missing derivation evidence
-and incomplete resource measurements retain their separate treatments.
-
-\Needspace{7\baselineskip}
-\subsection{Scope of Inference}
-\label{subsec:pilot-scope}
-
-The study documents one $S_0\to S_8$ development path. It reports first-contact
-outcomes, exposed-item fit, four prospectively untouched endpoint pairs,
-procedural-use evidence, unresolved judgments, and resources. Its summaries
-are descriptive, without population $p$-values, confidence intervals, or
-claims of population superiority. Single hosted-model realizations do not
-estimate decoding variability. Pairing fixes the realized item but does not
-randomize versions, remove provider drift, or identify component-wise or
-whole-bundle causal effects.
-
-Section~\ref{subsec:identification-pilot} sets out the limits on
-theoretical interpretation and component attribution.
-Controlled order, assurance-policy, and stage interventions require their
-own prospectively specified platforms, registries, environments, and
-budgets.
-
-\Needspace{7\baselineskip}
-\subsection{Separate Prospective Frozen Three-Arm Panel}
-\label{subsec:frozen-three-arm-panel}
-
-The development study above follows changes across releases. The
-frozen-panel study instead asks what access to one fixed store changes
-at solve time, with no development or separate terminal stage within the
-panel. The intended size is 100 questions, subject to verification of
-the final eligible roster and count. This is an outline, not a completed
-registration or a report of results.
-
-Before evaluation, register the eligible roster, releases, model and
-settings, arm order, resource and stopping rules, scoring, and analysis.
-Exclude known tuning questions and their dependence-family siblings
-under the registered exposure rule, and report any remaining exposure
-limitations. Freeze the store and all workflows before evaluation; no
-panel result may be used to revise an arm during the comparison.
-
-Schedule every question in all three arms, using isolated sessions, the
-same base model, and a common reference and canonical scoring rule:
 \begin{enumerate}[leftmargin=*,itemsep=3pt,topsep=3pt]
-\item \textbf{Courtroom with a populated store.} The frozen workflow can
-retrieve and use the admitted procedures and relations.
-\item \textbf{Courtroom with an empty store.} Use the same workflow,
-model settings, runtime checks, and caps, but no access to the populated
-store or its menu. The same fallback may construct and bind procedures
-as needed.
-\item \textbf{One-call baseline.} The same model answers directly in one
-API call, without the external Courtroom workflow, procedural store, or
-tools. The model can reason within that call.
+\item \textbf{Courtroom with the populated store ($\mathrm{on}$).}
+The frozen workflow can retrieve, bind, validate, and execute the admitted
+procedures and relations under its registered policy. The ordinary fallback
+remains available.
+\item \textbf{Courtroom with an empty store ($\mathrm{empty}$).}
+Use the same controller, prompt policy, model settings, permitted tools,
+runtime checks, caps, and fallback, except that no stored procedure,
+relation, index content or menu from the populated arm is accessible.
+The workflow can propose and bind procedures using the ordinary fallback.
+Disclose any additional difference as a deviation rather than attributing
+it to the store.
+\item \textbf{Direct one-call baseline ($\mathrm{direct}$).}
+The same model receives the question and common output instructions in
+one API call, without the Courtroom controller, procedural store or
+external tools. The model may reason within that call. This is a
+different workflow and has its own registered call and resource limits;
+the comparison does not assert equal actual compute.
 \end{enumerate}
 
-The primary contrast is the paired difference in canonical correctness
-and solve-time resource use between populated and empty Courtroom.
-Secondary comparisons with the one-call baseline describe the complete
-workflows under their specified call and resource limits. Assess retained
-derivations separately under the same rubric where comparable evidence
-is available, and distinguish unavailable or unresolved assessments.
-Report planned, completed, and eligible paired counts, with noncompletion
-and its costs visible. Use prespecified, outcome-blind criteria to count
-questions with applicable support, and report observed retrieval, execution,
-and retention separately. State each denominator and any unassessable
-cases; do not restrict the primary comparison to questions on which a motif
-was used. These contrasts do not estimate the effect or cost of building
-the store, or establish lifecycle break-even.
+\subsection{Execution, Stopping, and Sealing}
+\label{subsec:panel-execution}
 
-\section{Execution, Isolation, and Replay Specification}
-\label{app:execution-replay}
+Commit one scheduled cell per question and arm. Register arm order and
+scheduling before any runs, use isolated fresh sessions and prevent
+cross-cell state, cache, or answer reuse. Record the requested
+model/provider and observed response and timing metadata: fixing the
+client-visible configuration does not guarantee fixed provider kernels.
+Log all resource caps and failures. In populated and empty arms the
+registered finite action, call, timeout, and repair limits are common.
+Transport retries, if allowed in those arms, are separate from semantic
+action retries, use the same request hash, depend on preregistered service
+conditions rather than content, and retain costs. Use the first eligible
+usable response. The direct arm makes no second request in a primary
+cell. A repeat, if separately authorized, is not a substitute for any
+scheduled primary record.
 
-This appendix specifies the execution and disclosure gates for the
-$D=8$, $H=4$ development study in Section~\ref{sec:pilot-design}.
+Launch is the earliest durable question-bearing handoff or start of any
+arm-specific inference operation. Seal a prerelease proposal and terminal
+action as applicable, with retained evidence, dispositions, and measured
+resources; diagnose only under the allowed post-seal access rules.
+Malformed responses remain visible. An eligible analysis-valid launched
+record with a sealed solver terminal no-answer is an error, including
+one issued after a handled runtime failure. A nonlaunch or a control-only
+record without a durably sealed solver terminal action does not supply
+an answer or ordinary loss, whether the transport or infrastructure
+incident is unresolved or settled. Record the control status and
+unknown remote execution or charges separately; never promote late
+responses or retry output into an earlier committed record.
 
-\subsection{Development-Episode Execution}
-\label{subsec:execution-development}
+Maintain embargoes on comparative results and protected evidence until
+all scheduled cells seal or an irrevocable registered stop accounts for
+every unfinished cell. No result changes any scheduled workflow.
+Appendix~\ref{app:panel-execution} specifies manifests, isolation,
+retry evidence, and disclosure.
 
-For development episode $t\in\{1,\ldots,8\}$ and branch
-$b\in\{\mathrm{adapt},0\}$, set
-$S_{t,\mathrm{adapt}}:=S_{t-1}$ and $S_{t,0}:=S_0$.
-The phase-independent launch boundary is crossed at the earliest
-durable question-bearing handoff or branch-specific operation
-specified in Section~\ref{subsec:pilot-retry-policy}. Define
-\begin{equation}
-L_t^b
-:=
-\mathbf 1\!\left\{
-\text{branch $b$ crosses the registered launch boundary in episode $t$}
-\right\}.
-\end{equation}
+\subsection{Resources and Procedural-Use Evidence}
+\label{subsec:panel-resources}
 
-Use the release/branch/phase-specific $\operatorname{Run}(S,Q;\xi)$ and
-recorded environment, budget, cache, reset and randomness conventions of
-Section~\ref{subsec:pilot-frozen-releases}. The phase budgets are fixed in
-Sections~\ref{subsec:pilot-development-episode}
-and~\ref{subsec:pilot-final-replay-terminal}.
+Compare native solve-time resource coordinates of paired arms on the
+registered comparability and measurement-availability sets. Log all
+actual consumption, including failed calls, prelaunch work, and
+unsettled usage, without assigning zero to unknown quantities. Report
+panel evaluation and research-only overhead separately from framework
+construction and upkeep, store construction and admission assurance,
+and actual deployment. Historical work is unknown unless supported by
+records; any lifecycle scenario needs a comparator, horizon, gain and
+cost premises and is reported separately
+(Section~\ref{subsec:adaptive-resource-accounting};
+Appendix~\ref{app:ledgers-manifest}).
 
-Every scheduled branch must receive a sealed execution or status
-record under the registered failure and abort rules. For a launched
-execution that durably seals a terminal action, write
-\begin{equation}
-\mathsf{Rec}_t^b
-:=
-\operatorname{Seal}\!\left(
-\operatorname{Run}(S_{t,b},Q_t;\xi_t^b)
-\right),
-\qquad
-\widehat O_t^b
-:=
-\operatorname{term}(\mathsf{Rec}_t^b).
-\label{eq:appendix-launched-seal}
-\end{equation}
-Here $\operatorname{term}$ extracts the fixed terminal solution
-record: its disposition, answer when present, retained-derivation
-manifest, and immutable links to supporting evidence.
+Apply the registered outcome-blind applicability rule to the frozen
+store and eligible roster before assessors see arm outcomes. Report the
+number assessed, applicable, without applicable support, and unresolved.
+Report observed exposure or retrieval, selection, binding, execution,
+retention and assessed valid use separately, using explicit denominators
+and recording trace gaps. Availability is not use or proof of benefit.
+The primary contrast is not restricted to items with retrieved or used
+motifs. Appendix~\ref{app:panel-trace-audit} gives the coding rules.
 
-Nonlaunch instead seals an unexecuted status and actual prelaunch event
-references. Catastrophic post-launch incompleteness seals surviving evidence
-and an analysis-invalid status where possible. Both have null terminal-action,
-loss, and assessment fields. Late responses are quarantined; an unavailable
-required seal invokes the registered stop or abort rule. The complete launch,
-retry, and disposition rules are in Section~\ref{subsec:pilot-retry-policy}.
+\subsection{Outcomes and Planned Analysis}
+\label{subsec:panel-outcomes}
 
-The manifest fixes a counterbalanced branch schedule: across eight episodes
-the adaptive slot is first four times and the shadow slot first four times,
-with assignments determined by a frozen algorithm and seed. Each branch has
-a reserved quota and fixed-duration slot. The second slot starts at a fixed
-offset from episode start, and the adaptive gate cannot open before a padded
-time after the maximum two-slot window. One branch's completion, failure,
-nonlaunch, latency, or resource use cannot advance the other, debit its quota,
-change a later launch decision, or alter disclosure timing. Actual order,
-latency, and usage remain in the embargoed records.
+Report one planned item-by-arm matrix and counts of planned, launched,
+analysis-valid, target-eligible, sealed, included and matched cells or
+pairs as applicable. For each eligible analysis-valid execution with a
+sealed terminal action, distinguish correct, answered-incorrect, and
+unanswered. Report canonical correctness, coverage, conditional
+answered risk, paired correctness transitions, and resource consumption
+under Section~\ref{subsec:panel-estimands}. The primary comparison is
+populated versus empty Courtroom; each arm's contrast against the direct
+baseline uses its own secondary paired set. Display measured and
+unavailable cost counts by coordinate and disclose restrictions on cost
+comparability. Do not condition the primary comparison on success, use,
+or derivation availability.
 
-Both scheduled first-contact records must seal before current-item
-adjudication or a reference enters the authorized adaptive-development channel.
-Disclosure additionally requires adaptive launch. A sealed adaptive terminal
-action may then be scored, assessed, and inspected; nonlaunch permits no
-question-driven revision and follows the no-change or stop rule. Incompleteness
-follows the deviation path without waiving any gate. The shadow's full
-execution and resource record remains inside its archive. Outside it, only
-fixed gate messages and registered content-independent integrity/resource
-metadata are allowed; these may not encode answer length, disposition,
-failure, score, variable usage, or another outcome proxy. The provider-plane
-invariant in Section~\ref{subsec:execution-isolation} applies throughout.
+Report a separate pessimistic planned-cell sensitivity that assigns loss
+one to missing otherwise eligible records. This is not a scored solver
+outcome. Report paired
+completion/exclusion sensitivities under the registered rules. Record
+denominator changes, data exclusions and unresolved assessments with
+reasons. Report assessed solution outcomes, pending and unassessable
+counts, and the completion ranges of
+Section~\ref{subsubsec:full-solution-assessments}. Report deviations
+without retrospective substitution or a different primary evaluator.
 
-For launched, analysis-valid, target-loss-eligible branches, apply the
-canonical loss in Equation~\ref{eq:pilot-item-loss}. The answer/disposition
-and no-action rules in
-Sections~\ref{subsec:pilot-question-sets}
-and~\ref{subsec:pilot-retry-policy} remain distinct: a sealed failure action
-can map to $\bot$; nonlaunch or catastrophic incompleteness has null action
-and loss fields.
+\subsection{Scope of Inference}
+\label{subsec:panel-scope}
 
-Accepted bundles update $S_t$ only by Equation~\ref{eq:pilot-version-transition}
-and the permitted revision path in
-Section~\ref{subsec:pilot-development-episode}.
-Runtime parsers and renderers must still conform to the common evidence and
-output contracts. No active execution writes directly to persistent released
-state, and raw local artifacts cannot be inserted into a later runtime cache.
-An accepted reusable claim must have its own scoped admission record; a
-successful endpoint never promotes intermediate nodes automatically.
+The primary contrast describes observed paired differences in canonical
+correctness and solve-time resources with and without access to this
+store under the fixed workflow and registered operating conditions.
+The secondary contrasts compare complete workflows at their specified
+budgets. Report the remaining risks from differing noncompletion,
+provider variation, imperfect blinding, and residual exposure.
+Single realizations cannot estimate decoding variability; without
+further sampling and execution assumptions, the panel does not establish
+population superiority. It does not test sequential acquisition,
+alternative admission orders, the separate contribution of individual
+objects or assurance channels, or lifecycle break-even. No planned
+comparison is reported as an observed result.
+
+\section{Panel Execution, Isolation, and Sealing}
+\label{app:panel-execution}
+
+\subsection{Scheduled Cells and Launch}
+\label{subsec:execution-launch}
+
+For each eligible question \(q\), schedule one execution in each arm
+\(b\in\{\mathrm{on},\mathrm{empty},\mathrm{direct}\}\) under the registered
+order. All three receive the same question. Freeze the roster, requested
+model, workflows, limits, and disclosure rules before execution. Populated
+and empty Courtroom share their controller, runtime checks, fallback, and
+caps; only the frozen procedural store differs. The empty arm cannot
+retrieve the populated menu or its content by another route. The direct arm
+uses one solver API call and no Courtroom controller or external solver tools.
+No panel execution can modify an arm or feed a later cell.
+
+The registered launch boundary is the first durable question-bearing handoff
+or specified branch operation. Every planned cell receives a sealed execution
+or control record. Record separately nonlaunch, infrastructure interruption
+without a sealed submission, and sealed answers or no-answer dispositions.
+An analysis-valid sealed no-answer on an eligible item is an error; an
+unlaunched cell or absence of a sealed terminal action supplies no ordinary loss. Register transport reconciliation and
+stopping rules in advance; an unresolved provider request is neither presumed
+unbilled nor retried as a new execution. Record dispatch, response and usage
+identifiers, attempted work, known and unknown costs, and evidence for any
+operator or provider disposition. Preserve original records when corrections
+or resource settlements are appended.
 
 \subsection{Sealed Evidence and Separate Assessment Records}
 \label{subsec:execution-evidence}
 
-The execution seal commits the reference-stripped input and public metadata;
-release, branch/phase manifest, caps, reset and cache configuration; prompts,
-responses, tool records, retries, provider metadata and timestamps; retrieval,
-route choices, bindings, checks and procedural uses; terminal disposition,
-submitted derivation and retained dependencies; resource links; and access,
-seal and quarantine records.
-An unlaunched cell records its reason and prelaunch work; an incomplete
-launched cell preserves surviving evidence without inventing a submission.
-Full study identifiers stay in the custodied ledger, not the runtime item.
+Seal the raw output or disposition, final retained derivation and dependency
+links when present, trace, manifests, and native resource events before
+adjudication. If a pre-validation proposal exists, seal it separately with
+later decisions and repairs linked. Logs distinguish discarded, superseded,
+repaired, and retained work. Scoring joins the registered independently checked
+reference to the sealed output in the isolated evaluator; it cannot change
+the submission. Derivation assessment is separate and uses the same rubric
+across arms where evidence is comparable. Record unassessable or unavailable
+evidence rather than treating the absence of a trace as a defect.
 
-The solution contract in Section~\ref{subsec:pilot-solution-adjudication}
-governs approximations, repairs and retained dependencies. Evidence links
-resolve to archived versions, so later store changes cannot alter the sealed
-submission.
+\subsection{Disclosure and Deviation Handling}
+\label{subsec:execution-disclosure}
 
-Numerical scoring, derivation assessment, coding, and inclusion decisions
-are separately sealed, dated records linked to that execution commitment.
-They identify the governing rules and reference version, permitted evidence
-and gate, findings and unresolved claims, initial and reconciled judgments,
-responsible assessor or configuration, and resource events. Their authorized
-join follows Equation~\ref{eq:pilot-solution-status}. The rubric,
-pseudonymization, first-pass rule, $B_{\mathrm{assess}}$,
-cutoff/process-state reporting, failure precedence and corrections follow
-Section~\ref{subsec:pilot-solution-adjudication}. Missing or pending
-assessment does not remove an eligible action from either correctness set
-(Section~\ref{subsec:pilot-outcomes}). Shared checking events count once.
-
-\subsection{Replay, Assessment Gates, and Confirmatory Sealing}
-\label{subsec:execution-confirmatory}
-
-An accepted change schedules exactly one official same-item replay under
-$(S_t,B_t)$; no change makes it structurally inapplicable. Its terminal or
-status record must seal before replay adjudication. For $t<8$, authorized
-replay findings may inform later episodes but cannot reopen the release
-decision or authorize another replay. After all episode-8 candidate decisions,
-tests, and release
-checks, freeze $S_8$ and the \emph{adaptation ledger}: the version/revision
-ledger and every adaptation-scope execution, resource, candidate, test,
-verdict, and human-action record through episode 8. Revoke all adaptation
-write authority irrevocably. The overall execution and resource ledgers
-remain append-only for subsequent evaluation events.
-
-Only then may the episode-8 replay run as evaluation-only instrumentation,
-unavailable to former adaptation principals before authorized disclosure.
-Its terminal or status record---including structural inapplicability,
-nonlaunch, or catastrophic incompleteness---must seal before the
-final-development batch begins; otherwise apply the stop or abort rule.
-
-The confirmatory sealing point requires all three conditions:
-\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
-    \item $S_8$ and the adaptation ledger are frozen;
-    \item all eight final $S_8$ development-replay records are sealed;
-    \item all eight terminal version--item records from applying
-    $S_0$ and $S_8$ to the four terminal questions are sealed.
-\end{enumerate}
-Explicit unexecuted and launched-but-incomplete status records count
-toward closure of the scheduled record set when durably sealed under
-the registered deviation rules. They supply no solver output and do
-not enter the primary analysis-valid executed-cell denominators.
-The separate eligible planned-cell noncompletion coding remains
-governed by Section~\ref{subsec:pilot-outcomes}.
-
-All eight final-development records seal before any target-dependent
-final-development field is loaded or canonical score computed. The terminal
-controller starts only at the fixed gate after the maximum reserved
-final-development window and only if the batch has sealed; otherwise the
-registered stop or abort rule applies. All eight terminal records likewise
-seal before terminal target-dependent fields or canonical scoring. Isolated
-mechanical scoring is then permitted inside each completed batch's archive.
-No outcome-bearing content or derivative leaves either archive until all
-sixteen records seal. Final-development content, provider-plane signals,
-and duration-dependent gate messages remain unavailable to the terminal
-controller; terminal questions and results remain unavailable to the
-final-development controller.
-
-Under the completed protocol, full-solution assessment and trace coding of
-shadow, final-development, and terminal submissions begin only after the full
-confirmatory sealing point. This includes human review, model-assisted
-checking, and derived assessment/coding fields, not just their disclosure.
-Shadow canonical scoring and summaries also wait until this point. An abort
-follows the partial-record rule below. No final-development or terminal
-outcome may trigger another release. If an outcome-blind mapping of terminal
-requirements to motif types is used, complete it in the isolated reference
-archive after execution seals and before opening any terminal output or
-adjudication for analysis or assessment, as required by
-Section~\ref{subsec:pilot-outcomes}.
-
-If a global stop makes the full sealing point unreachable, an irrevocable
-\emph{abort-sealing certificate} is required before any partial archive is
-disclosed, assessed, or coded. Revoke all adaptation write authority, close
-the adaptation ledger, seal remaining cancelled or unexecuted status records
-where technically possible, and commit all partial archives and access logs.
-Same-experiment replacement and rerun are prohibited. The certificate permits
-inspection of the partial record but does not complete the confirmatory
-endpoint. A pre-episode-8 stop cannot relabel the last release $S_8$; any later
-evaluation needs separate registration and an early-stop descriptive label.
+No question-specific reference, eligibility rationale, comparison result, or
+other arm's evidence may enter a solver context. Keep outcome and cross-arm
+evidence embargoed until every scheduled cell has sealed or a registered
+irrevocable abort closes remaining cells and records why. Restricted assessor
+access must have no return path to execution. Preserve actual access logs.
+If protected inputs or evidence became available outside the permitted
+scope, mark affected cells and downstream exposure and withdraw affected
+cells and pair interpretations under the registered integrity rule, even
+if use cannot be proven. Preserve the original and unaffected evidence;
+do not replace cells, rerun them as primary, or modify the workflow.
 
 \subsection{Fresh-State and Cache Invariant}
 \label{subsec:execution-isolation}
 
-Every question--version execution begins from fresh question-local
-state and a fresh client-side provider session, with no study-controlled
-conversational state carried across cells. Primary confirmatory
-executions disable client-side answer-bearing exact-response reuse
-across branches and phases. No cache visible to a later question
-may contain an evaluation-derived answer, canonical label or score,
-action trace, retained derivation, validator output, repair record,
-microscope diagnosis, or solution-assessment field. Permitted
-generalized procedures enter persistent state only through the
-registered admission and release process.
+Start each cell from its read-only arm manifest with fresh session and
+working state, isolated storage, and only the allowed retrieval and tool
+interfaces. No writable cross-cell cache, persistent conversation, trace,
+reference or study-identifier lookup may carry question content or evidence
+between cells. Register any allowed immutable shared cache with provenance,
+content hash, and access scope; record provider cache settings and reported
+hits without claiming visibility into hidden provider state. Scope provider
+credentials, projects and observability access so dashboards, request
+histories, shared quota/usage/billing signals, alerts and other return
+paths cannot reveal embargoed evidence across arms or roles. Before the
+gate, only registered content-independent control messages may leave
+an embargoed partition. Record effective reset, cache, isolation, and
+deviations for each cell.
 
-Separate provider projects and credentials enforce the adaptive, shadow,
-final-development, and terminal archive boundaries. No answer-bearing thread,
-hosted vector store, mutable study-controlled workspace, dashboard,
-request-history view, observability stream, alert, quota view, or
-outcome-dependent billing signal may be shared across embargoed roles.
-External assessors and their tools obey the same restrictions. Before an
-embargo lifts, only registered content-independent gate and integrity
-messages may leave the archive; checking cannot create an indirect channel
-into an active controller.
-
-Provider-native prompt or input caching is retained and recorded
-through native usage fields; it is not assumed to replay an answer
-or to be namespace-controllable. Deliberate reuse of an earlier
-answer may be reported only as a separately labelled secondary
-deployment-cache condition, with the reused response identified by
-its original request and response commitments. It is not a new
-confirmatory execution and is excluded from the primary confirmatory
-matrices. Any permissible engineering cache is read-only,
-content-addressed, non-answer-bearing, and keyed at least by release
-hash, item, branch or run, execution phase, request hash, and cache
-policy. Adaptive and shadow namespaces remain disjoint, including
-the two $t=1$ executions of $S_0$.
-
-Sealed directories are append-only. Missing artifacts, hash
-mismatches, unauthorized access, and prohibited disclosures follow
-the deviation rules in Section~\ref{subsec:pilot-integrity}; the
-affected record is preserved. No sealed artifact is silently
-regenerated under its original run identifier.
-
-\subsection{Release Manifests and Replay Comparability}
+\subsection{Release and Execution Manifests}
 \label{subsec:execution-manifests}
 
-Each content-addressed release manifest identifies its parent and accepted
-diff; candidate provenance, admission decisions and tests; requested
-model/provider, decoding and retry configuration and returned-identifier
-acceptance rule; runtime component versions; active scoped store objects,
-canonical store hash, retrieval-index and source-store hashes, and interface
-hash; development budget and stopping limits; common evidence/evaluation
-contracts; and release time, rationale, deviations and resource links.
-
-Store serialization uses stable identifier order. Added, replaced, revoked
-and unused objects remain traceable; store, index, interface, prompt,
-fallback and budget changes remain distinguishable. Stores need not be
-nested, and size is not useful coverage. Manifest links preserve provenance
-without granting runtime access to restricted evidence or reference-derived
-fixtures.
-
-The separate evaluation manifest fixes the reference and canonicalization
-procedures, numerical endpoint, solution contract, assessment rubric,
-assessor roles/configurations, allowed evidence and tools, common checking
-cap, reconciliation, blinding, disclosure and unresolved-case rules.
-Runtime releases cannot change it. Per-record findings and actual checking
-resources are later observations.
-
-A replay is client-configuration-equivalent only when its frozen
-release hash, model-visible artifacts, runtime budget, evidence
-interface, cache policy, and requested provider configuration match.
-Canonical-score comparability additionally requires the same frozen
-evaluation-manifest hash. Full-solution-assessment comparability
-requires the same evidence contract, rubric, checking cap, and
-adjudication rules, with actual evidence access and assessor
-configurations recorded. Missing evidence or unresolved judgments
-remain visible rather than being dropped to manufacture comparability.
-
-Official same-item replay under $B_t$ and final-development replay under
-$B_{\mathrm{eval}}$ need not be configuration-equivalent. Matching the
-client configuration does not imply equal stochastic realizations or fixed
-hidden provider weights, routing, and serving kernels.
-
-Actual returned model and request identifiers, timestamps, usage, and
-controllable-seed status belong to execution records. Report disagreements
-with their configuration and timing rather than silently attributing them to a store change. Exact cached
-responses remain labelled reuse and never count as new primary draws.
+A content-addressed manifest identifies each arm's prompts, controller and
+tools as applicable, store/index or absence thereof, validators, fallback,
+requested provider/model, settings, limits, and isolation configuration.
+The execution record binds the cell, order, timestamps, effective versions,
+exact prompts, requests, responses and tool records or their commitments,
+actual returned model and request identifiers, native usage and controllable
+seed status. Request identifiers are not seeds. The evaluation manifest
+separately fixes the scoring contract and permitted assessor evidence. A frozen client
+manifest does not guarantee fixed provider internals; disclose drift,
+substitutions, incomplete metadata, inconclusive integrity checks, and
+their consequences under registered rules.
 
 \section{Trace-Supported Failure and Derivation Coding}
-\label{app:audit-microscopes}
+\label{app:panel-trace-audit}
 
-This appendix distinguishes three post-seal functions. The
-\emph{development microscope} proposes explanations and possible
-revisions. \emph{Trace coding} classifies observable events and
-documented defects. \emph{Full-solution assessment} applies the
-frozen derivation rubric to the submitted solution under
-Section~\ref{subsec:pilot-solution-adjudication}. Their records are
-linked, but a microscope diagnosis is not an adjudicated validity
-verdict and a trace code does not replace either correctness
-readout. Role overlap is disclosed with the applicable access,
-independence, and resource restrictions.
-
-\subsection{Microscope Authority and Disclosure Gates}
+\subsection{Authority and Disclosure}
 \label{subsec:audit-authority}
 
-The microscope is a bounded post-seal development instrument. It may inspect
-only permitted adaptive artifacts after both first-contact records seal,
-the adaptive branch has launched, and the authorized gate opens. Nonlaunch
-releases no question, output, trace, reference, or adjudication field to it.
-Catastrophic incompleteness follows the registered failure/abort procedure
-without fabricated evidence or waived disclosure rules.
-
-The manifest freezes the microscope's model/provider identifiers, prompts,
-tools, permitted inputs, output schema, call/token and tool/runtime limits,
-and write authority. It cannot alter a sealed submission, its source release,
-or the evaluation contract, or write directly to the store. Calls, human
-interventions, tests, and reconciliation are logged and charged. Explanations
-it constructs remain post-seal artifacts.
-
-The gates in Section~\ref{subsec:execution-confirmatory} also govern microscope
-access, human/model review, and trace coding. Future development items,
-terminal material, and outcome-bearing shadow artifacts remain inaccessible
-before their authorized release. Authorized replay findings for $t<8$ may
-inform later episodes only; episode-8 replay is evaluation-only after
-adaptation closure. Shadow and confirmatory assessment and coding wait for
-all sixteen confirmatory seals or the irrevocable abort certificate.
-Post-embargo findings cannot trigger another release or replace a submission.
+Audit uses immutable records after sealing and under the disclosure gate in
+Section~\ref{subsec:execution-disclosure}. Registered auditors may inspect
+only evidence permitted for their role. Diagnostic proposals do not revise
+scores, runs, or releases, and no audit output is available to a panel arm.
+Retain access and evidence lineage; share only authorized records.
 
 \subsection{Numerical Outcomes, Derivation Judgments, and Audit Codes}
 \label{subsec:audit-endpoints}
 
-Numerical outcomes use the canonical target and loss in
-Equations~\ref{eq:pilot-canonical-target}--\ref{eq:pilot-item-loss}, with the
-no-action and $\bot$ rules of Section~\ref{subsec:pilot-retry-policy}.
-Derivation judgments and combined statuses use
-Equations~\ref{eq:pilot-derivation-assessment}--\ref{eq:pilot-solution-status}.
-Missing evidence is not invalidity, and no detected defect is not a validity
-verdict.
-
-Coding distinguishes retained claims from discarded, superseded and repaired
-work. It locates defects and affected dependencies without adding partial
-credit. A claimed repair requires the sealed replacement or justification
-and recomputation or revalidation of surviving dependents, as required by
-the solution contract.
-
-Trace findings and microscope hypotheses do not overwrite scores,
-eligibility or derivation judgments. A discrepancy enters the registered
-checking and reconciliation procedure, preserving earlier records. Work
-used for a full-solution judgment counts against $B_{\mathrm{assess}}$ even
-when also called trace coding; a different label cannot enlarge the cap.
-Corrections are dated supplements.
+A numerical pass does not imply a valid derivation. A derivation judgment
+concerns submitted retained support, not discarded alternatives or hidden
+model reasoning. Record separately numerical verdict, derivation judgment,
+evidence availability and audit codes. Unresolved judgments and ineligible
+or incomplete cells keep their own dispositions and denominators.
 
 \subsection{Frozen Trace-Supported Taxonomy}
 \label{subsec:audit-taxonomy}
@@ -4604,8 +3841,6 @@ The form separately records:
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
     \item repair attempts, fallback, deferral, escalation, cap
     exhaustion, and terminal dispositions;
-    \item designated replay transitions in canonical status and
-    assessed full-solution status, including their direction;
     \item reference, canonicalizer, adjudication, eligibility, or
     ill-posed-item issues, with the responsible review record;
     \item infrastructure failures, nonlaunch, incomplete execution,
@@ -4641,11 +3876,11 @@ evidence packets, initial codes, disagreements, reconciliation,
 and unresolved fields are retained.
 
 Where possible, the first evidence review masks branch and release
-identity, comparative outcomes, and microscope diagnoses. Necessary
+identity, comparative outcomes, and other diagnostic judgments. Necessary
 unmasking and prior exposure are recorded. If a coder also performs
 derivation assessment, that assessment obeys its separate rubric,
 budget, and first-pass rule before the canonical verdict is joined.
-Microscope proposals remain labelled hypotheses; a coder must
+Diagnostic proposals remain labelled hypotheses; a coder must
 identify supporting evidence before adopting a substantive code.
 Unresolved coder disagreement remains visible and cannot be settled
 by choosing the label that makes a revision look successful.
@@ -4664,9 +3899,7 @@ are audited through their available control records without
 inventing a derivation. Numerical status is not imputed when the
 reference or eligibility contract does not support it.
 
-The audit covers adaptive first contacts, official replays, final-development,
-terminal and post-embargo shadow records, their designated transitions, and
-protocol deviations, under Section~\ref{subsec:audit-authority}. Missing or
+The audit covers all scheduled arms and deviations. Missing or
 unauditable derivation evidence does not remove an otherwise eligible
 execution from either correctness denominator. A trace-auditable subset is
 only a descriptive coding subset; report actual category denominators and
@@ -4679,304 +3912,100 @@ supplements. All coding and checking work is charged, with shared events
 counted once.
 
 \Needspace{7\baselineskip}
-\subsection{Interpreting Reuse and Replay Findings}
+\subsection{Interpreting Reuse Findings}
 \label{subsec:audit-interpretation}
 
-The reuse audit links procedure availability, retrieval and ordering,
-route selection, scope, binding, checks, execution, and retention.
-It distinguishes selection of a stored procedure or the baseline
-route before step execution from any subsequent registered repair
-or fallback. For each link it distinguishes an observed event, an
-evidence-supported judgment, an unresolved question, and a proposed
-explanation. Claims about relevant admitted support
-on terminal items use the registered outcome-blind relevance mapping
-in Section~\ref{subsec:pilot-outcomes}; procedural-use claims link to
-the sealed traces in Section~\ref{subsec:execution-evidence}.
-A larger store or a successful final number alone does not establish
-improved useful coverage.
-
-An incorrectly bound stored procedure or violated precondition, after an
-assessed valid prefix, can supply evidence against correct use in that
-invocation. Neither a
-replay score change nor absence of a coded defect establishes which model
-premise held or failed.
-
-Record numerical and assessed full-solution transitions separately between
-the designated sealed actions. Unresolved-to-pass is not confirmed error
-correction. Under stochastic
-execution, these transitions alone identify neither repair, forgetting,
-interference, transfer nor a causal revision effect.
-
-A located defect, proposed remedy and later assessed valid use can provide
-descriptive evidence consistent with procedural reuse. The audit does not
-reconstruct the unsupported continuation at the same state or estimate stage probabilities
-and Equation~\ref{eq:reuse-quantitative-gain} from trace flags.
-
-Microscope-motivated revisions follow the proposal, isolation, admission,
-testing, and costing rules in Section~\ref{subsec:pilot-development-episode}.
-
-% Requires longtable, array, booktabs, ragged2e, enumitem, and needspace.
+Determine which questions have applicable store support under criteria
+fixed before outcomes are seen, without exposing relevance annotations to
+any arm. Separately record actual exposure, selection, scope, binding,
+execution, validation, and retention when the trace supports them.
+Neither a correct number nor a missing defect code establishes valid reuse.
+A witnessed defect describes an invocation; it does not independently
+establish what another arm would have done or identify the effect of a
+particular motif or certification step. The planned paired contrasts use
+their registered denominators, not subsets selected for actual use or
+correctness. Direct-arm traces are not presumed to expose equivalent
+intermediate events.
 
 \section{Prospective Ledgers and Registration Manifest}
 \label{app:ledgers-manifest}
 
-The published machine-readable records must reconstruct releases, scheduled
-executions, outcomes, access, and physical resource use from immutable
-evidence. The tables below specify required information, not mandatory
-column names or separate database tables. Equivalent layouts may combine
-or link records; the accounting seal fixes the concrete schemas, conditional
-requirements and reason codes.
+The ledgers reconstruct the panel from immutable records. Register schemas,
+field definitions, reason codes and rules for joins, access, missingness and
+correction before execution. The names below denote required information,
+not a mandatory database layout. Preserve old records; a correction links
+to its predecessor, names its author, time and reason, and supplies one active
+version for each as-of analysis. An unavailable value is not zero or an
+inapplicable field. Keep the sealed roster, references, execution records,
+assessments and outcome joins in permission-separated partitions.
 
-\paragraph{Record identity and missing values.}
-Records identify their schema, responsible role, time, commitment and
-governing manifest. Corrections are linked append-only supplements;
-analytical exports state the as-of time and record versions.
-
-Distinguish unavailable, invalidated, pending, inapplicable and prohibited information
-from an observed value, and distinguish value availability from access
-permission. Computed but embargoed values are not uncomputed. Redactions
-and reasons for missing required information remain explicit. Nulls and
-empty lists do not imply zero cost, correctness, invalidity or exclusion;
-an empty list means that an applicable list is known to contain no entries.
-
-\Needspace{7\baselineskip}
 \subsection{System-Version and Revision Ledger}
 \label{subsec:ledger-versions}
 
-Proposal and release rows have different grains. A rejected proposal
-does not create a release, and a no-change release need not have an
-invented proposal. Every scheduled release position has its own record
-even if its content hash equals its parent's. The initial release uses
-episode zero and parent \texttt{genesis}.
+\paragraph{Required version and revision record.}
+Record immutable release and arm identifiers, configuration and artifact
+hashes, component versions, code, tools, model request parameters, resources,
+scoring and audit manifests, and cache and access policy. Pin each store
+snapshot and its authority; record the differences between populated and
+empty and confirm the direct baseline carries no store or external controller.
+Record supersessions and the reason, scope, testing and authorization of any
+later revision without altering the scored release. Panel rows may not feed
+tuning or alter any scored snapshot. A successor design requires a dated
+registration and its own eligibility and exposure checks.
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.72\linewidth-2\tabcolsep\relax}@{}}
-\caption{Required version and revision information. Inapplicable information is explicit.}\label{tab:version-revision-ledger}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-
-Identity and transition & Record type (proposal or release), episode, parent and resulting release, accepted bundle, and content commitments. No-change releases keep their scheduled positions and unchanged hashes without invented proposals. \\
-Scope and decision & Triggering evidence and actual information exposure; rationale, provenance, affected components and reusable scope; proposed/accepted diffs; Accept, Reject, Defer or Ambiguous with reasons. \\
-Assurance and release & Applicable admission-policy version, performed checks, certificates, tests, release checks, component/evaluation/solution-contract hashes, decision/freeze times, deviations and exact-once resource links. Unperformed checks and inapplicable fields stay explicit. \\
-\end{longtable}
-\endgroup
-
-Provenance, test, and evaluation references retain the access controls
-of their underlying artifacts.
-
-\Needspace{7\baselineskip}
 \subsection{Execution and Evaluation Ledger}
 \label{subsec:ledger-executions}
 
-One base row represents one scheduled execution cell. Its immutable
-execution record is joined only later to separately sealed numerical,
-assessment, coding, and inclusion records. A no-change episode's
-structurally inapplicable replay is recorded in a phase-applicability
-table keyed by episode and phase; it is not a scheduled nonlaunch and
-does not create a runtime record or enlarge a planned denominator.
+\paragraph{Schedule and runtime evidence.}
+Register one planned cell for each roster item and arm
+(\texttt{on}, \texttt{empty}, \texttt{direct}) with opaque item ID,
+assignment and order, release, intended limits and isolation identifiers.
+Record launch and request boundaries, retry or fallback evidence within
+the registered rules, resources, execution-seal identity and time, and
+whether a terminal action exists. Distinguish nonlaunch, a sealed answer
+or no-answer, and post-launch incompleteness without a terminal action.
+An ambiguous remote response remains unresolved until reconciled by the
+registered procedure; neither its result nor its cost is imputed.
 
-Computation and disclosure follow Section~\ref{subsec:execution-confirmatory}.
-Outcome-dependent runtime fields---including launch/execution states,
-answer-bearing hashes, call references, timing, dispositions, traces, and
-variable usage---remain in their embargoed archive. The registered abort
-certificate is the only alternative disclosure path for an incomplete study.
+\paragraph{Authorized joins and inclusion.}
+Preserve reference and canonicalizer versions, canonicalized values and
+scoring dispositions in the authorized evaluation partition, recording
+who could see each record and when. Record separate eligibility and
+analysis-inclusion decisions, exclusion or pending reasons, and the
+registered endpoint applicable to each cell or pair. Retain failed and
+missing cells and explain all denominators. An analysis-valid sealed no-answer on an eligible item is an error;
+an absent terminal action is not an answer. No solver receives another
+arm's output, evidence, or grade, or any reference or audit-only field.
+Only authorized evaluation joins may occur after the panel-wide disclosure
+gate; joined records cannot enter any solver context.
 
-Visibility is recorded by field group, authorized principal, immutable
-access event, and actual disclosure time. Any pre-release commitment visible
-outside an archive uses a keyed construction or a high-entropy secret salt withheld until
-release; an unsalted hash or public salt does not conceal a low-entropy
-answer. Content-dependent metadata cannot bypass these access rules.
-
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.72\linewidth-2\tabcolsep\relax}@{}}
-\caption{Execution ledger, Part I: schedule, runtime evidence, and terminal-action existence.}\label{tab:execution-evaluation-ledger}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-
-Schedule and identity & Opaque cell/run identity; custodied item and dependence-family links; phase, position, branch and release. Repair and escalation are internal routes, not additional cells. \\
-Launch and terminal action & Launch event and execution status; whether a terminal action exists, its disposition and immutable answer/derivation links. Unlaunched or catastrophically incomplete cells have no action or answer-presence value. A sealed no-answer is an action with answer-presence false; a supplied malformed answer has presence true. \\
-Configuration and execution & Runtime-item and release/phase/solution-contract commitments; caps, reset/cache state, controllable randomness, calls, provider metadata, times, prompts, responses and tool records. Request identifiers are not seeds. \\
-Procedural and solution evidence & Ordered retrieval and packet commitments; route selections before execution; selected object/relation versions, scope, bindings, checks, results, fallbacks and repairs; retained/discarded material and dependencies. See Table~\ref{tab:solution-evidence-ledger}. \\
-Seal and resources & Execution or surviving-status commitment and time, quarantine links, access/integrity records and actual runtime/prelaunch resource events. A status seal does not create an output; absent events are not invented. \\
-\end{longtable}
-\endgroup
-
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.72\linewidth-2\tabcolsep\relax}@{}}
-\caption{Execution ledger, Part II: authorized joins, outcome availability, inclusion, and access.}\label{tab:execution-evaluation-ledger-b}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-
-Numerical adjudication & Authorized reference and renderer/canonicalizer/contract versions, custodied target, scorer identity, adjudication time, output label and verdict. No-action cells have no action-specific adjudication or loss. Diagnostic scores of excluded records are labelled separately. \\
-Inclusion & Dated execution validity, output-blind item eligibility, exclusion/deviation reason and analysis-specific inclusion. Reconstruct planned, launched, valid, eligible, included, paired and contaminated sets; eligibility agrees across branches for an item. \\
-Assessment and coding & Separate linked judgments, combined full-solution status, findings, process states and coding observations (Tables~\ref{tab:solution-assessment-ledger} and~\ref{tab:trace-coding-ledger}). A process state is not a judgment; no detected defect is not assessed validity. \\
-Access and export & Field-group value status, missingness/redaction reasons, authorized principals, actual access/disclosure times and immutable access events; external-checking resources, deviations and export version. Embargoed content cannot escape through metadata or proxies. \\
-\end{longtable}
-\endgroup
-
-Other analyses use a separate inclusion table keyed by
-\texttt{run\_id}, \texttt{analysis\_id}, \texttt{inclusion\_status},
-\texttt{reason}, and version. Both correctness readouts and their paired intersections retain the common
-eligible executed-cell sets in Section~\ref{subsec:pilot-outcomes}, including
-unassessable derivations. Status-only closure and unavailable seals follow
-Section~\ref{subsec:execution-confirmatory}. Store planned-cell sensitivity
-coding separately with its nonoutput interpretation. Undefined, pending and
-invalidated adjudications remain explicit, never dropped or replaced by zero.
-
-\Needspace{7\baselineskip}
 \subsection{Retained-Solution, Assessment, and Coding Records}
 \label{subsec:ledger-solution-records}
 
-These linked records preserve the distinction between what the solver
-submitted, what an assessor checked, and what a coder inferred from
-the permitted trace. The terminal action commits to its submitted
-derivation before external checking.
+\paragraph{Solution evidence.}
+Link the sealed final action, submitted derivation, retained dependency
+closure, execution observations and hashes to their cell. Separate
+attempted retrieval, selected and bound procedures, successful execution,
+and use actually retained in the derivation. The availability of applicable
+support is assigned separately using prespecified outcome-blind criteria.
+A direct answer need not expose Courtroom-internal trace fields.
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.72\linewidth-2\tabcolsep\relax}@{}}
-\caption{Immutable solution evidence and procedural-use records, linked to a sealed execution.}\label{tab:solution-evidence-ledger}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
+\paragraph{Derivation assessment.}
+Record rubric and evidence versions, assessor identity and role, access
+state, disposition, reasons and any reconciliation or adjudication.
+Apply the common rubric to comparable evidence; distinguish valid,
+invalid, pending and unassessable dispositions and preserve unresolved
+disagreements. Join derivation assessment to the canonical score only
+under the registered full-solution rule. An assessment may not repair
+or replace the underlying sealed action.
 
-Submission & Run/action commitment and common solution-contract version; requested quantity, givens, assumptions, units/signs and exact, approximate or interval value semantics. Failure actions may have partial derivations; no-action cells have no solution record. \\
-Claims and uses & Retained claims, inputs, dependencies, justifications and supporting executed expressions/code/results. Stored uses link preceding route selection, retrieval, immutable object/relation versions, scope, bindings, checks and results; baseline choices do not invent stored uses. \\
-Retention and repair & Fixed terminal dependency manifest; retained, discarded, superseded and repaired states; replacements, fallback and recomputation/revalidation of surviving dependents. Missing evidence and runtime resource links remain explicit. Later audit material cannot change the submitted graph. \\
-\end{longtable}
-\endgroup
+\paragraph{Trace coding.}
+Record taxonomy version, unit of coding, supporting spans or event links,
+coder role, observability, alternative explanations and disagreement
+disposition. Record absent and unobservable evidence separately. Trace
+codes describe observed events; they neither score derivation validity
+nor identify what would have happened under another arm.
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.72\linewidth-2\tabcolsep\relax}@{}}
-\caption{Formal derivation assessment and combined full-solution outcome records.}\label{tab:solution-assessment-ledger}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-
-Assessment identity & Fixed execution/submission commitment, reporting cutoff, process state (not started, in progress, completed, failed attempt), failed-attempt reason, gate awaited when applicable, frozen rubric/procedure, common $B_{\mathrm{assess}}$, assessor identity/qualifications or configuration, and disclosed role overlap. Completed checking may still yield unassessable; pending work is not a completed judgment. \\
-Evidence and findings & Permitted pseudonymized packet, actual access and gates, blinding limits, first assessment before canonical join, checked claims and supporting checks, located invalid or unresolved dependencies. Missing evidence is not silently treated as validity. \\
-Judgment and join & Preserved findings and initial/reconciled valid/invalid/unassessable judgments with reasons; separate cutoff reporting value $\widetilde d_i(o)$, including pending; authorized canonical join and pass/fail/unresolved status under Equation~\ref{eq:pilot-solution-status}. Known failures take precedence. No-action cells have no judgment. Resolved assessments remain fallible. \\
-Accountability & Checking/reconciliation resource events and cap status, assessment seals and dated corrections. Work used for the judgment counts against the assessment allowance even if it also supports coding; physical events count once. \\
-\end{longtable}
-\endgroup
-
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.72\linewidth-2\tabcolsep\relax}@{}}
-\caption{Trace coding and designated transition records. Coding observations do not substitute for derivation assessment.}\label{tab:trace-coding-ledger}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Information & Requirement and interpretation \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-
-Coding identity & Run, frozen codebook, process state, two independent initial assignments, coder identity/configuration, prior access, evidence packet and blinding limits. Independent assignments do not imply independent errors. \\
-Located findings & Event/claim and retention-state links for substantive codes; execution-level primary, primary retained and secondary codes under the frozen ordering/tie rule. Dispositions, transitions, evaluation issues, evidence limits and deviations remain separate. \\
-Review and coverage & Initial codes, disagreements, reconciliation/unresolved fields, observed-defect/no-observed-defect/insufficient-trace status, missingness, resources, separate coding seals and corrections. Coding coverage cannot redefine correctness denominators. \\
-Designated transitions & Earlier/later run links and separate numerical and full-solution transitions, including unavailable or unresolved endpoints. Unresolved-to-pass is not confirmed correction. \\
-\end{longtable}
-\endgroup
-
-Exports reconstruct the outcomes in Section~\ref{subsec:pilot-outcomes} and
-the coding coverage in Section~\ref{subsec:audit-coding-procedure}, with their
-record versions and denominators.
-
-\Needspace{7\baselineskip}
 \subsection{Resource-Event Ledger}
 \label{subsec:ledger-resources}
 
@@ -4992,13 +4021,10 @@ prospective accounting seal receives exactly one immutable scope:
 
 The scope rule assigns:
 \begin{itemize}[leftmargin=*,itemsep=3pt,topsep=3pt]
-\item \texttt{adapt}: adaptive first contact and authorized reference release,
-scoring and assessment available to development, diagnosis, human revision
-work, candidate construction, admission/release tests, and official replays
-whose results can influence a later registered episode;
-\item \texttt{eval}: embargoed shadow execution, replays that cannot inform a
-later release (including episode 8), final-development and terminal runs,
-and their scoring, assessment, and coding;
+\item \texttt{adapt}: in-boundary pre-freeze framework or store construction,
+diagnosis, revision, and admission or release testing; not a panel execution.
+\item \texttt{eval}: all three panel arms' attempts, including failed work,
+and their authorized scoring, post-seal assessment, and coding.
 \item \texttt{deploy}: actual uses of a fixed release outside adaptation and
 evaluation, with setup, index loading, runtime hosting, operational maintenance
 or governance, storage, and teardown assigned to that deployment cohort;
@@ -5044,7 +4070,7 @@ Information & Requirement and interpretation \\
 \bottomrule
 \endlastfoot
 
-Identity and scope & Atomic event, workflow/parent links, accounting boundary, protocol/measurement/scope-rule versions and one immutable adapt/eval/deploy/over scope; applicable episode, run, release, assessment or coding links. Workflow containers do not duplicate child consumption. \\
+Identity and scope & Atomic event, workflow/parent links, accounting boundary, protocol/measurement/scope-rule versions and one immutable adapt/eval/deploy/over scope; applicable item, arm, run, release, assessment or coding links. Workflow containers do not duplicate child consumption. \\
 Activity and measurement & Responsible actor/component and action; completion/failure/timeout state; native measurement units, availability and provenance. Record observed, registered reconstructed and unavailable values distinctly, including unknown remote completion. \\
 Model and tool use & Provider/model/request and usage-schema identity; native input/output and cache token quantities, model/tool calls and applicable compute duration. Cached/uncached parts are not added again to input total; unsettled usage is not zero. \\
 Human work, time and storage & Active human effort by role; start/end and latency evidence; separate bytes read/written and persistent bytes added/removed. Elapsed time, concurrent intervals and peak storage are not additive event consumptions. \\
@@ -5068,13 +4094,18 @@ $t_e\leq T_{\mathrm{report}}$, even when usage or billing settles later.
 Later finalization is a dated reconciliation supplement without changing
 membership. Post-cutoff events, later archival work, amendments, reanalyses,
 and releases remain supplements rather than retrospective cohort additions.
+Component attribution distinguishes framework, procedural store, shared work,
+and research-only work from the immutable physical scope. We record ambiguous
+allocations rather than force a split. Shared physical work is counted once.
+In an incremental comparison, common costs cancel only when both alternatives
+actually require them. Keep research-only work distinct from deployable assurance.
+
 Forecast deployments and optional valuations are dated transformations;
 they neither replace native observations nor relabel evaluation as deployment.
 
 Analytical reuse is a separate append-only attribution linking the physical
 event to its use, affected releases/executions, rationale, time and any
-superseded attribution. A shadow breach can add adaptation-use and
-contamination links; it never changes the event's eval scope or duplicates
+superseded attribution. An exposure breach can add contamination links; it never changes the event's eval scope or duplicates
 its physical vector.
 
 Optional policy scenarios identify the policy, physical events, indicators
@@ -5095,8 +4126,8 @@ status; unavailable inputs stay explicit.
 Value each alternative before differencing; identify upfront and recurring
 incremental costs. Bundle expenditure is not one motif's incremental cost,
 and evaluation is not automatically recurring deployment. Measured spending
-establishes no expected cost bound; replay fit or four terminal items establish
-no population gain lower bound. Report the premises and conditional bound in
+establishes no expected cost bound; a finite panel contrast does not itself establish
+a future population gain lower bound. Report the premises and conditional bound in
 Equation~\ref{eq:lifecycle-net-value-bound}, and any sufficient reuse count
 under Equation~\ref{eq:lifecycle-break-even}. Missing inputs, no implied
 break-even and a negative lower bound are not an observed loss or return.
@@ -5105,279 +4136,91 @@ break-even and a negative lower bound are not an observed loss or return.
 \subsection{Registration Manifest}
 \label{subsec:ledger-registration}
 
-Registration has two content-hashed stages. Before reference audit, the
-accounting seal freezes $S_0$, the candidate pool, rules and seeds for grouping,
-eligibility, exclusion, reserves, selection, allocation, and order; reference
-and canonicalization procedures; evidence, assessment, and coding contracts;
-schemas, permissions, accounting, and immutable outer caps. Reserved evaluation
-resources and $B_{\mathrm{eval}}$ are fixed then. Development $B_t$ can change
-only through releases within those bounds.
+The manifest precedes evaluation. The intended size is 100 questions,
+conditional on the verified eligible roster and count; no roster, executed
+panel or registered numerical settings are asserted here. Seal the source
+pool, sampling and dependence-family rules, prior-exposure exclusions,
+eligibility checks, final roster and exclusions with provenance. Where the
+reference check is needed to verify eligibility, freeze the rules before
+that check and commit only their authorized outputs before execution.
+Exclude known tuning cases and the registered related cases, not just
+verbatim matches. A reference custodian holds targets and is isolated
+from the workflows and tuning. Fix the actual decision rules, forms,
+schemas, selection and scheduling algorithms and seeds where used (or
+explicit deterministic rules), caps and exponent bounds at registration,
+not after exposure. Record dated, immutable manifest commitments with an
+independent custodian or an immutable third-party deposit. Where public
+commitments cover low-entropy fields such as item identities, order or
+answers, use a keyed construction or a high-entropy secret salt held
+through embargo; an unsalted hash does not conceal them. Reconcile the
+committed and released versions at authorized disclosure.
 
-Before the first prospective item is revealed, the execution manifest
-reaffirms those fields and $S_0$ by hash without alteration. It adds only the
-eligible pool, reference records, canonical-contract hash, selected items,
-allocation, and order produced by the frozen procedures and locked forms.
-Reference inspection can affect these outputs only through their recorded
-judgment and reconciliation fields, not discretionary new rules or seeds.
+Seal the three arm definitions; store snapshot, common requested model
+and comparable request settings; exact differences between populated and
+empty; limits and allowed fallback for both Courtroom arms; the direct
+arm's one-call policy; arm order and scheduling; state, access and cache
+isolation; and the provider evidence, retry, pause and stop rules.
+Freeze answer extraction, unit normalization, canonicalization, reference
+validation, the derivation rubric, outcome-blind support-coverage rubric,
+and the allowed evidence and review windows before evaluating. Register
+the public-metadata representative renderer from
+Section~\ref{subsubsec:formula-reasoning-finite-specialization} and its
+conformance tests if invoking the finite raw-interface calibration.
+This does not establish predictive-family closure or a budget-feasible
+wrapper. State which nonstateful settings are common and report
+unavoidable differences.
 
-The timestamped manifest is archived through an immutable third-party deposit
-or an independently custodied signed and encrypted commitment. Manifest and
-decryption material remain controlled until scheduled disclosure, when the
-deposited bytes, signature, timestamp, and disclosed manifest must reconcile.
-Public commitments to low-entropy fields such as item identities or order
-use a keyed construction or high-entropy secret salt withheld through the
-embargo; an unsalted hash does not conceal them.
+Register the paired populated-minus-empty correctness and solve-time
+resource comparisons as primary, the two direct-arm comparisons as
+secondary, and the exact rules for eligible pairs, unresolved costs,
+missing executions and planned-cell sensitivities. Retain numerator,
+denominator and missingness for coverage, retrieval, execution, use,
+assessment and cost separately. Register scope and measurement versions,
+accounting seal and cutoff, native coordinates, valuation if used, and
+comparators. Lock disclosure timing and roles for execution, reference,
+assessment, coding, independent checks, analysis and publication.
 
-The combined registration record incorporates the full requirements and
-required fields at the following locations. All prespecified choices are
-fixed at the accounting seal; only the realized outputs allowed above are added later.
-\begin{enumerate}[leftmargin=*,itemsep=3pt,topsep=3pt]
-\item \textbf{Items and references:}
-dataset/exposure census, grouping, pool flow, eligibility, reserves, selection,
-allocation/order algorithms and seeds, realized sets and isolated reference
-audit (Section~\ref{subsec:pilot-question-sets}).
-\item \textbf{Releases, authority and budgets:}
-$S_0$, history, invariants, revision/admission timing and permissions;
-immutable caps, exhaustion/global stops, reserved evaluation allocation and
-field-by-field $B_{\mathrm{eval}}$ with endpoint configuration/mode hashes
-(Sections~\ref{subsec:pilot-frozen-releases},
-\ref{subsec:pilot-development-episode} and~\ref{subsec:execution-manifests}).
-\item \textbf{Numerical contract:}
-references, public metadata, scorer/renderer, conformance, actual exponent
-bounds, six-digit loss, $K$, $\log_2(K-1)$, conditional $\Psi_K$ curve and
-all registered sensitivities (Section~\ref{subsec:pilot-question-sets}
-and the renderer requirements below).
-\item \textbf{Solution and assessment:}
-evidence/schema, rubric, roles/configurations, tools, $B_{\mathrm{assess}}$,
-blinding, checking, reconciliation, cutoff/process states, unresolved judgments
-and corrections (Section~\ref{subsec:pilot-solution-adjudication}).
-\item \textbf{Execution and isolation:}
-launch, limits/retries/failures, quarantine, fresh state/cache, branch balance,
-fixed slots/quotas/padded gates, provider/archive separation, immutable evidence,
-episode-8 closure, confirmatory/abort gates, access and comparability
-(Section~\ref{subsec:pilot-retry-policy} and Appendix~\ref{app:execution-replay}).
-\item \textbf{Development and audit instruments:}
-permitted corpora, synthetic/revision tests, repository/network egress and
-logging (Section~\ref{subsec:pilot-development-episode}); microscope,
-codebook, forms, two independent initial assignments, ordering, evidence,
-budgets, role overlap and reconciliation (Appendix~\ref{app:audit-microscopes}).
-\item \textbf{Outcomes and inclusion:}
-both readouts, common executed/paired sets, coverage, all planned summaries,
-unresolved/paired ranges, mandatory pessimistic eligible planned-cell numerical
-summary, any full-solution completion range and outcome-blind relevance mapping
-(Section~\ref{subsec:pilot-outcomes}); finite deviation map and consistency
-checks (Sections~\ref{subsec:ledger-deviations}
-and~\ref{subsec:ledger-consistency}); inferential limits
-(Section~\ref{subsec:pilot-scope}).
-\item \textbf{Records and physical accounting:}
-concrete schemas, versioning, missingness, visibility and required ledger
-information (Tables~\ref{tab:version-revision-ledger}--\ref{tab:trace-coding-ledger});
-instrumentation, atomic events, native units, scopes, completeness, charges,
-cohort time/cutoff, reconciliation and all conditions for any optional
-valuations, policy attributions or lifecycle scenarios
-(Section~\ref{subsec:ledger-resources} and Table~\ref{tab:resource-event-ledger}).
-\end{enumerate}
-The frozen forms, algorithms, schemas, rubric, numerical parameter values,
-caps and configuration artifacts must be supplied by registration before
-execution, not left as unresolved implementation choices.
-The manifest also provides the jointly measurable representative
-renderer $\iota(q,z)=\overline\iota(u(q),z)$ with
-$\iota(q,\bot)=\varnothing$ and
-$c_q(\iota(q,z))=z$ for every registered $q$ and label $z$.
-Construction uses only public $u(q)$ and the requested label, never a
-reference, hidden target field, substantive solver, or item-specific range.
-The renderer is conformance-tested against this registered contract.
-The construction supplies canonical numerical representatives; it does
-not establish same-budget confidence completion, predictive-family
-membership, or preservation of a source policy's preterminal experiment
-for every policy and $0<\delta<1$.
-
-The reference audit uses isolated roles, locked forms, blinding,
-reconciliation, minimum eligible-cluster and reserve-exhaustion rules.
-Pre-execution conformance failures and successor registration follow
-Section~\ref{subsec:pilot-registration}; they do not reset the original
-accounting boundary.
-
-\Needspace{7\baselineskip}
 \subsection{Contingency and Deviation Handling}
 \label{subsec:ledger-deviations}
 
-Deviation records identify the governing rule, affected records and
-downstream exposure, detection time, authorized decision, endpoint-specific
-effect, resource events, and any dated reanalysis. They never overwrite
-the as-run evidence. A new run identifier is necessary for a distinct
-execution, but does not authorize a replacement, repeat, or additional
-primary cell where the protocol prohibits one.
+\paragraph{Isolation and integrity.}
+Record the affected cells, parties, hashes, gate, observed time, evidence,
+and ascertainable spread of any mismatch or unauthorized disclosure.
+Pause the affected work under the registered rule, quarantine potentially
+contaminated evidence, and trace downstream access without rewriting the
+original record. Do not make an unregistered substitution or rerun.
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.62\linewidth-2\tabcolsep\relax}@{}}
-\caption{Finite deviation map, Part I: isolation and integrity.}\label{tab:prospective-deviation-map}\\
-\toprule
-Contingency or deviation & Registered treatment \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Contingency or deviation & Registered treatment \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
+\paragraph{Provider, scoring and eligibility.}
+Retain provider failures and suspected serving changes, model identifiers
+and observed request evidence; do not infer a cause from an error code.
+Separate a reference or evaluator defect from solver error. Apply only
+the registered eligibility and adjudication rules, link any correction
+and report all affected cells, pairs and cutoffs.
 
-Prohibited reference/adjudication information reaches runtime or a pre-seal input. & Preserve evidence; mark that execution and every downstream release/execution for which it was available contaminated; withdraw the affected registered comparison. \\
-Future-development or terminal inputs are exposed prematurely. & Mark affected and downstream evidence contaminated; no silent item replacement. \\
-Outcome-bearing shadow content or proxy escapes before the full gate without an authorized abort certificate. & Withdraw isolated-shadow interpretation regardless of proved influence; preserve eval physical scope, add adaptation-use/contamination links and count consumption once. \\
-Final-development/terminal information crosses archives or escapes before sixteen seals, outside authorized abort disclosure. & Mark affected comparison nonconfirmatory and downstream available-to executions contaminated. No refreeze, replacement or same-experiment rerun. \\
-A sealed submission changes, or a runtime component/budget changes during an attempt. & Invalidate the affected registered execution; preserve versions/access evidence; no replacement primary record. \\
-Registered release/configuration/evaluation hashes mismatch. & Withdraw affected interpretation, retain descriptive evidence and propagate contamination where applicable. Assessment-only defects follow Table~\ref{tab:prospective-deviation-map-d}. \\
-Evaluation-derived cache/local state reaches a later question. & Mark affected and downstream available-to evidence contaminated; preserve trajectory and access logs. \\
-Resource measurement/reconciliation is incomplete. & Keep unaffected outcomes; report known subtotals and unavailable-event counts, not unsupported complete totals or cost comparisons. Maintain exact-once event membership. \\
-\end{longtable}
-\endgroup
+\paragraph{Resource or execution shortfalls.}
+Retain observed consumption, pending usage, cap events and any charged
+prelaunch work regardless of outcome. Record why each cell did not launch,
+did not complete or lacks evidence. Stop, resume or close only under the
+registered provider, budget and integrity rules; limits do not silently
+reset. Preserve settled failures instead of retrying them as missing data.
 
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.62\linewidth-2\tabcolsep\relax}@{}}
-\caption{Finite deviation map, Part II: provider, numerical scoring, and eligibility.}\label{tab:prospective-deviation-map-b}\\
-\toprule
-Contingency or deviation & Registered treatment \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Contingency or deviation & Registered treatment \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
+\paragraph{Incomplete assessment and coding.}
+A missing trace or unreconciled review disagreement affects the supported
+assessment or coding claims, not automatically the numerical endpoint.
+Record each affected analysis, authority, reason, and disposition, leaving
+unaffected evidence intact.
 
-Launched provider failure covered by retry rule. & Apply only frozen retries and charge every attempt. A sealed handled failure/no-answer has loss one under both endpoints in an otherwise valid eligible cell and stays in the common executed set. \\
-Catastrophic launched failure prevents even watchdog sealing. & Keep surviving launched-but-incomplete, analysis-invalid evidence with null action/loss/assessment; quarantine late responses; apply stop/abort rules without invented output. \\
-Observed or disclosed model/API change. & Record configuration, returned identifiers, time and acceptance rule; disclose provider-time confounding and apply frozen stops. Do not normalize it away. \\
-Logging defect affects neither runtime state, sealing nor numerical scoring. & Keep unaffected numerical outcomes with a flag; mark analyses needing missing fields unavailable. Apply assessment-specific rules to missing derivation evidence. \\
-Scorer/canonicalizer software defect. & Preserve original actions/verdicts, quarantine software and apply frozen impact rules without output-specific discretion. Retain unaffected labels with a flag; otherwise invalidate affected primary adjudications/comparisons, including dependent full-solution claims. Recompute only as versioned secondary sensitivity; no replacement or output-conditioned exclusion. \\
-Late source-family contamination. & Preserve as-run record; label affected evidence nonconfirmatory; report registered contamination-excluded summaries and counts without replacement. \\
-Output-blind item/reference defect. & Apply frozen item-level exclusion across releases/readouts; retain denominator effects and zero/one sensitivities (all four joint assignments for a terminal pair). Output parse/grammar/range/ambiguity failures instead map to $\bot$ and do not justify exclusion. \\
-Revision after adaptation closure. & Separate experiment/version; do not replace original endpoint records. \\
-\end{longtable}
-\endgroup
-
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.62\linewidth-2\tabcolsep\relax}@{}}
-\caption{Finite deviation map, Part III: resource exhaustion and nonexecution.}\label{tab:prospective-deviation-map-c}\\
-\toprule
-Cap or nonexecution event & Registered treatment \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Cap or nonexecution event & Registered treatment \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-
-Launched runtime budget exhausted. & Stop under frozen policy; a sealed cap-exhausted action has loss one for both endpoints in an otherwise valid eligible cell and stays in the common executed set. \\
-Episode/adaptation allocation exhausted. & Stop revision; carry forward no-change releases unless a global stop applies. Protect reserved confirmatory resources. \\
-Cell-specific prelaunch failure without global stop. & Record nonlaunch, reason and noncompletion, with no output/loss or invented runtime event. Log actual prelaunch work and preserve separate inclusion counts. \\
-Global stop before episode 8 completes. & Revoke adaptation, close ledger, seal remaining statuses where possible and commit partial archives/abort certificate before disclosure. Cancel primary endpoint; do not rename last release $S_8$. Later evaluation requires new registration and early-stop descriptive label. \\
-Global stop after $S_8$ freeze but before sixteen seals. & Preserve partial records; revoke remaining writes, seal statuses where possible and commit abort certificate before disclosure/assessment. Endpoint is incomplete/nonconfirmatory; later evaluation needs new registration, not a replacement/rerun. \\
-Eligible planned-cell noncompletion sensitivity. & Code otherwise eligible nonlaunch as one without inventing outputs or replacing executed-cell means. Any full-solution completion range keeps unresolved judgments and the same exclusions. \\
-\end{longtable}
-\endgroup
-
-\begingroup
-\footnotesize
-\renewcommand{\arraystretch}{1.13}
-\setlength{\LTpre}{6pt}
-\setlength{\LTpost}{8pt}
-\setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.62\linewidth-2\tabcolsep\relax}@{}}
-\caption{Finite deviation map, Part IV: retained evidence, assessment, and coding.}\label{tab:prospective-deviation-map-d}\\
-\toprule
-Evidence or assessment event & Registered treatment \\
-\midrule
-\endfirsthead
-\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
-\toprule
-Evidence or assessment event & Registered treatment \\
-\midrule
-\endhead
-\midrule
-\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
-\endfoot
-\bottomrule
-\endlastfoot
-
-Missing/ambiguous supporting derivation; numerical execution intact. & Keep common cell membership. Without an established retained defect, judgment is unassessable: canonical pass yields unresolved; canonical failure yields failure. Missingness is not invalidity or exclusion. \\
-Established retained defect despite correct number. & Preserve numerical pass and record assessed full-solution failure with located dependency. Discarded exploratory errors alone do not suffice. \\
-Assessment not started or in progress at report cutoff. & Retain the eligible executed cell and process state. A canonical pass without a supported validity or invalidity judgment is unresolved with a pending marker while work remains permitted, not a fabricated completed judgment. Preserve failed-attempt reasons; when no permitted work remains, use the registered unassessable or deviation disposition. Canonical failure or an established retained defect still settles failure. \\
-Assessment cap or unresolved disagreement. & Seal findings/resources. Remaining uncertainty is unassessable unless an established defect supports invalidity; trace disagreement stays unresolved. Do not evade the cap by relabelling checking. \\
-Assessment procedure violated or judgment defective. & Preserve records, apply frozen endpoint-specific impact rule, mark unsupported fields unavailable/unassessable, retain unaffected numerical results and common denominator. Dated corrections preserve earlier report effects. Apply contamination rules to any disclosure leak; reassessment cannot repair it. \\
-Checker adds steps or replaces retained graph after seal. & Keep additions as post-seal artifacts; assess original submission and invalidate judgments that credited added work. Propagate prohibited-feedback contamination. \\
-Coding defect or changed observability. & Keep initial labels, disagreements and dated corrections; report affected coding summaries/coverage, without automatically changing correctness judgments. Assessment corrections use their authorized process. \\
-Shadow/confirmatory review or coding starts before full gate/authorized abort. & Record gate violation even if findings stayed archived; apply frozen assessment/coding impact rules and any disclosure/availability contamination. Premature review is not permitted mechanical scoring. \\
-\end{longtable}
-\endgroup
-
-\Needspace{7\baselineskip}
 \subsection{Cross-Ledger Consistency Requirements}
 \label{subsec:ledger-consistency}
 
-Before publication, the registered checks enforce these relations:
-\begin{itemize}[leftmargin=*,itemsep=4pt,topsep=4pt]
-\item Nonlaunch and catastrophic incompleteness have no terminal action,
-ordinary loss, or formal full-solution assessment. A sealed no-answer is an
-action with a false answer-presence flag. Structurally inapplicable replays do not
-inflate scheduled or missing-cell counts.
-\item External scoring, assessment, coding, and corrections link to the
-earlier execution commitment without rewriting its retained graph.
-Availability and access permission remain separate. Provenance links
-grant no additional access, and authorized abort disclosure follows
-the registered partial-record procedure.
-\item Full-solution status follows the registered mapping. Canonical
-failure or an established retained defect settles failure, even if other
-checking is pending. Canonical pass with unassessable derivation or pending
-assessment remains unresolved; its process state and cutoff remain visible.
-Absence of a trace defect does not establish validity.
-\item Both readouts retain the common cell sets and item-level eligibility.
-Unresolved derivations do not create exclusions. Summaries identify their
-record versions, counts, and unavailable outcomes.
-\item Each physical event has one immutable scope and cutoff cohort,
-and one active value per coordinate or charge in an as-of total.
-Repeated references and superseded records cannot duplicate consumption.
-\item Proposals, releases, assessments, coding passes, and deviations
-have provenance and resource links. Failed, rejected, unused, and
-reconciliation work remains charged when physically performed.
-
-\item Optional lifecycle-value scenarios identify their comparator,
-cost boundary, valuation, reuse horizon, parameter provenance, and
-premises. Derived results reconcile to the stated inputs; assumed
-future uses create no physical events and never alter observed
-resource totals.
-\end{itemize}
+Check unique planned item--arm keys and consistent release and arm identities
+from registration through each execution, assessment and report. Verify
+authorized joins, release and scoring hashes, event identities,
+time order, sealing, planned-versus-executed counts and all inclusion
+denominators. Ensure every scored cell has an eligible reference and
+authorized sealed action, every pair uses the same roster item, and
+physical resources sum once across all scopes. Keep analytical
+attributions, projected costs, and later reconciliation separate from
+the measured physical event record.
 
 \end{document}
