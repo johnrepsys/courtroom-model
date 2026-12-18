@@ -2697,7 +2697,10 @@ This is compatible with the computational gain in Section~\ref{subsec:verified-p
 \subsection{Prospective Resource and Lifecycle Accounting}
 \label{subsec:adaptive-resource-accounting}
 
-The physical ledger records consumption within the prospective boundary and reconciliation rules in Section~\ref{subsec:panel-resources}, including unsuccessful work.
+The physical ledger records instrumented consumption, including unsuccessful
+work, within the prospective accounting boundary set in
+Section~\ref{subsec:panel-registration} and under the resource-event and
+reconciliation rules in Section~\ref{subsec:ledger-resources}.
 
 Registration fixes a finite coordinate dimension $d_{\mathrm{res}}$,
 an accounting seal before study-specific reference/evaluator work, and
@@ -2769,7 +2772,7 @@ lifecycle vector and its per-use average are
 \label{eq:average-prospective-lifecycle-resources}
 \end{align}
 Evaluation and overhead remain separately visible in the physical study
-total; terminal evaluations are not relabelled as deployment. Forecasts
+total; panel evaluations are not relabelled as deployment. Forecasts
 use explicitly projected vectors. Full historical lifecycle resources
 would additionally include the resources used to reach $S_0$:
 \begin{equation}
@@ -2820,7 +2823,7 @@ I(\widetilde Z;\widetilde E_C\mid\widetilde Q,\Theta)
 \end{equation}
 is assumed. The next calculation instead combines a justified accuracy
 gain with explicit cost and valuation premises. Observed loss--resource
-points are one trajectory, not an estimated production frontier.
+points do not by themselves estimate a production frontier.
 
 \subsubsection{Conditional lifecycle value of reuse}
 \label{subsubsec:reuse-lifecycle-value}
