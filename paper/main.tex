@@ -274,8 +274,10 @@ baseline shadow, exposed-item replays, and a matched-budget comparison on
 $H=4$ prospectively untouched terminal questions. The sealed records
 separate canonical numerical scores, derivation assessments, and costs.
 One adaptive trajectory and four paired terminal items support descriptive
-claims, not component attribution or population superiority. No
-prospective outcomes are reported.
+claims, not component attribution or population superiority. A separate
+proposed frozen-panel comparison (Section~\ref{subsec:frozen-three-arm-panel})
+asks what access to a fixed store changes at solve time. No prospective
+outcomes are reported.
 
 \paragraph{Positioning and longer-term motivation.}
 
@@ -358,8 +360,8 @@ beyond this pilot.
 Section~\ref{sec:courtroom-orientation} fixes the system terminology;
 Section~\ref{sec:theory} develops the conditional theory;
 Section~\ref{sec:the-courtroom-loop} specifies the operational architecture.
-The appendices give the prospective protocol, execution rules, trace
-coding, and registration.
+The appendices give the prospective designs and the feasibility protocol's
+execution, trace coding, and registration rules.
 
 
 
@@ -3049,9 +3051,14 @@ satisfy the scenario's expected incremental cost bound
 Here $F$ bounds incremental upfront work and $c_{\mathrm{use}}$ bounds
 expected incremental recurring cost per question over the declared
 horizon. The latter can be negative when saved baseline work exceeds
-added store costs. Nonlinear or time-dependent maintenance costs must
-be included in a valid horizon-specific bound or retained explicitly;
-the affine cost premise is not implied by the ledger.
+added costs. Track framework construction, continuing engineering, and
+upkeep separately from store construction, admission and assurance, and
+upkeep. Report research-only costs separately. The lifecycle comparison
+includes only costs incremental to the specified alternative. Continuing
+costs must fit a justified recurring-cost bound or be retained explicitly
+over the declared workload and calendar horizon. Their cost per use is
+not assumed to decline as reuse accumulates, and the ledger does not by
+itself justify the affine bound.
 
 Let $v\geq0$ be the declared value of one additional fully correct
 solution, in the same units as valued cost. Under this linear value
@@ -3415,9 +3422,10 @@ Appendix~\ref{app:ledgers-manifest} specify phase accounting and ledger schemas.
 This appendix specifies a prospective evidence-collection protocol within
 the Courtroom framework, instantiating its trajectory summaries with $D=8$
 development episodes and $H=4$ terminal questions. The concrete counts,
-balanced schedules, resource allocations, and disclosure gates in this and the following
-appendices belong to this $D=8$, $H=4$ protocol; another size requires its
-own prospectively registered protocol.
+balanced schedules, resource allocations, and disclosure gates for that
+study belong to this $D=8$, $H=4$ protocol. A different development-study
+size, or the separate frozen-panel outline in
+Section~\ref{subsec:frozen-three-arm-panel}, requires its own prospective registration.
 
 The study records one prospective human--API development path: eight
 sequential development questions, paired adaptive and isolated frozen-$S_0$
@@ -4165,11 +4173,57 @@ Controlled order, assurance-policy, and stage interventions require their
 own prospectively specified platforms, registries, environments, and
 budgets.
 
+\Needspace{7\baselineskip}
+\subsection{Separate Prospective Frozen Three-Arm Panel}
+\label{subsec:frozen-three-arm-panel}
+
+The development study above follows changes across releases. The
+frozen-panel study instead asks what access to one fixed store changes
+at solve time, with no development or separate terminal stage within the
+panel. The intended size is 100 questions, subject to verification of
+the final eligible roster and count. This is an outline, not a completed
+registration or a report of results.
+
+Before evaluation, register the eligible roster, releases, model and
+settings, arm order, resource and stopping rules, scoring, and analysis.
+Exclude known tuning questions and their dependence-family siblings
+under the registered exposure rule, and report any remaining exposure
+limitations. Freeze the store and all workflows before evaluation; no
+panel result may be used to revise an arm during the comparison.
+
+Schedule every question in all three arms, using isolated sessions, the
+same base model, and a common reference and canonical scoring rule:
+\begin{enumerate}[leftmargin=*,itemsep=3pt,topsep=3pt]
+\item \textbf{Courtroom with a populated store.} The frozen workflow can
+retrieve and use the admitted procedures and relations.
+\item \textbf{Courtroom with an empty store.} Use the same workflow,
+model settings, runtime checks, and caps, but no access to the populated
+store or its menu. The same fallback may construct and bind procedures
+as needed.
+\item \textbf{One-call baseline.} The same model answers directly in one
+API call, without the external Courtroom workflow, procedural store, or
+tools. The model can reason within that call.
+\end{enumerate}
+
+The primary contrast is the paired difference in canonical correctness
+and solve-time resource use between populated and empty Courtroom.
+Secondary comparisons with the one-call baseline describe the complete
+workflows under their specified call and resource limits. Assess retained
+derivations separately under the same rubric where comparable evidence
+is available, and distinguish unavailable or unresolved assessments.
+Report planned, completed, and eligible paired counts, with noncompletion
+and its costs visible. Use prespecified, outcome-blind criteria to count
+questions with applicable support, and report observed retrieval, execution,
+and retention separately. State each denominator and any unassessable
+cases; do not restrict the primary comparison to questions on which a motif
+was used. These contrasts do not estimate the effect or cost of building
+the store, or establish lifecycle break-even.
+
 \section{Execution, Isolation, and Replay Specification}
 \label{app:execution-replay}
 
-This appendix specifies the execution and disclosure gates supporting
-Section~\ref{sec:pilot-design}.
+This appendix specifies the execution and disclosure gates for the
+$D=8$, $H=4$ development study in Section~\ref{sec:pilot-design}.
 
 \subsection{Development-Episode Execution}
 \label{subsec:execution-development}
