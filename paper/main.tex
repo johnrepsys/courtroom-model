@@ -2296,18 +2296,6 @@ J(\sigma):=\sum_{t=1}^{T}n_t
 Linearity of expectation suffices; no independence across these uses is
 needed. Equal final accuracy does not determine $J(\sigma)$.
 
-Immediate-gain greedy admission need not maximize $J$. Consider equally
-likely task types with stage reliabilities $(0.5,0.5)$ and $(0.65,1)$.
-Motifs $A,B$ separately raise the first type's stage reliabilities to
-$0.9$, while $C$ raises the second type's fallible stage to $0.9$. With
-equal costs and durations and 100 questions per admission, the initial
-gains of $A,B,C$ are $0.10,0.10,0.125$. Greedy therefore starts with $C$;
-either tie-breaking yields $210.5$ expected correct solutions, against
-$213.5$ for $A,B,C$, with identical endpoint accuracy. This is a model
-example, not a FormulaReasoning estimate. See
-Section~\ref{subsec:adaptive-path-dependence} for adaptive order dependence
-and Equation~\eqref{eq:order-cumulative-net-value} for resource accounting.
-
 \paragraph{Induced full-solution log loss.}
 \label{subsubsec:reuse-log-loss}
 For the implemented stage controller, define
@@ -2351,12 +2339,8 @@ c_q\!\left(\operatorname{ans}(o)\right)\neq c_q(y)
 The full-solution loss is
 Equation~\eqref{eq:theory-full-solution-loss}. Throughout this
 subsection, $\eta\in\{\mathrm{can},\mathrm{sol}\}$ selects the endpoint.
-Pointwise, $\ell^{\mathrm{can}}\leq\ell^{\mathrm{sol}}$. The same
-inequality holds between their risks for one policy, but it does not
-order their changes between two policies.
-
-Terminal actions mapped to $\bot$ fail both endpoints. Empirical treatment
-of noncompletion is specified in Section~\ref{subsec:panel-outcomes}.
+The pointwise ordering $\ell^{\mathrm{can}}\leq\ell^{\mathrm{sol}}$ does not
+order changes in the corresponding risks across policies.
 
 For release $S_t$ in execution regime $\gamma$, retain the realized
 state $s_t$, budget $B_{t,\gamma}$, and environment $\mathsf E_{t,\gamma}$.
