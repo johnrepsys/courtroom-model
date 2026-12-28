@@ -119,89 +119,77 @@ establish lifecycle value. No prospective outcomes are reported.
 \section{Introduction}
 \label{sec:introduction}
 
-A scoped procedure can replace repeated derivation, but accumulating
-procedures need not improve a solver. Under sound supported use,
-nondecreasing useful coverage, and preserved fallback, continuation, and budget, Section~\ref{subsec:verified-procedural-growth}
-gives a sufficient gain in full-solution accuracy:
-\[
-\operatorname{Acc}^{\mathrm{sol}}_{t+1}
--\operatorname{Acc}^{\mathrm{sol}}_t
-\geq \alpha r b\gamma.
-\]
-Here a region of task probability at least $\alpha$ has coverage gain
-at least $r$ and fallback failure probability at least $b$ at one
-stage, with pre-update success product at least $\gamma$ over the
-remaining stages. This is a conditional bound, not an effect inferred
-from an admission verdict or an observed successful use.
+A formula, transformation, or solution strategy can be constructed and
+checked once, then instantiated on later questions. When does that reuse
+improve bounded reasoning enough to justify the costs of construction,
+assurance, retrieval, execution, and maintenance? A longer-term aim is a procedural
+knowledge commons: a shared, versioned graph in which both procedures and
+their relationships carry scope, provenance, and assurance evidence.
 
-We present the \emph{Courtroom loop} as an accounting framework for
-reusable procedural knowledge across system releases. A correct procedure
-can be selected for the wrong target, applied outside its scope, bound
-incorrectly, or composed through an invalid relation. Admission
-certification concerns a reusable claim within its declared scope;
-runtime validation concerns a particular application; external assessment
-concerns the submitted derivation and remains fallible. A correct answer
-can retain an invalid derivation, and an assessed valid use does not
-reveal what would have happened without it. The ledger retains construction,
-failed and rejected work, retrieval, checking, execution, and maintenance.
-The longer-term motivation is a procedural knowledge commons: a versioned graph
-whose procedures and relationships both carry scope, provenance, and
-assurance evidence. Whether cross-user reuse can support governance and
-continuing assurance is a separate question.
+Accumulation alone does not answer this question. A correct procedure can
+be selected for the wrong target, applied outside its scope, bound
+incorrectly, or composed through an invalid relation. A correct answer
+can retain an invalid derivation, and an assessed valid application does
+not reveal what the solver would have done without it. Even a measured
+solve-time benefit may not justify construction and continuing upkeep.
+These distinctions motivate the \emph{Courtroom loop}, which tracks the
+evidence and costs of developing and using procedures across system
+releases.
 
-The theory separates representation, bounded family accessibility, and
-implemented performance. In FormulaReasoning
-\citep{li2026formulareasoning}, the complete question determines the
-canonical target, but not a feasible way to compute it within budget.
-The stage analysis distinguishes the accuracy of a final store from
-cumulative gains along its admission order. The lifecycle comparison
-additionally requires an explicit comparator, future-use conditions, and
-a valuation; neither a recorded use nor measured spending supplies them.
+For an eligible FormulaReasoning item \citep{li2026formulareasoning},
+the complete question $Q$ determines the verified canonical target $Z$
+under the proposed scoring contract, so $H(Z\mid Q)=0$. The protocol
+withholds the reference from all arms; determinacy does not supply a
+budget-feasible computation. Stored procedures can still spare a
+derivation or make a composition executable. Under a fixed joint law
+for the target and observation, the standard log-loss decomposition
+(Equation~\eqref{eq:v-cross-entropy-decomposition}) separates residual
+target uncertainty from the approximation gap of a restricted predictor
+family. What the implemented solver achieves is a separate question.
 
 \paragraph{Relation to prior work.}
 Minton's explanation-based learning study measured the utility of
 search-control rules against applicability and matching costs
 \citep[Sections~1 and~4.3]{minton1988utility}. AlphaOPT is a close precedent:
 it tests reusable optimization insights by retrieval and execution replay
-on source tasks, refines applicability using cross-task evidence,
-reports phase-specific token,
-monetary, and runtime costs, and discusses construction amortization
-\citep[Appendix~B.4 and Table~5]{kong2026alphaopt}.
-Executable skills, memory evolution, and strategy or code revision
-are established directions \citep{wang2024voyager,ace2026,wei2025evomemory,mi2026skillpro,aria2025,darwingodel2026}.
+on source tasks, refines applicability using cross-task evidence, reports
+phase-specific token, monetary, and runtime costs, and discusses
+construction amortization \citep[Appendix~B.4 and Table~5]{kong2026alphaopt}.
+Executable skills, evolving memory, and strategy or code revision are
+established directions \citep{wang2024voyager,ace2026,wei2025evomemory,mi2026skillpro,aria2025,darwingodel2026}.
 Selective updates, matched-rollout validation, evidence-bearing contracts,
-runtime guidance, and procedural graphs or compositions also have
-direct precedents \citep{chen2026janus,zhang2026coevolving,pan2026anything2skill,alrabah2026chipmem,chalef2026learningbydoing,skillsentry2026,lu2026proceduralgraphs,zhou2026spem}.
-The lifecycle survey by \citet{li2026dynamicskills} already distinguishes
-admission, composition, maintenance, lineage, and governance and calls
-for trajectory-aware evaluation.
+runtime guidance, and procedural graphs or compositions also have direct
+precedents \citep{chen2026janus,zhang2026coevolving,pan2026anything2skill,alrabah2026chipmem,chalef2026learningbydoing,skillsentry2026,lu2026proceduralgraphs,zhou2026spem}.
+\citet{li2026dynamicskills} already treats skill libraries across the
+lifecycle and calls for trajectory-aware evaluation.
 
 Paired skill evaluations and studies of evolution, transfer, coverage,
-regressions, and retrieval costs inform the empirical design
+regressions, and retrieval costs inform the design
 \citep{li2026skillsbench,skillevolbench2026,belikova2026after,tan2026skillcoverage,dong2026skillharm,xmemory2026}.
 ReCEval distinguishes step correctness and informativeness
-\citep{prasad2023receval}; our numerical score and retained-derivation
-rubric are separate readouts, not a general reasoning metric.
-Rate--distortion analysis of memory compaction addresses a complementary
-question \citep{colaco2026whattokeep}, and collective skill evolution
-and shared skill repositories motivate the commons
-\citep{skillclaw2026,skillx2026}. Our contribution is the connection
-among scoped assurance, particular use, whole-release costs,
-conditional performance and lifecycle analyses, and a sealed design,
-not the introduction of a reusable store or its individual mechanisms.
+\citep{prasad2023receval}; our numerical verdicts and fallible
+retained-derivation assessments are separate readouts. Rate--distortion
+analysis of memory compaction addresses a complementary question
+\citep{colaco2026whattokeep}, and work on collective skill evolution and
+shared skill repositories motivates the commons \citep{skillclaw2026,skillx2026}.
+Courtroom connects assurance of scoped procedures and relations,
+evidence of their use, comparative performance, and lifecycle costs
+across complete releases. It does not introduce reusable stores or their
+individual mechanisms.
 
 \paragraph{Prospective comparison.}
-Section~\ref{sec:panel-design} proposes a frozen FormulaReasoning panel
-of 100 questions conditional on roster verification and prospective
-registration. The primary paired contrast compares the populated and
-empty store under the same Courtroom workflow and caps. Comparisons
-with a direct one-call baseline using the same model are secondary.
-Panel questions do not inform development. The study addresses
-solve-time correctness and resources, not the effect of building a
-store, a policy-family optimum, or lifecycle value. No prospective
-outcomes are reported. Section~\ref{sec:courtroom-orientation} defines
-the loop, Section~\ref{sec:theory} develops the theory, and the
-appendices specify the panel and its records.
+Section~\ref{sec:panel-design} proposes a frozen FormulaReasoning panel,
+targeting 100 questions subject to verification of the eligible roster and
+prospective registration. The primary paired comparison is between
+populated and empty stores under the same workflow and caps. It measures
+canonical correctness and comparable solve-time resources, with separate
+assessment of retained derivations. Comparisons with a direct one-call
+baseline using the same requested model are secondary. Panel questions do
+not inform development. The design does not estimate the effect of building
+a store, a policy-family optimum, or lifecycle value. No prospective
+outcomes are reported. Section~\ref{sec:courtroom-orientation} defines the
+loop, Section~\ref{sec:theory} develops the theory, and the appendices
+specify the panel and its records.
 
 \section{The Courtroom Loop}
 \label{sec:courtroom-orientation}
