@@ -804,9 +804,9 @@ Under the definitions above:
 \begin{equation}
 R_{s,B}^{\star,\tau}
 \leq
-(\ln 2)A_{s,B}^{\tau},
+1-2^{-A_{s,B}^{\tau}},
 \qquad\text{equivalently}\qquad
-\frac{R_{s,B}^{\star,\tau}}{\ln 2}
+-\log_2(1-R_{s,B}^{\star,\tau})
 \leq
 A_{s,B}^{\tau}.
 \label{eq:sampling-accessibility-bound}
@@ -892,15 +892,18 @@ R_{s,B}^{\star,\tau}=0.
 \begin{proof}
 
 For part~(i), sampling closure gives
-$e_{s,B}^{\tau}(S(\rho))=\mathbb E_{P^\rho}[1-p_\rho]$.
-For $p\in[0,1]$,
+$R_{s,B}^{\star,\tau}\leq e_{s,B}^{\tau}(S(\rho))=1-\mathbb E_{P^\rho}[p_\rho]$.
+Since $-\log_2$ is decreasing and convex,
 \begin{equation}
-1-p\leq-\ln p=(\ln2)(-\log_2p),
+-\log_2(1-R_{s,B}^{\star,\tau})
+\leq -\log_2\mathbb E_{P^\rho}[p_\rho]
+\leq \mathbb E_{P^\rho}[-\log_2 p_\rho]
+=L_{s,B}^{\tau}(\rho).
 \label{eq:log-dominates-error}
 \end{equation}
-including $p=0$ in the extended sense. Thus
-$R_{s,B}^{\star,\tau}\leq(\ln2)L_{s,B}^{\tau}(\rho)$ for every
-$\rho$; taking the infimum proves the sampling bound.
+The last inequality is Jensen's inequality for finite loss and is
+automatic for infinite loss ($-\log_2 0=+\infty$). Taking the
+infimum over $\rho$ proves the bound without assuming attainment.
 
 For part~(ii), fix $\pi$ and write $e=e_{s,B}^{\tau}(\pi)$.
 On success the completion assigns accepted mass at least $1-\delta$;
@@ -1229,7 +1232,7 @@ budget-preserving finite confidence completion,
 \end{equation}
 Under budget- and law-preserving sampling closure it gives
 \begin{equation}
- R_{s,B}^{\star,\mathrm{can}}\leq(\ln 2)A_{s,B}^{\mathrm{can}}.
+ R_{s,B}^{\star,\mathrm{can}}\leq 1-2^{-A_{s,B}^{\mathrm{can}}}.
  \label{eq:canonical-sampling-bound}
 \end{equation}
 With both closures,
