@@ -2485,8 +2485,7 @@ the comparison does not assert equal actual compute.
 \subsection{Execution, Stopping, and Sealing}
 \label{subsec:panel-execution}
 
-Appendix~\ref{app:panel-execution} specifies the registered schedule,
-launch, stopping, retry, sealing, disclosure and isolation rules.
+See Appendix~\ref{app:panel-execution} for the registered execution rules.
 
 \subsection{Resources and Procedural-Use Evidence}
 \label{subsec:panel-resources}
@@ -2703,8 +2702,8 @@ tools as applicable, store/index or absence thereof, validators, fallback,
 requested provider/model, settings, limits, and isolation configuration.
 The execution record binds the cell, order, timestamps, effective versions,
 exact prompts, requests, responses and tool records or their commitments,
-actual returned model and request identifiers, native usage and controllable
-seed status. Request identifiers are not seeds. The evaluation manifest
+actual returned model and request identifiers, native usage and, separately,
+controllable seed status. The evaluation manifest
 separately fixes the scoring contract and permitted assessor evidence. A frozen client
 manifest does not guarantee fixed provider internals; disclose drift,
 substitutions, incomplete metadata, inconclusive integrity checks, and
@@ -2716,20 +2715,18 @@ their consequences under registered rules.
 \subsection{Authority and Disclosure}
 \label{subsec:audit-authority}
 
-Audit uses immutable records after sealing and under the disclosure gate in
-Section~\ref{subsec:execution-disclosure}. Registered auditors may inspect
-only evidence permitted for their role. Diagnostic proposals do not revise
-scores, runs, or releases, and no audit output is available to a panel arm.
-Retain access and evidence lineage; share only authorized records.
+Registered auditors use only immutable, sealed evidence permitted for
+their role under Section~\ref{subsec:execution-disclosure}; log access and
+evidence lineage and share only authorized records. Audit outputs do not
+themselves revise scores, runs or releases and are not available to panel arms.
 
 \subsection{Numerical Outcomes, Derivation Judgments, and Audit Codes}
 \label{subsec:audit-endpoints}
 
-A numerical pass does not imply a valid derivation. A derivation judgment
-concerns submitted retained support, not discarded alternatives or hidden
-model reasoning. Record separately numerical verdict, derivation judgment,
-evidence availability and audit codes. Unresolved judgments and ineligible
-or incomplete cells keep their own dispositions and denominators.
+Keep numerical verdicts, retained-derivation assessments
+(Section~\ref{subsec:panel-solution-adjudication}), evidence availability
+and audit codes separate. Preserve registered dispositions and denominators
+for unresolved, ineligible or incomplete cases.
 
 \subsection{Frozen Trace-Supported Taxonomy}
 \label{subsec:audit-taxonomy}
@@ -2848,60 +2845,48 @@ assessments and outcome joins in permission-separated partitions.
 \subsection{System-Version and Revision Ledger}
 \label{subsec:ledger-versions}
 
-\paragraph{Required version and revision record.}
-Record immutable release and arm identifiers, configuration and artifact
-hashes, component versions, code, tools, model request parameters, resources,
-scoring and audit manifests, and cache and access policy. Pin each store
-snapshot and its authority; record the differences between populated and
-empty and confirm the direct baseline carries no store or external controller.
-Record supersessions and the reason, scope, testing and authorization of any
-later revision without altering the scored release. Panel rows may not feed
-tuning or alter any scored snapshot. A successor design requires a dated
-registration and its own eligibility and exposure checks.
+Pin immutable arm/release IDs, configuration and artifact hashes, store
+snapshots and authority, and resource, scoring and audit manifests. Verify
+and record arm differences under Section~\ref{subsec:panel-arms}; record
+manifest and cache/access policy under
+Sections~\ref{subsec:execution-manifests} and~\ref{subsec:execution-isolation}.
+Log revision supersession, scope, reason, tests and authority. Panel records
+cannot inform tuning or alter scored releases; successors require dated
+registration and renewed eligibility and exposure checks.
 
 \subsection{Execution and Evaluation Ledger}
 \label{subsec:ledger-executions}
 
-Key each planned cell by opaque item identifier and arm, with assignment,
-order, release, registered limits and isolation identifiers. Record the
-launch boundary, retry/fallback evidence, native resources, seal identity
-and time, execution/control status and terminal-action state. Preserve
-unresolved remote responses and costs under
-Section~\ref{subsec:execution-launch}; do not impute them.
+Key planned cells by opaque item and arm; link assignment, order, release,
+limits, isolation and execution or control records
+(Sections~\ref{subsec:execution-launch} and~\ref{subsec:execution-manifests}).
+Record the launch boundary, retry/fallback evidence, native resources,
+terminal status, and seal identity and time. Do not impute unresolved remote work or charges.
 
-In the evaluation partition, retain the authorized reference and
-canonicalizer versions, canonicalized values and scoring dispositions.
-Log access principals and times, endpoint-specific eligibility and inclusion
-decisions, exclusions, pending reasons, and the denominator effects of
-failed and missing cells. Joins observe the embargo and one-way access
-boundary in Section~\ref{subsec:execution-disclosure}.
+The separate evaluation partition retains authorized reference and
+canonicalizer versions, canonical values, scoring dispositions, access
+principals and times, endpoint-specific eligibility, inclusion, exclusions,
+pending reasons and denominator effects of failed or missing cells. Joins
+follow Section~\ref{subsec:execution-disclosure}.
 
 \subsection{Retained-Solution, Assessment, and Coding Records}
 \label{subsec:ledger-solution-records}
 
-\paragraph{Solution evidence.}
-Link the sealed final action, submitted derivation, retained dependency
-closure, execution observations and hashes to their cell. Separate
-attempted retrieval, selected and bound procedures, successful execution,
-and use actually retained in the derivation. The availability of applicable
-support is assigned separately using prespecified outcome-blind criteria.
-A direct answer need not expose Courtroom-internal trace fields.
+Link the sealed action, submitted derivation, retained dependency closure,
+observations and hashes to the cell. Separate the use stages in
+Section~\ref{subsec:audit-interpretation} from outcome-blind applicability
+(Section~\ref{subsec:panel-resources}); the direct arm need not expose
+Courtroom trace fields. Distinguish retrieval attempts from exposure
+and execution attempts from success.
 
-\paragraph{Derivation assessment.}
-Record rubric and evidence versions, assessor identity and role, access
-state, disposition, reasons and any reconciliation or adjudication.
-Apply the common rubric to comparable evidence; distinguish valid,
-invalid, pending and unassessable dispositions and preserve unresolved
-disagreements. Join derivation assessment to the canonical score only
-under the registered full-solution rule. An assessment may not repair
-or replace the underlying sealed action.
-
-\paragraph{Trace coding.}
-Record taxonomy version, unit of coding, supporting spans or event links,
-coder role, observability, alternative explanations and disagreement
-disposition. Record absent and unobservable evidence separately. Trace
-codes describe observed events; they neither score derivation validity
-nor identify what would have happened under another arm.
+Keep assessment and coding separate. Record rubric and evidence versions,
+assessor identity, role, access, reasons, disposition and reconciliation
+(Section~\ref{subsec:panel-solution-adjudication}). Join derivation
+assessment to the canonical verdict only under Equation~\eqref{eq:panel-solution-status}. Record
+taxonomy version, coding unit, evidence spans or event links, coder role,
+observability, alternative explanations and disagreement disposition
+(Section~\ref{subsec:audit-coding-procedure}); distinguish absent from
+unobservable evidence.
 
 \subsection{Resource-Event Ledger}
 \label{subsec:ledger-resources}
@@ -3045,34 +3030,30 @@ does not establish family closure or a budget-feasible wrapper.
 \subsection{Contingency and Deviation Handling}
 \label{subsec:ledger-deviations}
 
-Record the affected cells and analyses, applicable rule and authority,
-observed time, parties, hashes and evidence, disposition, reason and
-downstream exposure. Pause affected work and quarantine compromised
-records under the registered integrity rules; preserve original and
-unaffected evidence. Do not substitute or rerun cells outside the protocol.
-
+Pause affected work and quarantine compromised records; preserve originals
+and unaffected evidence under Section~\ref{subsec:execution-disclosure}.
+Log authority, affected cells, pairs, analyses and cutoffs, rule, time,
+parties, hashes, evidence, disposition, reason and downstream exposure.
 Retain provider failures, suspected serving changes and request/model
-identifiers without inferring causes from error codes. Distinguish scorer
-and reference defects from solver error; record dated corrections and
-affected cells, pairs and cutoffs. Preserve attempted work, cap events, unsettled usage,
-charged prelaunch events and reasons for nonlaunch, incomplete execution
-or unavailable evidence. Registered stopping and reconciliation rules govern
-any resumption without resetting limits or retrying settled failures as
-missing data. Missing traces and unresolved review disagreements do not
-automatically change the numerical endpoint.
+identifiers without inferring causes from error codes. Distinguish
+scorer/reference defects from solver errors; date corrections. Preserve
+cap events, prelaunch charges, unsettled usage and reasons for
+nonlaunch, interruption or missing evidence with attempted work
+(Sections~\ref{subsec:execution-launch} and~\ref{subsec:ledger-resources}).
+Registered resumption forbids limit resets, retrying settled failures as
+missing, or off-protocol substitution and reruns. Trace gaps or unresolved
+disagreements alone do not change numerical outcomes.
 
 \subsection{Cross-Ledger Consistency Requirements}
 \label{subsec:ledger-consistency}
 
-Check unique planned item--arm keys and consistent release and arm identities
-from registration through each execution, assessment and report. Verify
-authorized joins, release and scoring hashes, event identities,
-time order, sealing, planned-versus-executed counts and all inclusion
-denominators. Ensure every scored cell has an eligible reference and
-authorized sealed action, every pair uses the same roster item, and
-physical resources sum once across all scopes. Keep analytical
-attributions, projected costs, and later reconciliation separate from
-the measured physical event record.
+Verify planned cell keys are unique and arm/release identities consistent;
+check authorized joins, release and scoring hashes, event identities,
+chronology, seals, counts against plan and inclusion denominators. Each
+scored cell needs an eligible reference and authorized sealed action;
+each pair uses the same roster item. Count each physical event once across
+scopes, separate from attributions, projections and reconciliation
+supplements.
 
 \section{General Courtroom Operating Rules}
 \label{app:courtroom-operations}
@@ -3096,14 +3077,14 @@ to other sessions or the release. Adjudication and corrections are linked, appen
 \subsection{Inner Loop: Question-Specific Use}
 \label{subsec:courtroom-inner-loop}
 
-Within frozen stopping rules, identify the target, quantities, subproblems
-and unresolved dependencies. Select applicable motifs and relations and
-bind evidence to their semantic roles. Log exposed and selected versions,
-applicability conditions, bindings and composition dependencies. Mechanical
-checks alone do not guarantee valid semantic bindings. Route to support or fallback before
-execution, without a baseline-failure oracle, and execute only permitted operations.
-Use the same evidence contract for both routes, recording inputs,
-outputs, versions and checks.
+Under frozen stopping rules, identify targets, quantities, open subproblems
+and dependencies. Select applicable motifs and relations, bind evidence to
+semantic roles, and log exposed and selected versions, applicability,
+bindings and composition dependencies. Mechanical checks alone do not
+establish semantic validity. Choose support or fallback before execution
+without a baseline-failure oracle, and execute only permitted operations.
+Both routes use the same evidence
+contract for inputs, outputs, versions and checks.
 A sealed pre-validation proposal is available read-only to the optional
 validator; this seal does not open the external adjudication gate.
 Under the frozen policy the validator may recommend release, bounded
@@ -3119,7 +3100,7 @@ with the theory's semantic stages.
 Distinguish hypotheses, attempts, rejected bindings and superseded values
 from the submitted dependency closure. Record discarded work and its
 costs. Preserve versions and recompute or revalidate affected surviving
-dependencies after repair; changing a flag is insufficient. Post-seal
+dependencies after repair. Post-seal
 assessment may judge, but not complete or replace, that submission.
 
 \subsection{Outer Loop: Revision, Admission, and Release}
