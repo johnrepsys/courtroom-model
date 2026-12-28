@@ -1522,30 +1522,6 @@ The integrand on that region is at least $rb\gamma$, so
 \end{equation}
 The empty product is one when $m=1$.
 
-\paragraph{Scale and interpretation.}
-
-For a hypothetical four-stage task, suppose every fallback has
-conditional success probability $0.95$ and initial supported coverage is
-zero. Then full-solution accuracy is $0.95^4=0.81450625$. Suppose an
-update supplies a perfectly reliable supported route at one stage with
-probability $0.8$ on a region containing $40\%$ of questions, leaving
-coverage elsewhere and all other mechanisms unchanged. The affected stage has success
-probability $0.8+0.2(0.95)=0.99$ on that region. The population gain is
-\[
-0.4(0.8)(0.05)(0.95^3)=0.013718,
-\]
-or approximately $1.37$ percentage points, yielding accuracy
-$0.82822425$. These are illustrative parameters, not estimates from
-FormulaReasoning. In an empirical application, scope, useful coverage,
-fallback vulnerability, and reliability of the other stages each need
-evidence.
-
-The model does not assume an improvement in end-to-end accuracy.
-It derives that conclusion from local reliability, coverage, and
-preservation conditions. It also identifies when the guarantee is zero:
-the new object may never be used, its fallback may already be perfect,
-or another indispensable stage may never succeed.
-
 \paragraph{Imperfect supported use.}
 The product and gain calculations also apply when the supported route
 has a registered measurable success kernel $w_i:\mathcal Q\to[0,1]$
