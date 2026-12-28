@@ -2222,8 +2222,10 @@ and prospectively specified.
 \paragraph{Secondary scoring and deviations.}
 After the panel-wide sealing gate, the isolated evaluator applies the
 preregistered wider-bound sensitivity, five- and seven-significant-digit
-scores, and the released benchmark's strict $1\%$ relative-error
-implementation, with its own edge cases (including a zero denominator).
+scores, and the strict $1\%$ relative-error check
+\citep[Section~3.3]{li2026formulareasoning} as implemented in the released
+\href{https://github.com/nju-websoft/FormulaReasoning/blob/ce2418e6ed42225ed3ae9b998328fa43772494ea/baselines/LLMs/eval_results.py#L93-L96}{FormulaReasoning LLM baseline evaluator},
+with its own edge cases (including a zero denominator).
 List changed verdicts by item. These scores do not replace the primary
 rule or reach a scheduled solver. Historical outputs scored only at
 $5\%$ are labelled noncomparable and excluded from primary denominators.
@@ -2791,9 +2793,9 @@ and execution attempts from success.
 
 Keep assessment and coding separate. Record rubric and evidence versions,
 assessor identity, role, access, reasons, disposition and reconciliation
-(Section~\ref{subsec:panel-solution-adjudication}). Join derivation
-assessment to the canonical verdict only under Equation~\eqref{eq:panel-solution-status}. Record
-taxonomy version, coding unit, evidence spans or event links, coder role,
+(Section~\ref{subsec:panel-solution-adjudication}). After the authorized
+join, compute full-solution status under Equation~\eqref{eq:panel-solution-status}.
+Record taxonomy version, coding unit, evidence spans or event links, coder role,
 observability, alternative explanations and disagreement disposition
 (Section~\ref{subsec:audit-coding-procedure}); distinguish absent from
 unobservable evidence.
@@ -2921,7 +2923,8 @@ evidence and review windows (Section~\ref{subsec:panel-solution-adjudication});
 and the outcome-blind support rubric (Section~\ref{subsec:panel-resources}).
 \item Arms, releases, common settings and any differences
 (Section~\ref{subsec:panel-arms}); order, isolation, provider evidence,
-retry, pause and stopping rules (Appendix~\ref{app:panel-execution}).
+retry and stopping rules (Appendix~\ref{app:panel-execution}); integrity
+pauses (Section~\ref{subsec:ledger-deviations}).
 \item Primary and secondary paired estimands, eligibility, missingness,
 denominators and sensitivities (Sections~\ref{subsec:panel-estimands}
 and~\ref{subsec:panel-outcomes}); accounting boundary, scope and measurement
