@@ -441,6 +441,18 @@ case. Hence $h_1\leq\phi_{|\mathcal W|}(\epsilon)$ and the information
 gain is at least $[h_0-\phi_{|\mathcal W|}(\epsilon)]_+$
 \citep[Sections~2.5 and~2.10]{cover2006elements}.
 
+If $\Theta$ is latent and the representation class permits appending
+$U$, set $\Theta^+=(\Theta,U)$ and let the system and audit kernels
+ignore the added coordinate. This reproduces the observable law and
+preserves $\Theta^+\perp\widetilde Q\mid U$. Since
+$\widetilde Z=c_{\widetilde Q}(\widetilde f(U,\widetilde Q))$ is determined
+by $(\widetilde Q,U)$, both $H(\widetilde Z\mid\widetilde Q,\Theta^+)$ and
+$I(\widetilde Z;\widetilde E\mid\widetilde Q,\Theta^+)$ vanish. Observed
+canonical errors or gains from exposed support therefore cannot by
+themselves establish a positive representation residual or information
+gain. An independently justified rate, capacity, or structural restriction
+can exclude this construction.
+
 Certification, correctness, and use are not implied by mutual information.
 An assurance transcript counts as side information only if exposed. For
 a fixed store with deterministic retrieval, the packet is a function
@@ -1285,8 +1297,7 @@ P^{\pi_{\mathrm{impl}}}\!\left\{
 \end{equation}
 
 Positive error by a tested policy does not lower-bound the family optimum
-or establish $A_{s,B}^{\mathrm{can}}\geq c$; see
-Section~\ref{subsec:identification-panel}.
+or establish $A_{s,B}^{\mathrm{can}}\geq c$.
 
 \subsection{An Idealized Model of Procedural Reuse}
 \label{subsec:verified-procedural-growth}
@@ -2064,114 +2075,7 @@ include incremental lifecycle costs through that horizon. Then
 Equation~\eqref{eq:reuse-order-cumulative-accuracy} supplies the accuracy term under the stage model. Costs, admission durations, and task mixes can change the ranking even at equal endpoint accuracy.
 
 
-\subsection{Limits of Interpretation}
-\label{subsec:identification-panel}
-
-Two identification failures delimit the interpretation of the proposed
-panel and of comparisons across releases.
-
-For the representation question, suppose the latent representation
-$\Theta$ is unobserved and no capacity or structural restriction excludes
-augmenting it with the source $U$. Any compatible observable law can
-then also be reproduced using $\widetilde\Theta=(\Theta,U)$, with every
-system and audit kernel ignoring the added coordinate. This preserves
-both the observable law and the source-generated condition
-$\widetilde\Theta\perp\widetilde Q\mid U$. Yet the finite canonical target
-$\widetilde Z=c_{\widetilde Q}(\widetilde f(U,\widetilde Q))$ is determined
-by $(\widetilde Q,U)$, so
-\[
-H(\widetilde Z\mid\widetilde Q,\widetilde\Theta)=0,
-\qquad
-I(\widetilde Z;\widetilde E\mid\widetilde Q,\widetilde\Theta)=0.
-\]
-Observed canonical errors or gains after exposing support therefore
-cannot establish a positive representation residual without further
-restrictions. A justified rate, capacity, or structural premise could
-block this construction; the panel observations alone do not
-supply that premise.
-
-For component attribution, suppose a release changes a set
-$\mathcal C_t$ of at least two components. Even exact risks under a
-common evaluation law for $S_{t-1}$ and
-$S_t=S_{t-1}\oplus\Delta_{t,\mathcal C_t}$ would not generally identify
-the individual contributions. When relevant partial-update systems
-$S_{t-1}\oplus\Delta_{t,C'}$, with
-$\varnothing\subsetneq C'\subsetneq\mathcal C_t$, are unevaluated, two
-response models can agree on every evaluated system while assigning
-different risks to those missing states. Their component effects and
-interactions can therefore differ despite identical observations.
-Additivity alone does not resolve this: one total bundle contrast can
-be compatible with several allocations of additive component effects.
-Identification requires sufficiently informative interventions or
-additional assumptions that determine the otherwise unobserved contrasts.
-
-Table~\ref{tab:interpretive-levels} summarizes the premises and observable
-evidence for each claim.
-
-\FloatBarrier
-\begin{table}[t]
-\centering
-\footnotesize
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Level} & \textbf{Object} & \textbf{Premise and study role}\\
-\midrule
-Task and endpoints
-& $Z=c_Q(f_{\mathrm{FR}}(Q))$; $\ell^{\mathrm{can}}$; $\ell^{\mathrm{sol}}$
-& Frozen numerical contract and independently checked references;
-retained mathematical validity is assessed separately, with unresolved
-judgments reported.\\
-\addlinespace
-Representation and Shannon information
-& $H(\widetilde Z\mid\widetilde Q,\Theta)$; $D_{\mathsf T}(R)$
-& A justified source--representation ensemble and any rate or
-structural premise. These quantities are not estimated; operational
-$H(Z\mid Q)$ is zero.\\
-\addlinespace
-Family accessibility
-& $A_{s,B}^{\mathrm{can}}$; $R_{s,B}^{\star,\mathrm{can}}$
-& Registered policy families, own-policy laws, and applicable
-law- and budget-preserving closures. Neither optimum nor a positive
-residual is established by the study.\\
-\addlinespace
-Idealized procedural reuse
-& $\operatorname{Acc}^{\mathrm{sol}}_t$;
-$\mathcal L_t^{\mathrm{sol}}$; $\alpha r b\gamma$
-& Sound use, increased useful coverage, preserved fallback and
-continuation, and charged common-budget execution. This is the direct
-conditional motivation for studying reuse.\\
-\addlinespace
-Realization accounting
-& $R_{t,\gamma}^{\eta}
-=R_{t,\gamma}^{\star,\eta}+\varepsilon_{t,\gamma}^{\eta}$
-& Common endpoint and task law, indexed environments, and
-implemented-policy membership. The study does not separate the terms.\\
-\addlinespace
-Observed frozen panel
-& Paired three-arm comparison
-& Common question roster, fixed arms, sealed canonical scores, separate
-derivation assessments, and explicit denominators and solve-time resources.\\
-\addlinespace
-Components and order
-& Partial-update and alternative-order contrasts
-& Identifying interventions or additional structural assumptions.
-The fixed-store contrast does not identify single-component effects or admission-order differences.\\
-\addlinespace
-Resources and lifecycle value
-& Native resource totals; $N(vg-c_{\mathrm{use}})-F$
-& Prospective accounting supplies observed consumption. The expected
-net-value bound additionally requires a justified gain, future-use
-conditions, cost bounds, and a declared valuation.\\
-\bottomrule
-\end{tabularx}
-\caption{Distinct theoretical quantities, improvement premises, and
-observable outcomes. The index $\eta$ selects canonical or full-solution
-error.}
-\label{tab:interpretive-levels}
-\end{table}
-
-Section~\ref{subsec:panel-scope} specifies the empirical scope. A shared procedural commons additionally requires cross-user applicability, sound governance, manageable correlated failures, and sufficient reuse to cover continuing assurance and maintenance.
-\FloatBarrier
+A shared procedural commons additionally requires cross-user applicability, sound governance, manageable correlated failures, and sufficient reuse to cover continuing assurance and maintenance.
 
 \bibliography{refs}
 \bibliographystyle{tmlr}
@@ -2607,7 +2511,13 @@ The primary contrast describes observed paired differences in canonical
 correctness and solve-time resources with and without access to this
 store under the fixed workflow and registered operating conditions.
 The secondary contrasts compare complete workflows at their specified
-budgets. Report the remaining risks from differing noncompletion,
+budgets. For a bundled release change, even exact risks for two releases
+under a common evaluation law do not identify individual effects or
+interactions without sufficiently informative partial-update contrasts or
+other identifying assumptions. Under additivity, one bundle contrast
+identifies only the sum of the component effects.
+
+Report the remaining risks from differing noncompletion,
 provider variation, imperfect blinding, and residual exposure.
 Single realizations cannot estimate decoding variability. Population
 inference would require a declared task law, justified sampling and
