@@ -138,14 +138,15 @@ releases.
 
 For an eligible FormulaReasoning item \citep{li2026formulareasoning},
 the complete question $Q$ determines the verified canonical target $Z$
-under the proposed scoring contract, so $H(Z\mid Q)=0$. The protocol
-withholds the reference from all arms; determinacy does not supply a
-budget-feasible computation. Stored procedures can still spare a
-derivation or make a composition executable. Under a fixed joint law
-for the target and observation, the standard log-loss decomposition
-(Equation~\eqref{eq:v-cross-entropy-decomposition}) separates residual
-target uncertainty from the approximation gap of a restricted predictor
-family. What the implemented solver achieves is a separate question.
+under the proposed scoring contract. Under a fixed joint law for the
+target and observation, Equation~\eqref{eq:v-cross-entropy-decomposition}
+separates residual target uncertainty from the approximation gap of a
+restricted predictor family. With $Q$ as the observation, the entropy
+term is $H(Z\mid Q)=0$, but the approximation gap need not vanish.
+The protocol withholds the reference from all arms, and determinacy
+does not supply a budget-feasible computation. A stored procedure can
+still spare a derivation or make a composition executable. Whether the
+implemented solver improves is a separate question.
 
 \paragraph{Relation to prior work.}
 Minton's explanation-based learning study measured the utility of
