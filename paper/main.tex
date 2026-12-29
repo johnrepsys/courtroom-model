@@ -1,962 +1,3060 @@
-% =========================================================
-% main.tex  -  arXiv-ready article template (CS categories)
-% =========================================================
-\documentclass[11pt]{article}
 
-% ---------- page geometry & style----------
-\usepackage[margin=1in]{geometry}
-\pagestyle{empty}
+\documentclass[10pt]{article} % For LaTeX2e
+\usepackage[preprint]{tmlr}
+% If accepted, instead use the following line for the camera-ready submission:
+%\usepackage[accepted]{tmlr}
+% To de-anonymize and remove mentions to TMLR (for example for posting to preprint servers), instead use the following:
+%\usepackage[preprint]{tmlr}
 
-% ---------- fonts & encoding ----------
-\usepackage[T1]{fontenc}   % decent PDF copy/paste
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}       % Latin Modern = vector version of Computer Modern
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
 
-% ---------- math & symbols ----------
-\usepackage{amsmath,amssymb,amsfonts,amsthm}
-\newtheorem*{remark}{Remark}
-
-% ---------- graphics ----------
-\usepackage{graphicx}      % \includegraphics
-\usepackage{subcaption}    % optional subfigures
-\usepackage{tcolorbox}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{url}
+\usepackage{booktabs}   % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}   % width-constrained tables
+\usepackage{adjustbox}  % for safe scaling of wide tables in appendix (optional)
+\usepackage{makecell}   % line breaks in headers/cells
+\usepackage{pifont}     % check/cross marks
+\usepackage[inline]{enumitem}
+\usepackage{longtable}
 \usepackage{placeins}
 \usepackage{float}
-\usepackage{booktabs}
-\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{tabularx,makecell,ragged2e}
 
-% --- macros used in the information-theoretic bound ---
-\usepackage{amsmath,amssymb}   % (already loaded in many templates)
-
-\newcommand{\Err}{\mathrm{Err}}
-\newcommand{\Prb}{\mathbb{P}}  % avoid \Pr: clashes with TeX primitive
-\newcommand{\kappabar}{\bar{\kappa}}
-\newcommand{\E}{\mathbb{E}}
-
-% ---------- bibliography ----------
-% Author-year (ACL-like)
-\usepackage[
-  backend=biber,
-  style=authoryear,
-  natbib=true,      % enables \citep / \citet
-  maxbibnames=6,
-  minbibnames=1,
-  maxcitenames=2,
-  sorting=none
-]{biblatex}
-\addbibresource{refs.bib}
-
-% --- link BOTH author block and year in parenthetical cites ---
-\DeclareCiteCommand{\citep}[\mkbibparens]
-  {\usebibmacro{prenote}}
-  {%
-    \ifthenelse{\value{citecount}=1}
-      {\bibhyperref{\printnames{labelname}\addcomma\space\printfield{year}}}
-      {\bibhyperref{\printnames{labelname}\addcomma\space\printfield{year}}}%
-  }%
-  {\multicitedelim}
-  {\usebibmacro{postnote}}
-% --------------------------------------------------------------
-
-\setlength\bibitemsep{1.0\baselineskip}
-
-
-% ---------- theorem environments (optional) ----------
-\usepackage{amsthm}
-\newtheorem{definition}{Definition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{theorem}{Theorem}
-
-% ---------- custom macros ----------
+% Load after float and longtable so their hyperlink patches are applied.
+\usepackage{hyperref}
+% Restore standard parenthesized references after math_commands' word prefix.
+\renewcommand{\eqref}[1]{\textup{(\ref{#1})}}
+\newcolumntype{L}{>{\hsize=1.6\hsize\RaggedRight\arraybackslash}X} % wider, ragged-right w/ hyphenation
+\newcolumntype{S}{>{\hsize=0.85\hsize\centering\arraybackslash}X}  % narrower feature columns
+\newcommand{\cmark}{\ding{51}} % ✓
+\newcommand{\xmark}{\ding{55}} % ✗
 \newcommand{\WriteCost}{\mathrm{WriteCost}}
+\newcommand{\Frontier}{\mathcal{N}}   % frontier of candidates
+\newcommand{\Adm}{\mathcal{A}}        % admissible-link count (was S_{t-1})
+\newcommand{\typ}{\mathrm{type}}      % link type label (avoid clash with stopping time \tau)
+\newcommand{\Kval}{K^{\mathrm{val}}}  % validator arity; keep K_t for candidates
+\newcommand{\accThr}{\ensuremath{\lambda}} % judge acceptance threshold
+\newcommand{\ML}{M_{\!L}}  % label alphabet size
+\providecommand{\E}{\mathbb{E}}
+\providecommand{\1}{\mathbf{1}}  % if you use \1{\{\cdot\}}
 
-% ---------- title data ----------
-\title{The Courtroom Challenge—A Conjecture on the Unavoidable Cost of LLM Verification}
-\author{John Repsys\thanks{email: john.repsys@gmail.com}}
-\date{\today}
+\title{The Courtroom Loop:\texorpdfstring{\\}{ }Accounting for Reusable Procedural Knowledge}
 
-% ---------- hyperlinks ----------
-\usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=magenta]{hyperref}
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the tmlr package is used without the [accepted] or [preprint] options.
+% Non-anonymous submissions will be rejected without review.
 
-% =========================================================
+\author{John Repsys}
+
+% The \author macro works with any number of authors. Use \AND 
+% to separate the names and addresses of multiple authors.
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\def\month{MM}  % Insert correct month for camera-ready version
+\def\year{YYYY} % Insert correct year for camera-ready version
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}} % Insert correct link to OpenReview for camera-ready version
+
+% Styles: plain (italic body), definition (upright body), remark (upright body)
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}
+
 \begin{document}
+
+
 \maketitle
+
 \begin{abstract}
-Large-scale generative models hallucinate, and ad hoc patches hide the true cost of verification. We pose a falsifiable ultimatum: automate validation, prove it unnecessary, or pay the explicit human-in-the-loop bill. We conjecture that for any unbounded open-world data stream with Shannon entropy rate $h>0$, a system that lacks both a persistent precedent store and a friction-priced validation loop will accumulate unbounded prequential regret. To test this “validation trilemma” we formalise a state machine, a cost ledger, and an impossibility triangle, then invite the community to break it. A 100-query toy stream illustrates how the ledger is logged; optimising the validator is left to future work. We also introduce the Courtroom Model, a wrapper that subjects every claim—textual, visual, or otherwise—to precedent search, automated semantic checks, and selective escalation to an external judge. Each output is checked against persistent vector memory, and conflicting evidence reopens prior “case law.” The challenge stands: thrive without paying the validation bill—or show why the bill is inescapable.
+
+Reusable procedural memory can spare a bounded solver repeated derivation,
+but storing a correct procedure does not ensure its applicable use,
+improve an implemented system, or recover its lifecycle costs. We present
+the \emph{Courtroom loop}, an accounting framework for reusable procedural
+knowledge across system releases. Admission-time certification concerns a reusable
+procedure or relation within its declared scope; runtime validation
+concerns a particular application. Complete system releases and resource
+ledgers retain successful, failed, rejected, and unused work. A broader
+aim is to motivate a procedural knowledge commons of scoped, versioned
+procedures and evidence-bearing relationships.
+
+The theory distinguishes representation, bounded policy-family
+accessibility, and realized performance. Standard representation results
+and a Shannon--Kullback--Leibler decomposition distinguish conditional
+uncertainty from a restricted approximation gap. On FormulaReasoning, the complete question
+determines the canonical target, so support can improve computation
+without adding conditional Shannon information. Interactive
+log-loss/error calibrations require law- and budget-preserving closures.
+A separate stage model gives sufficient conditions for useful coverage
+to improve full-solution accuracy, explains cross-stage complementarity
+and admission-order effects on cumulative performance, and supports
+conditional lifecycle break-even calculations.
+
+An evidence framework distinguishes support availability, particular use,
+comparative effect, and lifecycle value. We propose a frozen three-arm
+FormulaReasoning panel, targeting 100 questions subject to verification
+of the eligible roster and prospective registration. Each question is
+scheduled for populated-store Courtroom, the same workflow with an
+\mbox{empty store}, and a one-call baseline using the same model. The primary paired
+comparison measures the difference in canonical correctness and solve-time
+resources between the two Courtroom arms; comparisons with the one-call
+baseline are secondary. Retained-derivation assessments are separate and
+fallible. The panel does not measure the effect of building a store or
+establish lifecycle value. No prospective outcomes are reported.
+
 \end{abstract}
 
-\footnotetext[1]{Baseline script and toy data: \url{https://github.com/johnrepsys/courtroom-model}}
-
-
 \section{Introduction}
-\label{sec:intro}
-Large Language Models (LLMs) have demonstrated impressive capabilities in generating context-rich outputs by associating patterns from large corpora. However, this power comes with a critical limitation: LLMs often produce plausible-sounding but factually incorrect conclusions, a phenomenon known as hallucination \citep{marcus2020nextdecade,shinn2023reflexion}. Without structured verification, these errors risk being perpetuated and even amplified over time, undermining trust in LLM-generated knowledge. Addressing this issue requires a system that not only generates associations but rigorously validates and refines them.
-Throughout this paper we use the term
-\emph{Courtroom} metaphorically: it denotes an epistemic due-process layer that challenges and verifies LLM outputs, not a system for practicing law or adjudicating legal disputes.
+\label{sec:introduction}
 
-To address these shortcomings we pose the \textit{Courtroom Challenge}: a
-hybrid state machine in which every LLM claim is tested against a persistent
-precedent store and—when automatic checks falter—escalated under a
-tunable \textit{validation\_preference} dial (formal spec in
-Section~\ref{sec:framework}).  The design rewires known parts
-(generator, retrieval, human oversight) but prices each byte, cycle,
-and minute of validation.  Retrieval-augmented generation (RAG) provides the raw materials
-\citep{lewis2020rag,fan2024ragsurvey}.  
-Recent advances—Self-RAG's self-verification \citep{asai2024selfrag}, 
-Iter-RetGen's retrieval-generation synergy \citep{shao2023iterretgen}, 
-MemoRAG's compressed long-term memory \citep{qian2024memorag}, JoT's judgment-of-thought prompting \citep{park2025judgment}, 
-and Chain-of-Verification RAG's answer-driven re-checks \citep{he2024covrag}—motivate 
-our persistent precedent store but still validate only per answer.  
-Human-alignment work such as Constitutional AI 
-\citep{bai2022constitutional} motivates the escalation branch.  
-Whereas MemoRAG retains past evidence without auditing it, our buffer makes
-each accepted verdict both permanent and costly.
-Unlike debate frameworks \citep{chen2024reconcile,madaan2023selfrefine} or formal
-provers \citep{wang2025malot}, we emphasise continuous cross-session
-verification: knowledge is never final, only current.
+A formula, transformation, or solution strategy can be constructed and
+checked once, then instantiated on later questions. When does that reuse
+improve bounded reasoning enough to justify the costs of construction,
+assurance, retrieval, execution, and maintenance? A longer-term aim is a procedural
+knowledge commons: a shared, versioned graph in which both procedures and
+their relationships carry scope, provenance, and assurance evidence.
 
-\paragraph{Why a conjecture first?}
-Well-posed problems often precede the data needed to solve them.  We
-therefore publish the validation trilemma now: automate open-world
-verification, prove it unnecessary, or price human judgment honestly.
-Curves can wait until the target is unambiguous.
+Accumulation alone does not answer this question. A correct procedure can
+be selected for the wrong target, applied outside its scope, bound
+incorrectly, or composed through an invalid relation. A correct answer
+can retain an invalid derivation, and an assessed valid application does
+not reveal what the solver would have done without it. Even a measured
+solve-time benefit may not justify construction and continuing upkeep.
+These distinctions motivate the \emph{Courtroom loop}, which tracks the
+evidence and costs of developing and using procedures across system
+releases.
 
-\paragraph{Scope and contribution.}
-This is a conjecture note—\emph{no curves, by design}.  We provide a
-falsifiable protocol and open-source meta-configuration so that anyone can
-measure cost-adjusted regret.  Generators are already benchmarked; the
-Courtroom Challenge benchmarks verification.  We invite the community
-to break the conjecture or beat the baseline and thereby close the last
-mile in trustworthy AI.
+For an eligible FormulaReasoning item \citep{li2026formulareasoning},
+the complete question $Q$ determines the verified canonical target $Z$
+under the proposed scoring contract. Under a fixed joint law for the
+target and observation, Equation~\eqref{eq:v-cross-entropy-decomposition}
+separates residual target uncertainty from the approximation gap of a
+restricted predictor family. With $Q$ as the observation, the entropy
+term is $H(Z\mid Q)=0$, but the approximation gap need not vanish.
+The protocol withholds the reference from all arms, and determinacy
+does not supply a budget-feasible computation. A stored procedure can
+still spare a derivation or make a composition executable. Whether the
+implemented solver improves is a separate question.
 
-\section{The Courtroom Model: Legal Precedent \& Debate}
-\label{sec:courtroom}
-Humans think by generating ideas and challenging them. In scientific and philosophical inquiry, ideas are not just created—they are debated, tested, and refined. As discussed in Section~\ref{sec:intro}, the Courtroom Model integrates LLMs for idea generation, FAISS/Parquet for memory, and feedback loops for validation. In this section, we'll explore how these elements interact in greater detail.
+\paragraph{Relation to prior work.}
+Minton's explanation-based learning study measured the utility of
+search-control rules against applicability and matching costs
+\citep[Sections~1 and~4.3]{minton1988utility}. AlphaOPT is a close precedent:
+it tests reusable optimization insights by retrieval and execution replay
+on source tasks, refines applicability using cross-task evidence, reports
+phase-specific token, monetary, and runtime costs, and discusses
+construction amortization \citep[Appendix~B.4 and Table~5]{kong2026alphaopt}.
+LeanDojo's ReProver retrieves premises from Mathlib to guide tactic generation
+and runs candidate tactics in Lean \citep{yang2023leandojo,mathlib2020lean}.
+Lean checks proofs against formal statements and assumptions; in the proposed
+Courtroom study, assessments of whether a stored procedure was correctly
+applied remain fallible.
+Executable skills, evolving memory, and strategy or code revision are
+established directions \citep{wang2024voyager,ace2026,wei2025evomemory,mi2026skillpro,aria2025,darwingodel2026}.
+Selective updates, matched-rollout validation, evidence-bearing contracts,
+runtime guidance, and procedural graphs or compositions also have direct
+precedents \citep{chen2026janus,zhang2026coevolving,pan2026anything2skill,alrabah2026chipmem,chalef2026learningbydoing,skillsentry2026,lu2026proceduralgraphs,zhou2026spem}.
+\citet{li2026dynamicskills} already treats skill libraries across the
+lifecycle and calls for trajectory-aware evaluation.
 
-Once an LLM generates an idea, it enters the 'courtroom'—where it is tested against structured precedent and subjected to rigorous debate. Ideas are challenged and refined, ensuring that only those that withstand scrutiny are accepted as truth. The Courtroom Model keeps every claim—new or old—under continual scrutiny, revising or discarding assumptions as fresh evidence arrives and thereby maintaining an evolving knowledge base rather than a static one.
+Paired skill evaluations and studies of evolution, transfer, coverage,
+regressions, and retrieval costs inform the design
+\citep{li2026skillsbench,skillevolbench2026,belikova2026after,tan2026skillcoverage,dong2026skillharm,xmemory2026}.
+ReCEval distinguishes step correctness and informativeness
+\citep{prasad2023receval}; our numerical verdicts and fallible
+retained-derivation assessments are separate readouts. Rate--distortion
+analysis of memory compaction addresses a complementary question
+\citep{colaco2026whattokeep}, and work on collective skill evolution and
+shared skill repositories motivates the commons \citep{skillclaw2026,skillx2026}.
+Courtroom connects assurance of scoped procedures and relations,
+evidence of their use, comparative performance, and lifecycle costs
+across complete releases. It does not introduce reusable stores or their
+individual mechanisms.
 
-Picture cumulative human knowledge as the area under a quarter-circle frontier. LLM association pushes the curve outward; the Courtroom validator folds it inward wherever new evidence pierces old beliefs. Expansion and maintenance run in lock-step, keeping the frontier smooth instead of ballooning into noisy bubbles. The prequential-regret metric defined in Section~\ref{sec:performance-measures} is the algebraic mirror of this movie: outward growth reduces error, but only if the validator's inward checks prevent unchecked drift.
+\paragraph{Prospective comparison.}
+Section~\ref{sec:panel-design} proposes a frozen FormulaReasoning panel,
+targeting 100 questions subject to verification of the eligible roster and
+prospective registration. The primary paired comparison is between
+populated and empty stores under the same workflow and caps. It measures
+canonical correctness and comparable solve-time resources, with separate
+assessment of retained derivations. Comparisons with a direct one-call
+baseline using the same requested model are secondary. Panel questions do
+not inform development. The design does not estimate the effect of building
+a store, a policy-family optimum, or lifecycle value. No prospective
+outcomes are reported. Section~\ref{sec:courtroom-orientation} defines the
+loop, Section~\ref{sec:theory} develops the theory, and the appendices
+specify the panel and its records.
 
-The Courtroom Model introduces a hybrid framework that distinguishes itself from current AI methodologies by integrating associative reasoning (LLMs) with the persistent structure of legal precedents (FAISS/Parquet) and dynamic friction-priced validation (see Figure~\ref{fig:courtroom}).
-This combination enables the model to adapt, incorporate external judgment, and apply continuous scrutiny—features largely absent in systems like ReConcile or MA-LoT.
+\section{The Courtroom Loop}
+\label{sec:courtroom-orientation}
+\label{sec:the-courtroom-loop}
 
-Rather than requiring manual review of every idea, the Courtroom Model automatically flags associations that meet certain thresholds of uncertainty or inconsistency with established facts. This approach allows humans to focus on the most critical evaluations, ensuring that their intervention is directed toward areas where it adds the most value.
+A release $S_t$ fixes the controller, prompts, tools, retrieval and
+validation routes, resource limits, and active store
+$M_t:=\operatorname{mem}(S_t)$. The store contains scoped, versioned
+procedures (\emph{motifs}) and relations. Both carry applicability
+conditions, provenance and assurance evidence; certifying two procedures
+does not certify their composition. Admission concerns reusable claims,
+runtime validation concerns a particular application, and external
+adjudication concerns the submitted solution. These functions are
+distinct and none is assumed infallible.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.9\linewidth]{figs/courtroom}%
-      % no .pdf extension needed if LaTeX finds courtroom.pdf
-  \caption{One step of the Courtroom loop.%
-           \ Solid arrows: primary query flow.%
-           \ Dashed arrows: helper calls and cost logging.%
-           \ The cost\,bus aggregates all resource writes into a single ledger.
-           \ On \textsc{DEFER} the round is skipped (no cost, no memory write).
-           \ If C cannot supply an authoritative value—because the fact is genuinely unknown—the 
-           \ query transitions to a terminal UNRESOLVED state; no memory write occurs.}
-  \label{fig:courtroom}
-\end{figure}
+The inner loop answers a question under one read-only release. It
+selects and binds support or uses the registered fallback, executes the
+route, and seals the terminal answer or disposition together with the
+retained derivation, dependency versions and resource record. A frozen
+validator may route a sealed proposal to release, bounded repair, deferral
+or escalation without seeing hidden references. A repair must recompute
+or revalidate affected retained dependencies; discarded work remains
+auditable. The evaluation contract is separate from the runtime release:
+external scoring and assessment cannot change the sealed submission.
 
-% ---------- quick-reference box ------------------------------------
-\begin{tcolorbox}[colback=black!3,colframe=black!40,
-  boxrule=0.4pt, arc=2pt, left=2pt, right=2pt,
-  top=4pt, bottom=4pt, title=Notation snapshot]
-\small
-\begin{itemize}[leftmargin=*]
-\item $G$ - \textbf{Generator}: LLM (+ optional helper calls)
-that proposes a hypothesis $h_t$ for query $q_t$.
-\item $V_{\theta}$ - \textbf{Validator} with
-\emph{validation-preference dial} $\theta\!\in[0,1]$  
-($0 =\,$speed‐first, $1 =\,$accuracy‐first).  
-The dial is fixed during any evaluation run; see
-Sec.~\ref{sec:framework}.
-\item $\kappa_i c_{i,t}$ - \textbf{Cost-ledger term}: each resource $i$
-(bytes written, CPU‐seconds, human minutes …) is logged as a
-quantity $c_{i,t}$ weighted by its unit cost $\kappa_i$.
-$\sum_i\kappa_i c_{i,t}$ is the friction paid at step $t$.
-\item $\tau$ - \textbf{Retention threshold} that controls whether a
-new descriptor vector is written to the precedent store:  
-\vspace{-2pt}
+In the outer loop, development question $Q_t$ uses $S_{t-1}$.
+Authorized post-seal evidence may inform scoped proposals and admission
+tests, but neither a numerical pass nor a plausible diagnosis admits a
+claim. Only the release controller can publish an accepted bundle:
+\begin{equation}
+S_t=\operatorname{Freeze}\!\left(S_{t-1}\oplus\Delta_t^{\mathrm{acc}}\right).
+\label{eq:version-transition}
+\end{equation}
+No accepted change gives $S_t=S_{t-1}$; empirical stores may also revoke
+objects. Revisions must not turn their motivating items into runtime
+lookups. The ledger retains work whether or not it succeeds or is reused.
+Appendix~\ref{app:courtroom-operations} specifies the general operating
+rules. The frozen panel does not run the outer loop.
+
+\section{Layered Theory of Representation, Accessibility, and Realization}
+\label{sec:theory}
+
+All spaces are standard Borel and all kernels and evaluation maps are
+measurable. Each model has its own probability law; no joint law of the
+operational FormulaReasoning task and the counterfactual ensemble is
+assumed. Logs, entropy, and KL divergence use base~2, with
+$-\log_2 0=+\infty$. Families are nonempty; displayed differences
+require finite terms unless stated otherwise.
+
+\paragraph{Acceptance and endpoints.}
+For a registered measurable discrepancy
+$d_{\mathsf T}:\mathcal Q\times\mathcal Y\times\widehat{\mathcal Y}\to[0,\infty]$
+and $\tau\geq0$, define
+\begin{equation}
+\mathcal A_{\mathsf T,\tau}(q,y)
+=\{\widehat y:d_{\mathsf T}(q,y,\widehat y)\leq\tau\},
+\qquad
+\ell_{\mathsf T,\tau}(q,y,\widehat y)
+=\mathbf 1\{\widehat y\notin\mathcal A_{\mathsf T,\tau}(q,y)\}.
+\label{eq:theory-common-acceptance-rule}
+\end{equation}
+The graph is measurable and accepted sets are nonempty on task support.
+They need not be metric balls or disjoint. We omit $\mathsf T$ when the
+task is clear.
+
+FormulaReasoning extends the raw answer space by a disjoint solver
+no-answer disposition, $\widehat{\mathcal Y}_{\varnothing}
+:=\widehat{\mathcal Y}\sqcup\{\varnothing\}$. A frozen finite public metadata
+projection $u:\mathcal Q\to\mathcal U$ determines the deterministic,
+jointly measurable canonicalizer
+\begin{equation}
+c_q=\bar c_{u(q)}:\widehat{\mathcal Y}_{\varnothing}\to\mathcal Z_\bot,
+\qquad \mathcal Z_\bot:=\mathcal G_{\mathrm{FR}}\cup\{\bot\},
+\qquad c_q(\varnothing)=\bot .
+\label{eq:theory-canonicalizer}
+\end{equation}
+The signed decimal grid $\mathcal G_{\mathrm{FR}}$ contains zero and the
+distinct nonzero values $\sigma n10^{e-(p_{\mathrm{FR}}-1)}$, with
+$\sigma\in\{-1,+1\}$, $10^{p_{\mathrm{FR}}-1}\leq n<10^{p_{\mathrm{FR}}}$
+integral, and $e_{\min}\leq e\leq e_{\max}$ integral.
+The positive integer precision $p_{\mathrm{FR}}$ and integer exponent
+bounds $e_{\min}\leq e_{\max}$ are common, fixed before reference inspection; without a lower bound
+arbitrarily small nonzero labels would remain. Thus
+\begin{equation}
+2\leq K:=|\mathcal Z_\bot|
+=2+18\cdot10^{p_{\mathrm{FR}}-1}(e_{\max}-e_{\min}+1)<\infty.
+\label{eq:theory-canonical-alphabet-size}
+\end{equation}
+This alphabet is not inferred from observed answers or narrowed item by
+item. Section~\ref{subsec:panel-question-sets} defines the registered
+numerical contract. The independently verified pre-canonical reference
+$Y$ uses the same $c_q$, composed with a registered jointly measurable
+typed renderer $\jmath_q$; we abbreviate $c_q(\jmath_q(y))$ by $c_q(y)$.
+The target $Z:=c_Q(Y)$ satisfies $\Pr\{Z=\bot\}=0$. At $\tau=0$ the
+discrepancy is the indicator of unequal labels:
+\begin{equation}
+\mathcal A_0(q,y)=c_q^{-1}(\{c_q(y)\}),
+\qquad
+\ell_0(q,y,\widehat y)=\mathbf1\{c_q(\widehat y)\neq c_q(y)\}.
+\label{eq:theory-canonical-acceptance}
+\end{equation}
+
+Let $\mathcal O$ be the terminal solution-record space, including failed
+and no-answer dispositions. Its measurable extraction map
+$\operatorname{ans}:\mathcal O\to\widehat{\mathcal Y}_{\varnothing}$
+reads the released answer. A measurable predicate
+$\operatorname{Valid}(q,o)\in\{0,1\}$ checks the submitted derivation
+and every retained dependency, not agreement with a unique reference proof.
+Define full-solution acceptance and loss by
+\begin{align}
+\mathcal A^{\mathrm{sol}}(q,y)
+&=\{o:\operatorname{Valid}(q,o)=1,\ 
+c_q(\operatorname{ans}(o))=c_q(y)\},
+\label{eq:theory-full-solution-acceptance}\\
+\ell^{\mathrm{sol}}(q,y,o)
+&=1-\operatorname{Valid}(q,o)\,
+\mathbf 1\{c_q(\operatorname{ans}(o))=c_q(y)\}.
+\label{eq:theory-full-solution-loss}
+\end{align}
+Assume a measurable acceptance graph and nonempty full-solution
+acceptance on task support, not necessarily achievable within budget. An invalid retained step fails this endpoint even when the number is
+right; discarded exploratory errors need not invalidate a repair
+with valid surviving dependencies. Failure and no-answer dispositions
+have loss one. Validation, admission, and the empirical rubric provide
+fallible evidence rather than access to the predicate
+(Sections~\ref{subsec:panel-solution-adjudication} and~\ref{subsec:panel-outcomes}).
+General acceptance-set results apply with their own closure and coverage
+premises; finite numerical fallback does not cover valid derivations.
+
+\subsection{Task Determinacy Is Not Solver Accessibility}
+\label{subsec:task-determinacy}
+
+For the complete FormulaReasoning question and supplied evidence $Q$,
+$Y=f_{\mathrm{FR}}(Q)$ almost surely. Thus $Z=c_Q(Y)$ and every fixed
+reduction of it are determined by $Q$:
+\begin{equation}
+H(Z\mid Q)=H(Z\mid Q,C)=0
+\label{eq:fixed-benchmark-zero-entropy}
+\end{equation}
+for any jointly defined side state $C$. Stochastic decoding randomizes
+the solver's output, not the target. A positive Fano residual based on
+a restricted observation $C_0$ is relevant only if the decoder cannot
+also see $Q$, or other answer-relevant information outside $C_0$.
+Multiple derivations do not change numerical determinacy, and
+determinacy does not furnish a budget-feasible solver.
+
+\subsection{Standard Conditional Representation Background}
+\label{subsec:representation-converses}
+
+Fix a separate, registered counterfactual law of $(U,\widetilde Q)$,
+with target $\widetilde Y=\widetilde f(U,\widetilde Q)$ and random
+representation $\Theta\sim P_{\Theta\mid U}$ satisfying
+$\Theta\perp\widetilde Q\mid U$. Its decoder sees $(\widetilde Q,\Theta)$,
+not $U$; $\Theta$ is not fixed realized model weights $\theta_\star$.
+The raw target and outputs may be general. On a suitable query domain
+one can use the canonical preimage rule or the finite target
+$c_{\widetilde Q}(\widetilde Y)$.
+
+Exact task sufficiency means there is a measurable target-valued decoder
+recovering $\widetilde Y$ almost surely; $\tau$-task sufficiency only
+requires a measurable output-valued decoder whose output lies in
+$\mathcal A_{\mathsf T,\tau}(\widetilde Q,\widetilde Y)$ almost surely.
+For a finite target with admissible labels, exact sufficiency is
+equivalent to $h_{\mathrm{rep}}:=H(\widetilde Y\mid\widetilde Q,\Theta)=0$.
+Recoverability does not require verbatim storage.
+
+For $R\geq0$, let $D_{\mathsf T}(R)$ be the infimum of
+$\mathbb E[d_{\mathsf T}(\widetilde Q,\widetilde Y,g(\widetilde Q,\Xi))]$
+over measurable decoders $g$ and standard-Borel channels $P_{\Xi\mid U}$
+with $\Xi\perp\widetilde Q\mid U$ and $I(U;\Xi\mid\widetilde Q)\leq R$.
+If $I(U;\Theta\mid\widetilde Q)\leq R$, every decoder of
+$(\widetilde Q,\Theta)$ has distortion at least $D_{\mathsf T}(R)$:
+the actual channel is feasible in this infimum. The channel may not
+condition directly on the realized query.
+
+For $M\geq2$, write $\phi_M(e):=h_2(e)+e\log_2(M-1)$
+for $e\in[0,1]$, where $h_2$ is binary entropy. Its inverse is taken
+on the increasing branch $[0,1-1/M]$. For a finite $M$-label target, let $e_\Theta^{\star,01}$ be the
+infimum of $\Pr\{g(\widetilde Q,\Theta)\neq\widetilde Y\}$ over
+measurable target-valued decoders. Then
+\begin{equation}
+e_\Theta^{\star,01}\geq \phi_M^{-1}(h_{\mathrm{rep}}).
+\label{eq:conditional-fano-converse}
+\end{equation}
+Conditional Fano applies since finite-label Bayes error is at most
+$1-1/M$. Under the rate premise
+$I(\widetilde Y;\Theta\mid\widetilde Q)\leq I(U;\Theta\mid\widetilde Q)\leq R$
+by data processing, so one may lower bound $h_{\mathrm{rep}}$ by
+$[H(\widetilde Y\mid\widetilde Q)-R]_+$, where $[x]_+:=\max\{x,0\}$ \citep[Sections~2.8 and~2.10]{cover2006elements}.
+
+For tolerance loss, suppose jointly measurable maps
+$\alpha_q(y)$ and $\kappa_q(\widehat y)$ into an $M_{\mathrm{pack}}$-label
+alphabet, $M_{\mathrm{pack}}\geq2$, satisfy
+\begin{equation}
+\widehat y\in\mathcal A_{\mathsf T,\tau}(q,y)
+\ \Longrightarrow\ 
+\kappa_q(\widehat y)=\alpha_q(y)
+\label{eq:acceptance-separated-reduction}
+\end{equation}
+for almost every $(q,y)$ and every accepted $\widehat y$.
+Let $J:=\alpha_{\widetilde Q}(\widetilde Y)$. The infimum
+$R_\Theta^{\star,\tau}$ of tolerance error over measurable decoders of
+$(\widetilde Q,\Theta)$ is at least the unrestricted Bayes error for
+$J$: a wrong decoded label $\kappa_{\widetilde Q}(\widehat y)$ implies
+an unacceptable output. Hence
+\begin{equation}
+R_\Theta^{\star,\tau}\geq
+\phi_{M_{\mathrm{pack}}}^{-1}\!\bigl(H(J\mid\widetilde Q,\Theta)\bigr).
+\label{eq:packing-fano-residual-converse}
+\end{equation}
+Under the rate premise the entropy is at least
+$[H(J\mid\widetilde Q)-R]_+$ by conditional data processing, since
+$J$ is determined by $(U,\widetilde Q)$. The rate premise requires evidence:
+parameter count, response variability, and benchmark error do not imply
+it. These converses are vacuous for operational FormulaReasoning with
+canonical loss: an unrestricted decoder knowing $f_{\mathrm{FR}}$ needs
+only a constant representation. An analogous claim for general raw
+distortion requires a zero-distortion renderer.
+
+\subsection{External Support: Shannon Information and Bounded Accessibility}
+\label{subsec:external-support-accessibility}
+
+\subsubsection{The counterfactual Shannon layer}
+
+Extend the counterfactual law by a store $\mathsf M$, allowing dependence
+on $\Theta$ without altering the original marginal or Markov condition.
+A measurable retriever exposes $\widetilde E=\mathsf{Ret}(\widetilde Q,\mathsf M)$,
+with an independent retrieval seed if randomized. It need not
+expose the entire store. Let $W$ be either the finite target
+$\widetilde Y$ or the acceptance-separated label $J$ above, with
+alphabet $\mathcal W$ of size at least two, and set
+$h_0=H(W\mid\widetilde Q,\Theta)$ and
+$h_1=H(W\mid\widetilde Q,\Theta,\widetilde E)$.
+The chain rule gives
+\begin{equation}
+h_0-h_1=I(W;\widetilde E\mid\widetilde Q,\Theta).
+\label{eq:external-support-identity}
+\end{equation}
+A supported decoder with error at most $\epsilon\leq1-1/|\mathcal W|$
+induces a label decoder with error at most $\epsilon$,
+by Equation~\eqref{eq:acceptance-separated-reduction} in the tolerance
+case. Hence $h_1\leq\phi_{|\mathcal W|}(\epsilon)$ and the information
+gain is at least $[h_0-\phi_{|\mathcal W|}(\epsilon)]_+$
+\citep[Sections~2.5 and~2.10]{cover2006elements}.
+
+If $\Theta$ is latent and the representation class permits appending
+$U$, set $\Theta^+=(\Theta,U)$ and let the system and audit kernels
+ignore the added coordinate. This reproduces the observable law and
+preserves $\Theta^+\perp\widetilde Q\mid U$. Since
+$\widetilde Z=c_{\widetilde Q}(\widetilde f(U,\widetilde Q))$ is determined
+by $(\widetilde Q,U)$, both $H(\widetilde Z\mid\widetilde Q,\Theta^+)$ and
+$I(\widetilde Z;\widetilde E\mid\widetilde Q,\Theta^+)$ vanish. Observed
+canonical errors or gains from exposed support therefore cannot by
+themselves establish a positive representation residual or information
+gain. An independently justified rate, capacity, or structural restriction
+can exclude this construction.
+
+Certification, correctness, and use are not implied by mutual information.
+An assurance transcript counts as side information only if exposed. For
+a fixed store with deterministic retrieval, the packet is a function
+of the query and the information gain is zero. It is also zero when
+applied to the operational target, because $Q$ determines $Z$.
+A packet can still improve bounded computation by externalizing a
+derivation or enabling a binding or composition.
+
+\subsubsection{Discrete singleton-label log-loss background}
+\label{subsubsec:discrete-v-background}
+
+For a discrete label $Y$ and a nonempty family $\mathcal V$ of
+measurable mass kernels $v(\cdot\mid X)$ under a common,
+predictor-independent law $P_{X,Y}$, conditional cross-entropy gives
+\begin{equation}
+L_{\mathcal V}^{P}(Y\mid X)
+:=\inf_{v\in\mathcal V}\mathbb E_P[-\log_2 v(Y\mid X)]
+=H_P(Y\mid X)+\Gamma_{\mathcal V}^{P}(Y\mid X),
+\label{eq:v-cross-entropy-decomposition}
+\end{equation}
+where $\Gamma_{\mathcal V}^{P}$ is the infimum of
+$\mathbb E_P D_{\mathrm{KL}}(P_{Y\mid X}(\cdot\mid X)\|v(\cdot\mid X))$.
+The identity holds per kernel, including extended values, and the entropy
+term is common \citep[Sections~2.3--2.4]{cover2006elements}.
+The name predictive $\mathcal V$-entropy uses additional family axioms
+\citep[Definitions~1--2]{xu2020usable}; the decomposition does not.
+
+For FormulaReasoning with $X$ containing $Q$, the entropy term is zero.
+For policy-induced observations revealing hidden target information, it
+need not be common, so the two infima cannot in general be separated.
+A family restriction also prevents substituting $L_{\mathcal V}^{P}$
+for Shannon entropy in classical Fano: a family containing just a
+predictor that always gives the correct label mass $0.51$ can have
+perfect argmax decisions but positive log loss. On a finite alphabet, positive score scaling drives expected log loss to
+zero when the correct label is almost surely the unique maximizer, one
+starting scale has integrable log loss, and the family admits the
+scaling. The starting loss dominates, and scaling cannot fix wrong
+rankings. The panel neither optimizes such a family nor reports mass aggregated over a canonical
+preimage; one emitted string's token probability is not that mass.
+
+\subsubsection{General evaluator-aligned acceptance-set accessibility}
+\label{subsubsec:acceptance-set-accessibility}
+
+We now return to an arbitrary standard-Borel raw output space $\widehat{\mathcal Y}$ and a general registered acceptance rule $\mathcal A_\tau$. We assume that its acceptance graph
+
+\begin{equation}
+\mathfrak A_\tau
+:=
+\left\{
+(q,y,\widehat y):
+\widehat y\in\mathcal A_\tau(q,y)
+\right\}
+\end{equation}
+
+is measurable. This ensures that the accepted-set probabilities scored below are measurable random variables.
+
+Fix a realized system state $s$, a resource specification $B$, a common task law $P_{Q,Y}$, and a frozen interaction environment $\mathsf E_s$. For the theoretical estimand, the environment contains posited model and provider response kernels together with the registered retrieval interfaces, tools, stores, validators, and reset or isolation rules. This mathematical specification does not imply that an opaque hosted-provider kernel is empirically known or constant across executions. An admissible policy begins after $(Q,Y)$ is drawn, observes $Q$ and only the permitted runtime fields, and chooses prompts, retrievals, model calls, tool invocations, validation steps, repairs, stopping actions, and terminal behavior nonanticipatingly within $B$. It never receives the hidden reference or adjudication record as an oracle.
+
+Here $s$ fixes the release and active store for the within-question
+experiment. The outer development process may later construct,
+validate, and freeze a new store and release. A more general
+stateful environment can model store writes as actions with registered
+state-transition kernels, but the study's within-question policies
+have read-only access to their frozen release. The policy's law is
+therefore state- and environment-dependent even when those indices are
+suppressed in $P^\pi$.
+
+Formally, after adjoining cemetery symbols to represent stopping, a policy consists of history-adapted stochastic action kernels
+
+\begin{equation}
+\pi_k(da_k\mid h_k),
+\end{equation}
+
+an almost-surely finite stopping time $T_\pi$, and a terminal kernel. The frozen environment supplies response kernels
+
+\begin{equation}
+\mathsf K_{s,k}(do_k\mid h_k,a_k).
+\label{eq:observed-history-response-kernel}
+\end{equation}
+
+Here $a_k$ is the selected action and $o_k$ is the environment
+observation returned in response. The kernel describes the law of that
+observation given the observed history and action at stage $k$.
+This is a generative specification: conditional also on $(Q,Y)$, the
+action and response laws remain $\pi_k(\cdot\mid h_k)$ and
+$\mathsf K_{s,k}(\cdot\mid h_k,a_k)$, respectively. Any initial permitted
+runtime fields are conditionally independent of $Y$ given $Q$, and
+private policy randomness is independent of task and environment
+randomness. Thus actions and responses use the observed history, which
+includes $Q$, not an additional hidden-target input. The resulting factorization gives $Y\perp H_\pi\mid Q$ and, for
+any fixed measurable finite target $J=j(Q,Y)$,
 \[
-\text{write\_new}=\begin{cases}
-[\cos\theta < \tau], &\text{(cosine form)}\\[4pt]
-[\lVert x-y\rVert_2 > \tau], &\text{(distance form)}
-\end{cases}
+H_{P^\pi}(J\mid H_\pi)=H_P(J\mid Q)
+\qquad\text{for every policy }\pi.
 \]
-Designers may substitute any monotone similarity metric.
-\end{itemize}
-\vspace{2pt}\par\footnotesize (Formal definitions → Section~\ref{sec:framework})\par
-\end{tcolorbox}
-% --------------------------------------------------------------------
+This statement is limited to fixed task-derived targets. A broader
+experiment in which observations reveal hidden target or source
+uncertainty instead requires a correspondingly target-dependent response
+kernel, or a declared latent-state kernel with its joint task law; the
+conditional independence and common entropy above need not hold there.
 
+The task law and registered policy and response kernels induce $P^\pi$
+by the Ionescu--Tulcea construction \citep[Chapter~8]{kallenberg2021foundations}.
+Action kernels include private randomization, and admissibility charges
+cumulative resources through termination against $B$.
 
+An explicit terminal-reserve convention chooses a solving allowance $B_{\mathrm{solve}}$ and a reserve $b_{\mathrm{term}}$ for the registered terminal path before defining the policy families, with declared total $B=B_{\mathrm{solve}}+b_{\mathrm{term}}$ (componentwise for a resource vector). The solving allowance is not the total budget; all charged terminal operations must also be accounted for.
 
-\FloatBarrier
+Let $\Pi_{s,B}^{\mathrm{dec}}$ be a nonempty registered family of end-to-end decision policies. Each $\pi\in\Pi_{s,B}^{\mathrm{dec}}$ induces its own complete source-policy history $H_\pi$ through selection of the raw output $\widehat Y_\pi$, together with a joint law $P^\pi$. The history includes $Q$ and $\widehat Y_\pi$ before adjudication, so $\widehat Y_\pi$ is measurable from $H_\pi$. Every policy shares the same task marginal,
 
+\begin{equation}
+P^\pi_{Q,Y}=P_{Q,Y},
+\end{equation}
 
+but different policies may induce different histories, history spaces, and joint laws. Define
 
-\vspace{1em}
-\subsubsection*{Illustrative trace (informal)}
+\begin{equation}
+e_{s,B}^{\tau}(\pi)
+:=
+P^\pi\!\left\{
+\widehat Y_\pi
+\notin
+\mathcal A_\tau(Q,Y)
+\right\},
+\qquad
+R_{s,B}^{\star,\tau}
+:=
+\inf_{\pi\in\Pi_{s,B}^{\mathrm{dec}}}
+e_{s,B}^{\tau}(\pi).
+\label{eq:acceptance-decision-risk}
+\end{equation}
 
-\noindent
-\textbf{Query $q_t$.}  
-\emph{``Wells Fargo's 2018 10-K introduces a line
-\texttt{Debt securities}.  
-(1) Map this line item to the existing FY-2017 bucket taxonomy, and  
-(2) report the FY-2018 amount in that bucket.''}
+Let $\Pi_{s,B}^{\mathrm{pred}}$ be a nonempty registered family of end-to-end probabilistic policies. Each $\rho\in\Pi_{s,B}^{\mathrm{pred}}$ induces its own complete source-policy history $H_\rho$ through the point at which it reports a measurable terminal kernel, together with a joint law $P^\rho$ satisfying $P^\rho_{Q,Y}=P_{Q,Y}$. Write that kernel as
 
-\paragraph{1. Generator $G(q_t,M_t)\;\longrightarrow\;h_t$}
-The precedent store $M_t$ has no FY-2018 descriptor for
-\texttt{"Debt Securities"}.  
-Embedding search ranks  
-\texttt{(WFC, "Investment Securities", FY2017, 10.664 B)}  
-as the nearest neighbour (high string similarity).
-The embedding vector and its nearest neighbour are cached and handed to the validator in the same step.
-Assuming the new label is merely a rename, the LLM—assisted by a local
-XBRL helper that extracts the numeric value—relabels the bucket and
-proposes  
-\[
-h_t=\text{``Bucket: \texttt{"Investment Securities"}; FY-2018 amount: \$10.664 B.''}
-\]
-The helper itself is numerically correct; the label choice is the error.
+\begin{equation}
+V_\rho(\cdot\mid H_\rho)
+\end{equation}
 
-\paragraph{2. Validator $V_\theta(q_t,h_t,M_t)\;\longrightarrow\;$} ESCALATE
-Using the same lookup result, the validator sees that the query descriptor  
-\texttt{WFC\,$\vert$\allowbreak\,"Debt Securities"\,$\vert$\allowbreak\,FY2018} is only  
-$\cos=0.906$ similar to its nearest neighbour  
-\texttt{"Investment Securities"}.  
-Because the illustration fixes the retention threshold at $\tau=0.95$, this
-similarity falls outside the allowed neighbourhood, so the claim is
-escalated—no domain-specific rule required.
+on $\widehat{\mathcal Y}$. Write
 
-\paragraph{3. External judge $C$}
-A human analyst consults the 2018 10-K and confirms that
-\texttt{Debt Securities} is a new line-item, not yet present in
-the taxonomy.  The analyst extracts the FY-2018 amount  
-\[
-a_t = \text{``Bucket: \texttt{"Debt Securities"}; FY-2018 amount: \$14.406 B.''}
-\]
+\begin{equation}
+p_\rho
+:=
+V_\rho\!\left(
+\mathcal A_\tau(Q,Y)
+\,\middle|\,
+H_\rho
+\right)
+\end{equation}
 
-\paragraph{4. Memory update $U(\dots)\;\longrightarrow\;M_{t+1}$}
-Because \texttt{"Debt Securities"} represents a genuinely new bucket
-(label and composition differ from \texttt{"Investment Securities"}),
-$U$ appends a fresh descriptor vector
-\texttt{WFC$\mid$"Debt Securities"$\mid$FY2018}\;→\;14.406 B.  
-The existing \texttt{"Investment Securities"} tuples remain intact; an
-optional \emph{alias edge} can later be added if domain experts decide
-the two buckets should roll up to the same parent taxonomy node.
+and define the policy loss and family acceptance-set log-loss residual by
 
-\paragraph{Cost ledger entry $\displaystyle\text{WriteCost}_t=\sum_i\kappa_i\,c_{i,t}$}
+\begin{equation}
+L_{s,B}^{\tau}(\rho)
+:=
+\mathbb E_{P^\rho}\!\left[
+-\log_2 p_\rho
+\right],
+\qquad
+A_{s,B}^{\tau}
+:=
+\inf_{\rho\in\Pi_{s,B}^{\mathrm{pred}}}
+L_{s,B}^{\tau}(\rho).
+\label{eq:acceptance-set-residual}
+\end{equation}
 
-\begin{table}[h]
-\centering\footnotesize
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Resource $i$ & Quantity $c_{i,t}$ & Weight $\kappa_i$ & $\kappa_i c_{i,t}$ \\ \midrule
-Vector write (bytes)      & 1\,536 B & \,$1.0\times10^{-6}$ /byte & 0.0015 \\
-FAISS rebuild (sec)       & 0.20 s   & 0.05 /s                 & 0.0100 \\
-Human review (minutes)    & 1.00 min & 1.00 /min               & 1.0000 \\ \midrule
-\textbf{Step cost}  & & &  \textbf{1.0115} \\ \bottomrule
-\end{tabular}
-\caption{Friction priced for this step (arbitrary $\kappa$-weights).}
-\end{table}
+The scored probability is the total mass assigned to every raw output accepted by the evaluator, not the mass assigned to one canonical string. With non-singleton or overlapping accepted sets, $A_{s,B}^{\tau}$ is not generally Shannon conditional entropy, predictive $\mathcal V$-entropy, or a strictly proper score for the full target distribution. In particular, no common-history Shannon-plus-KL decomposition is assumed. It is a restricted, evaluator-aligned set-log functional.
 
-\paragraph{Storage dial.}
-The precedent store need not—indeed, should not—memorise every numeric
-fact. A single \emph{retention knob} (\(\tau\)) decides whether a freshly
-extracted descriptor vector is written back or simply reuses its nearest
-neighbour. Let \(S(x,y)\) be any similarity score where “larger means
-closer” (or equivalently a distance \(D(x,y)\) where “smaller means
-closer”). The generic rule is
+Both policy families register the full interaction and stopping rules.
+Decision policies return an output; predictive policies report an output
+distribution.
 
-\[
-\text{write\_new} =
+Throughout, ``budget-preserving'' means that the source policy and its terminal wrapper jointly satisfy $B$. The registered manifest may use the reserve convention above or assign the registered terminal operations zero incremental cost. A reserve provides accounting headroom, but does not itself establish family membership, law-preserving closure, or that every terminal path required by the stated closures fits the reserve; inherited or composed terminal operations must also be counted. If a source policy can exhaust $B$ and the wrapper has positive cost, same-$B$ closure fails. One could instead formulate a comparison from $B$ to $B+b_{\mathrm{wrap}}$, but the results below use the stated same-$B$ closure premise.
+
+The first calibration direction uses a law-preserving sampling closure. We say that $(\Pi_{s,B}^{\mathrm{dec}},\Pi_{s,B}^{\mathrm{pred}})$ is \emph{budget-preserving sampling-closed} if, for every $\rho\in\Pi_{s,B}^{\mathrm{pred}}$, there is a decision policy
+
+\begin{equation}
+S(\rho)\in\Pi_{s,B}^{\mathrm{dec}}
+\end{equation}
+
+that first executes $\rho$'s complete preterminal interaction unchanged, preserving the joint $P^\rho$-law of
+
+\begin{equation}
+\left(
+Q,Y,H_\rho,
+V_\rho(\cdot\mid H_\rho)
+\right),
+\end{equation}
+
+It then samples from $V_\rho(\cdot\mid H_\rho)$ using a fresh terminal seed
+$\xi_{\mathrm{term}}\sim\operatorname{Unif}[0,1]$ independent of that tuple.
+Writing $\mathcal L(X\mid W)$ for conditional law, the preserved coupling satisfies
+
+\begin{equation}
+\mathcal L\!\left(
+\widehat Y_{S(\rho)}
+\,\middle|\,
+Q,Y,H_\rho
+\right)
+=
+V_\rho(\cdot\mid H_\rho).
+\end{equation}
+
+Under the registered coupling, $H_{S(\rho)}$ extends the preserved copy of $H_\rho$ by the fresh seed and sampled output; the output is deterministic given that seed and the preserved history. The displays identify the preserved copy with $H_\rho$. The sampling wrapper receives no additional answer-relevant observation and remains within $B$. Consequently,
+
+\begin{equation}
+e_{s,B}^{\tau}\!\left(S(\rho)\right)
+=
+\mathbb E_{P^\rho}\!\left[1-p_\rho\right].
+\label{eq:sampling-closure-risk-form}
+\end{equation}
+
+A measurable representation of a kernel by an independent uniform seed
+exists on standard-Borel spaces
+\citep[Chapter~4]{kallenberg2021foundations}; the closure additionally
+requires the registered sampler to be operationally available within $B$.
+
+For the reverse direction, fix a registered measurable fallback kernel
+
+\begin{equation}
+(q,a)\longmapsto\nu_{q,a}
+\end{equation}
+
+on $\widehat{\mathcal Y}$. It may depend on the public query $q$ and proposed output $a$, but not on the hidden reference or adjudication record. Because the FormulaReasoning target is mathematically determined by $q$, absence of a separate $y$ argument is not by itself an operational safeguard: constructing, evaluating, sampling, and implementing $\nu$ must be registered budget-preserving mechanical operations and may not invoke an uncharged substantive solver on $q$.
+
+For $\pi\in\Pi_{s,B}^{\mathrm{dec}}$ and $0<\delta<1$, define the terminal completion kernel
+
+\begin{equation}
+V_{\pi,\delta}(C\mid H_\pi)
+:=
+(1-\delta)
+\mathbf 1\!\left\{
+\widehat Y_\pi\in C
+\right\}
++
+\delta\,
+\nu_{Q,\widehat Y_\pi}(C)
+\label{eq:open-confidence-completion}
+\end{equation}
+
+for every measurable $C\subseteq\widehat{\mathcal Y}$. We say that the policy families are \emph{budget-preserving confidence-complete relative to $\nu$} if, for every $\pi$ and $\delta$, there is a predictor policy
+
+\begin{equation}
+\rho_{\pi,\delta}\in\Pi_{s,B}^{\mathrm{pred}}
+\end{equation}
+
+that first executes $\pi$'s complete preterminal interaction unchanged, preserves the joint $P^\pi$-law of
+
+\begin{equation}
+(Q,Y,H_\pi,\widehat Y_\pi),
+\end{equation}
+
+and then reports the kernel in Equation~\eqref{eq:open-confidence-completion}. Under its registered coupling, $H_{\rho_{\pi,\delta}}$ consists of the preserved copy of $H_\pi$ together with its deterministic terminal extension; the displays identify that preserved copy with $H_\pi$. In particular,
+
+\begin{equation}
+L_{s,B}^{\tau}\!\left(\rho_{\pi,\delta}\right)
+=
+\mathbb E_{P^\pi}\!\left[
+-\log_2
+V_{\pi,\delta}\!\left(
+\mathcal A_\tau(Q,Y)
+\,\middle|\,
+H_\pi
+\right)
+\right].
+\end{equation}
+
+The wrapper obtains no new answer-relevant information and remains within $B$; every substantive computation used to produce $\widehat Y_\pi$ is inherited unchanged from the source decision policy.
+
+For each decision policy, define its error event
+
+\begin{equation}
+F_\pi
+:=
+\left\{
+\widehat Y_\pi
+\notin
+\mathcal A_\tau(Q,Y)
+\right\}
+\label{eq:completion-error-event}
+\end{equation}
+
+and its error-event fallback code cost
+
+\begin{equation}
+G_{\tau,\pi}
+:=
 \begin{cases}
-\bigl[S(x,y) < \tau\bigr], & \text{(similarity form)}\\[4pt]
-\bigl[D(x,y) > \tau\bigr], & \text{(distance form)}.
+-\log_2
+\nu_{Q,\widehat Y_\pi}\!\left(
+\mathcal A_\tau(Q,Y)
+\right),
+&\text{on }F_\pi,
+\\[3pt]
+0,
+&\text{on }F_\pi^c.
 \end{cases}
-\]
+\label{eq:fallback-code-length}
+\end{equation}
 
-Cosine and L$_2$ are special cases, but a system designer is free to
-plug in any monotone metric—e.g.\ Mahalanobis distance, dot-product in a
-learned embedding space, or even a hybrid score that blends semantic and
-numeric keys—so long as the inequality is flipped to match the
-metric's notion of proximity. Section~\ref{sec:sparse-memory-bound-tightness} analyses the cost/error trade-off
-under the distance form, and Appendix~\ref{sec:knobs} lists this dial
-among the falsifiability-critical degrees of freedom. Selecting which descriptor 
-fields to embed is itself tunable; Section~\ref{sec:open-questions} (Q\ref{open-question-schema}) sketches how the Courtroom loop 
-could learn or prune schema columns over time.
+The cost may be infinite on a failure unless the fallback assigns positive mass to the accepted set. Defining it as zero off the error event avoids an undefined $0\cdot\infty$ product.
 
+A registered nondecreasing function
 
-\section{A Practical Implementation: Financial Data as a Reasoning Playground}
-While much of the LLM + formal proof conversation focuses on pure math (e.g., Lean), the Courtroom Model has broad applications, including complex domains like financial data. In this space, ambiguity and structure meet, and semantic checks become crucial:
-\begin{itemize}
-    \item SEC filings often contain inconsistent naming and formats. LLMs can provide initial opinions on relationships between known metrics.
-    \item Vector embeddings allow semantic similarity checks with prior precedent, using metrics such as L$_2$-distance or cosine similarity to quantify the closeness between new ideas and established knowledge. These checks focus on identifying close matches to validated concepts and flagging potential outliers, ensuring that the system not only finds similarities but also highlights discrepancies that might indicate the need for deeper scrutiny or re-evaluation.
-    \item FAISS performs nearest-neighbor searches over high-dimensional vectors, helping to identify similar concepts based on predefined thresholds.
-    \item Parquet files serve as version-aware memory, storing validated items, like legal precedent.
-    \item In financial analysis, when a generative model suggests a correlation or metric, human analysts review it against historical data, verify the logic, and confirm its validity. This friction ensures errors do not become accepted facts.
-\end{itemize}
-This process embodies the Courtroom Model: association meets structure, refined and verified by friction. This perpetual validation loop not only updates the knowledge base as new data arrive; it also prioritises which claims to re-examine—triggered by real-world data, symbolic checks, human oversight, or similarity signals (e.g., cosine/L$_2$ distances)—so that older beliefs face deeper scrutiny whenever fresh evidence challenges them.
-In practice, the model could leverage dynamic prioritization algorithms to determine which associations or precedents are most in need of re-evaluation. This approach would enable the model to scale effectively to large datasets, focusing scrutiny on the most impactful claims and reducing computational load while maintaining rigorous validation. While this is not yet implemented, it represents a key area for future development, enhancing the system's efficiency and scalability.
+\begin{equation}
+\Omega_{\tau,s,B}:[0,1]\longrightarrow[0,\infty]
+\end{equation}
 
-\section{Are LLMs a Dead End? Converging Error}
-Critics such as LeCun \citep{LeCun2023SFI}\, argue that
-purely autoregressive LLMs will always accumulate error:
-if the per-token slip rate is $e$, the probability an
-$n$-token answer is entirely correct decays as
-$P_{\mathrm{correct}} = (1-e)^{n}$.
-LeCun also notes the inability of LLMs to represent continuous high-dimensional spaces that characterize the real world, potentially limiting their ability to deal with complex, nonlinear data.
+is a \emph{fallback-tail modulus} if the same function controls every decision policy under that policy's own induced law:
 
-However, this does not mean we must abandon LLMs. Rather than expecting LLMs to handle everything on their own, the Courtroom Model allows them to excel at generating ideas and associations, while supplementing them with additional systems that anchor their outputs and guide them toward more reliable outcomes. By integrating persistent memory (like legal precedent) and real-world constraints (courtroom debate), the model offers a framework for continuously verifying and refining LLM-generated associations, ensuring they align with established facts and real-world data. This helps overcome challenges posed by complex, high-dimensional data, and can mitigate error propagation.
+\begin{equation}
+\mathbb E_{P^\pi}\!\left[
+G_{\tau,\pi}
+\right]
+\leq
+\Omega_{\tau,s,B}\!\left(
+e_{s,B}^{\tau}(\pi)
+\right)
+\qquad
+\text{for every }
+\pi\in\Pi_{s,B}^{\mathrm{dec}}.
+\label{eq:fallback-tail-modulus}
+\end{equation}
 
-Meanwhile, the question “Are LLMs a dead end?” continues to evolve as part of the broader debate on AI's future. Some initially speculated that superintelligence was near, while others, like LeCun, pushed back, suggesting that LLMs' potential was overstated. The debate remains open—and that is exactly the point: we need friction to continue exploring ideas and improving models. The Courtroom Model offers one possible way forward by leveraging LLMs in combination with other systems, ensuring that we don't discard their value but integrate them into a broader framework that allows them to evolve meaningfully. While critics argue that LLMs have stalled AI progress, it may be more accurate to say that we're just learning to build one side of the brain, and as we expand our approach, we must continue building the other side as well.
+Define its right-continuous envelope by
 
-\section{Multi-LLM Dialogues: An Interim "Court"}
-\label{sec:multi-llm}
-Several approaches have attempted to improve LLM reasoning through collaboration or debate among multiple agents. Systems like ReConcile \citep{chen2024reconcile} and Self-Refine \citep{madaan2023selfrefine} demonstrate that critical dialogue and iterative refinement between LLMs can enhance factual consistency and reasoning depth. However, these methods typically operate in a single-session paradigm, stabilizing on a consensus answer without maintaining a persistent knowledge base. In contrast, the Courtroom Model incorporates continuous precedent management, ensuring that knowledge evolves dynamically over time rather than resetting between tasks.
+\begin{equation}
+\overline\Omega_{\tau,s,B}(r)
+:=
+\inf_{\epsilon>0}
+\Omega_{\tau,s,B}\!\left(
+\min\{r+\epsilon,1\}
+\right).
+\label{eq:right-continuous-tail-envelope}
+\end{equation}
 
-\section{Architectural Analogues}
-\label{sec:analogues}
-Structured exploration, exemplified by AlphaGo's policy-value search \citep{silver2016alphago} and more recently by Tree-of-Thoughts planning \citep{yao2023tree}, offers a compelling model for integrating creativity with systematic validation. In AlphaGo, a policy network generates moves, a value network evaluates outcomes, and self-play iteratively refines strategy. The Courtroom Model generalizes this principle to open-ended domains, applying continuous validation not only internally but also against a persistent external memory and, when needed, human oversight. This convergence supports the idea that the Courtroom Model is not prescriptive, but descriptive — a lens for recognizing effective reasoning architectures wherever they emerge. It offers a retrospective framework to describe such structures — and perhaps guide the design of future systems that balance creativity with constraint.
+For a nondecreasing modulus, this is its right limit at $r<1$ and equals $\Omega_{\tau,s,B}(1)$ at $r=1$. The right envelope is needed because the family-optimal error is an infimum and need not be attained.
 
-In formal mathematics, frameworks such as Lean \citep{mathlib2020lean} and multi-agent proof systems like MA-LoT \citep{wang2025malot} demonstrate that combining generative reasoning with strict verification pipelines can achieve rigorous correctness. These systems ensure that every step adheres to formal logic before being accepted. Inspired by these principles, the Courtroom Model aims to bring analogous rigor to less formally structured domains, using semantic similarity, precedent management, and a friction-priced external judge—human or automated—to prevent the unchecked propagation of errors.
+\Needspace{6\baselineskip}
+\begin{proposition}[Acceptance-set accessibility calibration]
+\label{prop:tolerance-accessibility-calibration}
 
-Both AlphaGo and Lean + LLM workflows demonstrate that progress often arises from structured friction, not just creative leaps. In the same way, the Courtroom Model allows for creativity (via LLMs) to drive idea generation, but that creativity is continually tested and refined through structured validation and external challenge, ensuring only robust, verified ideas become part of the model's evolving knowledge.
+Under the definitions above:
 
-\section{Open Questions}
-\label{sec:open-questions}
-\begin{enumerate}
-    \item Is abstraction a distinct step in hybrid reasoning? When no exact precedent exists, does the model create a new one by compressing multiple associations? Should pattern recognition and abstraction be formal components in systems like this one?
-    \item Can LLMs + real-world observation produce entirely new theories? If so, how do we detect genuine novelty, and how do we measure validity?
-    \item Can the Courtroom Model generalize to other real-world domains and AI integrations? Healthcare, policy, engineering — any area that needs scale, creativity, and robust checks. Could this framework point toward a general pattern for hybrid AI?
-    \item How can we achieve Lean-level formal rigor in open-text domains without relying solely on large LLM ensembles, whose granularity still falls short in many fields?
-    \item \label{open-question-schema} How should the precedent store be schematised and evolved? Even in a well-defined vertical like finance, designing the descriptor schema (e.g.\ `(ticker, canonical\_metric, period, unit, GAAP\_flag, source\_tag, …)`) remains an art: too coarse results in semantic collisions; too fine results in unlimited vector growth. Can the system learn an optimal schema online—merging rarely-queried fields, splitting ambiguous ones, and doing so without breaking L$_2$-distance semantics? What signals (query regret, type-confusion rate, index rebuild cost) best drive such schema evolution?
-    \item How do we maintain the tension between speed and scrutiny? Associative models want to generate rapidly; symbolic structures demand thorough verification. Speed wins until it fails. Scrutiny survives because it must.
-    \item What does success look like in a system that's always evolving? As new precedents form, do we prune old ones? How do we adapt long-standing truths? The answer may lie in how far our energy limitations let us revisit and revise what we already hold to be true.
-    \item Which self-play or adversarial-debate schemes could fill the \(V_\theta\) slot while keeping \(\kappa_{\text{compute}}\) at or below the current human-review baseline?
-\end{enumerate}
-\begin{tcolorbox}[colback=gray!5,colframe=gray!40,title=Why a concept note?]
-  The field currently optimises ever-larger generators without a matching theory of
-  validation.  We publish this abstraction before a prototype for two reasons:
-  (i)~to surface hidden degrees of freedom that can silently invalidate benchmarks,
-  and (ii)~to recruit empirical collaborators—open-sourcing code is planned for v2.
-\end{tcolorbox}
+\begin{enumerate}[label=(\roman*),itemsep=3pt,topsep=3pt]
 
-\section{Toward Hybrid Intelligence}
-\label{sec:hybrid-intelligence}
-Purely neural stacks still stumble on reliability. Recent work \citep{marcus2020nextdecade, dawid2024latent} shows that scale alone cannot guarantee robust reasoning. This has revived calls for neuro-symbolic fusion: pair an associative generator with a structured verifier. The Courtroom Challenge operationalises that philosophy. It links:
-\begin{itemize}
-    \item an LLM's creative search,
-    \item a persistent precedent memory, and
-    \item an external judge (self-play agent, formal prover, ensemble LLM, or human),
-\end{itemize}
-into a single friction-priced loop that can correct itself over time. Reasoning at scale demands all three roles:
-\begin{itemize}
-    \item Generate \& explore — propose novel chains of thought.
-    \item Validate \& prune — confront each claim with precedent, logic, and counter-evidence.
-    \item Evolve the canon — admit only those claims that survive scrutiny, while logging the cost of that scrutiny.
-\end{itemize}
-Without this three-way handshake, knowledge either drifts (if validation is cheapened) or ossifies (if exploration is throttled). The Courtroom specification is therefore a minimal test-bed for hybrid intelligence: break the conjecture, or show how your system pays the validation bill more efficiently.
+\item If the policy families are budget-preserving sampling-closed, then
 
-\section{Conclusion: A New Frontier}
-\label{sec:conclusion}
-Progress in reasoning systems emerges when every new idea must survive structured challenge. The Courtroom Model unites neural creativity, symbolic memory, and real-world friction in a single, continuously verifiable loop. By insisting that accepted knowledge remains open to appeal whenever fresh evidence appears, it transforms static retrieval or one-off debate into a living jurisprudence of facts. Future work will automate domain-specific validators and refine escalation thresholds, but the central thesis stands: reliable AI will look less like a confident oracle and more like an evolving court—where claims, evidence, and precedent are in constant, accountable dialogue.
-If Conjecture~\ref{conjecture1} holds, genuinely autonomous, self-improving AI will require breakthroughs in scalable validation—pushing practical ASI timelines beyond what generator-only scaling curves imply.
+\begin{equation}
+R_{s,B}^{\star,\tau}
+\leq
+1-2^{-A_{s,B}^{\tau}},
+\qquad\text{equivalently}\qquad
+-\log_2(1-R_{s,B}^{\star,\tau})
+\leq
+A_{s,B}^{\tau}.
+\label{eq:sampling-accessibility-bound}
+\end{equation}
 
-\section{Minimal State Machine}
-\label{sec:minimal-state-machine}
-Formal state $S_t=(q_t,h_t,a_t,M_t)$, validator $V_\theta$, memory update
-$U$, cost ledger $\WriteCost = \sum_i \kappa_i\,c_i$.
-%
-Validator actions:
-$\{\textsc{ACCEPT},\textsc{REJECT},\textsc{ESCALATE},\textsc{DEFER}\}$.
-%------------------------------------------------
-\section{Formal Framework}
-\label{sec:framework}
-%------------------------------------------------
+\item If the policy families are budget-preserving confidence-complete and Equation~\eqref{eq:fallback-tail-modulus} holds, then
 
-\subsection{State Spaces}
-\label{sec:state-spaces}
+\begin{equation}
+A_{s,B}^{\tau}
+\leq
+h_2\!\left(R_{s,B}^{\star,\tau}\right)
++
+\overline\Omega_{\tau,s,B}\!\left(
+R_{s,B}^{\star,\tau}
+\right).
+\label{eq:completion-accessibility-bound}
+\end{equation}
 
-\begin{itemize}\setlength\itemsep{2pt}
-  \item Query space $Q$
-  \item Hypothesis space $H$ (outputs of the LLM generator~$G$)
-  \item Answer space $A$
-  \item Memory space $M\subseteq\mathbb R^{d}$ (FAISS/Parquet vectors with payload)
-\end{itemize}
+\item Suppose confidence completion, Equation~\eqref{eq:fallback-tail-modulus}, and
 
-As defined in Section~\ref{sec:minimal-state-machine}, state
-\[
-  S_t \;=\; \bigl(q_t,\; h_t,\; a_t,\; M_t \bigr), \qquad M_t\text{ finite}.
-\]
+\begin{equation}
+\lim_{r\downarrow0}
+\overline\Omega_{\tau,s,B}(r)
+=
+0.
+\label{eq:vanishing-fallback-tail}
+\end{equation}
 
-\subsection{Components}
-\label{sec:components}
+Then
 
-\begin{itemize}
-  \item \textbf{Generator.}  
-  \(G : Q \times M \to H\) is an associative engine (e.g.\ an LLM) that proposes a
-  hypothesis \(h_t\).  
-  \(G\) may issue lightweight helper calls to numeric or symbolic libraries
-  during exploration; such calls accrue \(\kappa_{\text{compute}}\) in the cost ledger
-  but do not decide final truth.
-  
-  \item \textbf{Validator family.}  
-  \(V_{\theta} : (Q, H, M) \to \{\textsc{ACCEPT}, \textsc{REJECT}, \textsc{ESCALATE}, \textsc{DEFER}\}\), with a
-  tunable validation-preference dial \(\theta \in \Theta\).
-  \(V_{\theta}\) may be
-  (i) a stronger ensemble LLM,
-  (ii) a formal-proof kernel,
-  (iii) a deterministic numeric or symbolic tool-chain that certifies or refutes the claim, or
-  (iv) a human panel as fallback.\footnote{\textit{Self-play precedent.}  
-  AlphaZero's value network functions as an automated judge for Monte-Carlo rollouts.
-  The Courtroom validator is its open-domain analogue: any module that can reliably
-  downgrade faulty claims can occupy the judge slot.} \textsc{DEFER} means “skip this round”: no answer is returned,
-  no escalation cost is paid, and the generator proceeds to the next
-  query.
-  
-  \item \textbf{Memory update rule.}
-  \(U : (M, q, h, a) \to M'\) records (or merges) a precedent whenever a claim is
-  accepted.  Whereas vanilla RAG treats retrieved passages as a transient
-  context window \citep{lewis2020rag}—and even iterative or self-reflective
-  extensions still validate only the current answer
-  \citep{shao2023iterretgen,asai2024selfrag}—the Courtroom store is
-  persistent: it survives across sessions and every entry can later be
-  re-audited for contradiction or obsolescence.
+\begin{equation}
+R_{s,B}^{\star,\tau}=0
+\quad\Longrightarrow\quad
+A_{s,B}^{\tau}=0.
+\end{equation}
 
-  \end{itemize}
+Define
 
+\begin{equation}
+\Psi_{\tau,s,B}(c)
+:=
+\inf\!\left\{
+r\in[0,1]:
+h_2(r)
++
+\overline\Omega_{\tau,s,B}(r)
+\geq c
+\right\}.
+\label{eq:accessibility-inverse-modulus}
+\end{equation}
 
-\paragraph{Provisionality of verdicts.}
-Even the external Judge's verdicts are provisional: they may be rescinded
-if subsequent audits or new primary filings contradict earlier
-conclusions.  Accordingly, Judge-validated precedents can be re-queued,
-incur additional \(\WriteCost\), and overwrite prior entries via the usual
-supersession mechanism.
+For every $c>0$ for which the set in Equation~\eqref{eq:accessibility-inverse-modulus} is nonempty,
 
-\subsection{One--Step Transition}
-\label{sec:transition}
+\begin{equation}
+\Psi_{\tau,s,B}(c)>0,
+\end{equation}
 
-Given $S_t=(q_t,h_t,a_t,M_t)$:
-\begin{enumerate}
-  \item $h_t \leftarrow G(q_t,M_t)$
-  \item $d_t \leftarrow V_\theta(q_t,h_t,M_t)$
-        \begin{itemize}
-          \item If $d_t=\mathrm{ACCEPT}$ set $a_t=h_t$
-          \item Else obtain corrected answer $a_t = C(q_t,h_t)$
-                (oracle $C$ may call a human; cost is logged)
-          \item If $d_t=\textsc{DEFER}$ set $a_t=\bot$
-                and skip Steps 3-4 below.
-        \end{itemize}
-  \item $M_{t+1} \leftarrow U(M_t,q_t,h_t,a_t)$
-  \item External stream provides $q_{t+1}$
+and
+
+\begin{equation}
+A_{s,B}^{\tau}\geq c
+\quad\Longrightarrow\quad
+R_{s,B}^{\star,\tau}
+\geq
+\Psi_{\tau,s,B}(c)
+>0.
+\label{eq:open-accessibility-error-floor}
+\end{equation}
+
+\item If sampling closure also holds under the premises of part~(iii), then
+
+\begin{equation}
+A_{s,B}^{\tau}=0
+\quad\Longleftrightarrow\quad
+R_{s,B}^{\star,\tau}=0.
+\label{eq:zero-accessibility-equivalence}
+\end{equation}
+
 \end{enumerate}
 
-\subsection{Cost Ledger}
-\label{sec:cost-ledger}
+\end{proposition}
 
-Let $c_{i,t}$ be the measured consumption of resource $i$ at step~$t$
-(bytes written, FAISS rebuild time, human minutes, etc.).
-Fix weights $\kappa_i$ once per benchmark—should the conjecture survive first contact.  The per-write cost is
-\[
-  \WriteCost_t \;=\; \sum_i \kappa_i\,c_{i,t}.
-\]
-Cumulative friction budget …  $F_T = \sum_{t=0}^{T-1}\WriteCost_t$.%
-\footnote{\textsc{DEFER} incurs zero cost, so the corresponding
-$\WriteCost_t$ entry is~0.}
+\begin{proof}
 
-\subsection{Performance Measures}
-\label{sec:performance-measures}
-
-Instant error
-\[
-  e_t = \mathbb{I}\bigl[a_t \neq \text{ground}(q_t)\bigr].
-\]
-Prequential regret after budget~$B$:
-\[
-  R(B) \;=\; \sum_{t=0}^{T(B)-1} e_t,
-  \quad
-  T(B) = \min\{\,T : F_T \ge B\,\}.
-\]
-
-\subsection{Setup}\label{sec:setup}
-
-The definitions in \S\ref{sec:framework} merely fix notation
-(\(T,\kappa,\Err,\theta,X\)); they do not restrict the validator's
-internal design.  We now state Lemma~\ref{lem:ErrLower}, an
-information-theoretic lower bound that applies to any interactive
-validator whose transcript carries at most \(I\) bits of information
-about the hidden label.  The inequality therefore functions as
-motivation for the Courtroom architecture rather than a theorem
-that assumes it.
-
-\paragraph{Per-round notation.}
-Fix a margin parameter $\delta\in(0,1]$.
-For every run $\omega$ and round $t=1,\dots,T$ set
-\begin{align*}
-  y_t      &:=y_t(\theta)          &&\text{(ground-truth label)},\\
-  h_t      &:=h_t(\omega)          &&\text{(validator's automatic prediction)},\\
-  \mathrm{Esc}_t&:=\mathbf 1_{\{\text{round $t$ is escalated}\}}.
-\end{align*}
-Define the \emph{leverage rounds}
-\begin{equation}\label{eq:kappaDef}
-  \mathcal L(\omega):=\Bigl\{\,t:\,
-     \mathrm{Esc}_t=0\;\text{and}\;|y_t-h_t|\ge\delta\Bigr\},
-  \qquad
-  \kappa(\omega):=\frac{|\mathcal L(\omega)|}{T}.
+For part~(i), sampling closure gives
+$R_{s,B}^{\star,\tau}\leq e_{s,B}^{\tau}(S(\rho))=1-\mathbb E_{P^\rho}[p_\rho]$.
+Since $-\log_2$ is decreasing and convex,
+\begin{equation}
+-\log_2(1-R_{s,B}^{\star,\tau})
+\leq -\log_2\mathbb E_{P^\rho}[p_\rho]
+\leq \mathbb E_{P^\rho}[-\log_2 p_\rho]
+=L_{s,B}^{\tau}(\rho).
+\label{eq:log-dominates-error}
 \end{equation}
-The cumulative label error on those rounds is
-\begin{equation}\label{eq:ErrDef}
-  \Err(\omega):=\sum_{t\in\mathcal L(\omega)}
-                \mathbf 1_{\!\bigl[h_t\neq y_t\bigr]}.
+The last inequality is Jensen's inequality for finite loss and is
+automatic for infinite loss ($-\log_2 0=+\infty$). Taking the
+infimum over $\rho$ proves the bound without assuming attainment.
+
+For part~(ii), fix $\pi$ and write $e=e_{s,B}^{\tau}(\pi)$.
+On success the completion assigns accepted mass at least $1-\delta$;
+on failure that mass is exactly
+$\delta\nu_{Q,\widehat Y_\pi}(\mathcal A_\tau(Q,Y))$.
+Law preservation therefore yields
+\begin{align}
+A_{s,B}^{\tau}
+&\leq L_{s,B}^{\tau}(\rho_{\pi,\delta})\notag\\
+&\leq(1-e)[-\log_2(1-\delta)]
+ +e[-\log_2\delta]+\mathbb E_{P^\pi}[G_{\tau,\pi}].
+\label{eq:fixed-decision-open-completion-loss}
+\end{align}
+Choose $\delta=e$ for $0<e<1$ and take the one-sided infimum at
+$e=0$ or $1$. This uses available completion weights, without adding
+endpoint weights to the family, and gives
+\begin{equation}
+A_{s,B}^{\tau}
+\leq h_2(e)+\mathbb E_{P^\pi}[G_{\tau,\pi}]
+\leq h_2(e)+\Omega_{\tau,s,B}(e).
+\label{eq:fixed-decision-tail-bound}
 \end{equation}
-For any hypothetical label index \(m\) and transcript \(x\) we write
+For $r^\star=R_{s,B}^{\star,\tau}$, choose errors
+$e_n\in[r^\star,\min\{r^\star+1/n,1\}]$ from admissible policies.
+Monotonicity of $\Omega$ gives
 \[
-  \Err_m(x):=\sum_{t\in\mathcal L(\omega)}\mathbf 1_{\!\bigl[h_t(x)\neq y_t(m)\bigr]},
+A_{s,B}^{\tau}\leq h_2(e_n)
++\Omega_{\tau,s,B}(\min\{r^\star+1/n,1\}).
 \]
-i.e.\ the cumulative error that would occur on the same leverage rounds if the
-hidden parameter were \(m\).
-Define the global means:
-\[
-  \bar\kappa:=\E[\kappa],
-  \qquad
-  \Err_{\mathrm{bar}}:=\E[\Err].
-\]
+Continuity of $h_2$ and the right-envelope definition prove
+Equation~\eqref{eq:completion-accessibility-bound}, even when the
+infimum is unattained or the modulus takes infinite values.
 
+For part~(iii), the vanishing-tail premise gives
+$\overline\Omega_{\tau,s,B}(0)=0$ and
+$h_2(r)+\overline\Omega_{\tau,s,B}(r)\to0$ as $r\downarrow0$.
+Hence zero optimal error forces zero optimal log loss. For $c>0$, the
+calibration curve stays below $c$ on some interval $[0,\eta_c)$.
+Whenever its superlevel set is nonempty, its infimum is at least
+$\eta_c>0$. If $A_{s,B}^{\tau}\geq c$, the completion bound places
+$R_{s,B}^{\star,\tau}$ in that set, proving the error floor.
+Part~(iv) combines this implication with the sampling bound.
 
-\subsection{Information-theoretic lower bound}\label{sec:info-bound}
+\end{proof}
 
-\begin{lemma}[Interactive-Fano corollary, general prior]\label{lem:ErrLower}
-Let $V$ be any validator run for $T$ rounds.
-With $\kappa(\omega)$ and $\Err(\omega)$ defined in
-\eqref{eq:kappaDef}-\eqref{eq:ErrDef}, write
-$\Err_{\mathrm{bar}}:=\E[\Err]$.
-Assume the transcript $X$ obeys the information budget
-$I(\theta;X)\le I$ under an arbitrary\, prior $\mu$ on the $M$-point label set $(M\!\ge\!2)$.
-Define
-\[
-  H_{\star}:=
-  \begin{cases}
-      H(\theta) & \text{(Shannon entropy)}\\[4pt]
-      -\log p_{\max} & \text{(min-entropy),}
-  \end{cases}
-  \qquad
-  p_{\max}:=\max_{m}\mu(m).
-\]
-Then
-\begin{equation}\label{eq:ErrLower-general}
-  \boxed{\,%
-   \Err_{\mathrm{bar}}
-   \;\ge\;
-   \frac{\delta\,T}{4}\;
-   \kappa_{\!*}\;
-   \Bigl(1-\tfrac{I+\log 2}{H_{\star}}\Bigr),
-   \quad
-   \kappa_{\!*}:=
-     \E\bigl[\kappa\,\bigl|\,\Err>\tfrac12\delta\kappa T\bigr]
-  \,}.
-\end{equation}
-\end{lemma}
+The completion bound makes the output geometry explicit through the fallback code length. Suppose that, for some $\beta_\tau\in(0,1]$,
 
-\begin{remark}[Entropy convention]
-Throughout we write $H_{\star}$ for whichever entropy measure is appropriate
-in context—Shannon entropy when a prior is specified, min-entropy when no
-distributional knowledge is assumed.
-Uniform priors maximise $H_{\star}$, producing the strongest (largest)
-version of the bound, while skewed priors reduce $H_{\star}$ and weaken the
-barrier proportionally.
-\end{remark}
-
-\begin{proof}[Proof sketch]
-Step 1 (separation).
-Fix \(m\neq m'\) and transcript \(x\).  On each leverage round
-\(t\in\mathcal L(\omega)\) we have \(|y_t(\theta)-h_t|\ge\delta\).
-Hence \(h_t\) can coincide with at most one of
-\(y_t(m),y_t(m')\), so
-\[
-  \Err_m(x)+\Err_{m'}(x)\;\ge\;\delta\,\kappa(\omega)\,T\;.
-\tag{$\ast$}
-\]
-
-
-\noindent
-Step 2 (interactive Fano). 
-Set the path-dependent loss
-\[
-  L^\star(m,x)
-    := \mathbf{1}_{\{\Err_m(x)>\tfrac12\,\delta\,\kappa(\omega)\,T\}}
-\]
-and $\Delta=\tfrac12$ in Proposition 3 of
-\citep{chen2024interfano}.
-Inequality ($\ast$) fulfils the separation requirement
-\citep[Eq.\,(5)]{chen2024interfano}.
-Define
-\[
-  \gamma:=\frac12\Bigl(1-\tfrac{I+\log 2}{H_{\star}}\Bigr)\in(0,\tfrac12].
-\]
-Then
-\begin{equation}\tag{$\dagger$}
-  \Pr\!\bigl[\Err(\theta,X)>\tfrac12\delta\,\kappa(\omega)T\bigr]
-  \;\ge\;\gamma .
+\begin{equation}
+\nu_{Q,\widehat Y_\pi}\!\left(
+\mathcal A_\tau(Q,Y)
+\right)
+\geq
+\beta_\tau
+\qquad
+P^\pi\text{-almost surely on }F_\pi
+\label{eq:uniform-fallback-small-ball}
 \end{equation}
 
-\medskip\noindent
-Step 3 (tail $\Rightarrow$ expectation, expanded).
-With
-\[
-  \mathcal E:=\Bigl\{\Err>\tfrac12\delta\,\kappa T\Bigr\},
-  \qquad
-  \kappa_{\!*}:=\E[\kappa\mid\mathcal E],
-\]
-we have:
-\[
+for every $\pi\in\Pi_{s,B}^{\mathrm{dec}}$. Then
+
+\begin{equation}
+\mathbb E_{P^\pi}\!\left[
+G_{\tau,\pi}
+\right]
+\leq
+e_{s,B}^{\tau}(\pi)
+\log_2\frac{1}{\beta_\tau},
+\end{equation}
+
+so a valid modulus is
+
+\begin{equation}
+\Omega_{\tau,s,B}(r)
+=
+r\log_2\frac{1}{\beta_\tau}.
+\label{eq:uniform-small-ball-modulus}
+\end{equation}
+
+Such a uniform lower bound may be unavailable on an unbounded output space. A moment condition is more flexible. If, uniformly over $\pi\in\Pi_{s,B}^{\mathrm{dec}}$,
+
+\begin{equation}
+\mathbb E_{P^\pi}\!\left[
+G_{\tau,\pi}^{\,p}
+\right]
+\leq
+M_p
+\qquad
+\text{for some }p>1\text{ and }0\leq M_p<\infty,
+\label{eq:fallback-moment-condition}
+\end{equation}
+
+then H\"older's inequality gives
+
+\begin{equation}
+\mathbb E_{P^\pi}\!\left[
+G_{\tau,\pi}
+\right]
+\leq
+M_p^{1/p}
+e_{s,B}^{\tau}(\pi)^{1-1/p},
+\label{eq:fallback-moment-modulus}
+\end{equation}
+
+which supplies a vanishing modulus. These premises must be instantiated for the registered output normalization, evaluator, environment, and policy family. Merely asserting that a fallback exists does not make the resulting error floor quantitatively useful.
+
+The former fixed-observation formulation is recovered when all admissible policies are defined on a common transcript space and induce the same joint law of $(Q,Y,W)$, differing only through terminal postprocessing.
+
+\subsubsection{FormulaReasoning finite exact specialization}
+\label{subsubsec:formula-reasoning-finite-specialization}
+
+For this specialization, the raw terminal interface used when the policy
+families are registered is the already declared disjoint extension
+$\widehat{\mathcal Y}_{\varnothing}$, with $c_q(\varnothing)=\bot$. We use
+$\mathcal A_0$ without changing notation for the corresponding preimage in
+$\widehat{\mathcal Y}_{\varnothing}$.  Because the verified-reference
+contract requires $\Pr\{Z=\bot\}=0$, the no-answer disposition is never
+correct under the primary loss.  The decision- and predictor-policy families
+in this specialization have this terminal codomain from the outset; neither
+the sentinel nor any policy is added after outcomes are observed.
+
+For $\pi\in\Pi_{s,B}^{\mathrm{dec}}$, define its canonical terminal output by
+
+\begin{equation}
+\widehat Z_\pi
+:=
+c_Q\!\left(\widehat Y_\pi\right)
+\in\mathcal Z_{\bot}.
+\label{eq:canonical-terminal-rule}
+\end{equation}
+
+For every $\rho\in\Pi_{s,B}^{\mathrm{pred}}$, push its raw terminal kernel
+through the same canonicalizer:
+
+\begin{equation}
+\overline V_\rho(z\mid H_\rho)
+:=
+V_\rho\!\left(
+c_Q^{-1}(\{z\})
+\,\middle|\,
+H_\rho
+\right),
+\qquad
+z\in\mathcal Z_{\bot}.
+\label{eq:canonical-kernel-pushforward}
+\end{equation}
+
+Because $Q$ is measurable from $H_\rho$ and $(q,\widehat y)\mapsto
+c_q(\widehat y)$ is jointly measurable, $\overline V_\rho$ is a measurable
+probability kernel.  Define
+
+\begin{align}
+e_{s,B}^{\mathrm{can}}(\pi)
+&:=
+P^\pi\!\left\{\widehat Z_\pi\neq Z\right\},
+\notag\\
+R_{s,B}^{\star,\mathrm{can}}
+&:=
+\inf_{\pi\in\Pi_{s,B}^{\mathrm{dec}}}
+e_{s,B}^{\mathrm{can}}(\pi),
+\label{eq:canonical-family-risk}
+\\
+A_{s,B}^{\mathrm{can}}
+&:=
+\inf_{\rho\in\Pi_{s,B}^{\mathrm{pred}}}
+\mathbb E_{P^\rho}\!\left[
+-\log_2\overline V_\rho(Z\mid H_\rho)
+\right].
+\label{eq:canonical-family-residual}
+\end{align}
+
+For every decision policy $\pi$ and predictor policy $\rho$, respectively,
+
+\begin{align}
+P^\pi\!\left\{
+\widehat Y_\pi\notin\mathcal A_0(Q,Y)
+\right\}
+&=
+P^\pi\!\left\{
+\widehat Z_\pi\neq Z
+\right\},
+\notag\\
+V_\rho\!\left(
+\mathcal A_0(Q,Y)\mid H_\rho
+\right)
+&=
+\overline V_\rho(Z\mid H_\rho)
+\qquad P^\rho\text{-almost surely}.
+\label{eq:canonical-preimage-identities}
+\end{align}
+
+Consequently, Equations~\eqref{eq:canonical-family-risk} and
+\eqref{eq:canonical-family-residual} are exactly the general policy-indexed
+quantities $R_{s,B}^{\star,0}$ and $A_{s,B}^{0}$ for the raw canonical-preimage
+acceptance rule in Equation~\eqref{eq:theory-canonical-acceptance};
+canonicalization does not introduce a second evaluator.
+
+The raw interface also requires a registered representative renderer for
+canonical labels. Fix a jointly measurable deterministic map
+$\overline\iota$ and define
+
+\begin{equation}
 \begin{aligned}
-  \Err_{\mathrm{bar}}
-    &=\E[\Err] \\[2pt]
-    &\ge
-      \E\!\Bigl[
-        \tfrac12\delta\,\kappa T\;
-        \mathbf{1}_{\{\Err>\tfrac12\delta\,\kappa T\}}
-      \Bigr] \\[2pt]
-    &=\frac{\delta T}{2}\,
-      \E\!\bigl[\kappa\,\mathbf{1}_{\mathcal E}\bigr] \\[2pt]
-    &=\frac{\delta T}{2}\,
-      \kappa_{\!*}\;
-      \Pr(\mathcal E) \\[2pt]
-    &\ge \frac{\delta T}{4}\,\kappa_{\!*}\, \Bigl(1-\tfrac{I+\log 2}{H_{\star}}\Bigr)\;.
+\overline\iota:
+\mathcal U\times\mathcal Z_{\bot}
+&\longrightarrow
+\widehat{\mathcal Y}_{\varnothing},
+\\
+\iota(q,z)
+&:=
+\overline\iota\!\left(u(q),z\right),
+\\
+c_q\!\left(\iota(q,z)\right)
+&=z,
+\qquad
+\iota(q,\bot)=\varnothing
 \end{aligned}
-\]
+\label{eq:canonical-representatives}
+\end{equation}
 
-\end{proof}
+for every registered $q$ and $z$.  Thus every numeric grid label has a
+permitted structured rendering under every registered metadata type, using
+only the frozen public projection $u(q)$ and a deterministic numeric
+constructor.  Each $c_q$ is therefore surjective onto the common alphabet.
+Item-specific plausibility filters may not remove alternatives, and the renderer
+may not use the reference, an adjudication record, a reference program, or a
+hidden target-specific field.  Joint measurability and the right-inverse
+identity are established by construction and checked by a preregistered
+conformance suite.  If this renderer is unavailable, the finite raw-interface
+completion below cannot be invoked.
 
-\paragraph{Remark (relating $\kappa_{\!*}$ to $\bar\kappa$).}
-Write $p_{\mathrm{bad}}:=\Pr(\mathcal E)$ with 
-$\mathcal E=\{\Err>\tfrac12\delta\kappa T\}$.  
-Since $0\!\le\!\kappa\!\le\!1$ one has
-$\bar\kappa
-   =p_{\mathrm{bad}}\kappa_{\!*}
-    +(1-p_{\mathrm{bad}})\kappa^{\complement}_{\!*}
-   \le p_{\mathrm{bad}}\kappa_{\!*}+1-p_{\mathrm{bad}}$.
-Hence  
-$\kappa_{\!*}\ge\bar\kappa+p_{\mathrm{bad}}-1
-            \ge\bar\kappa+\gamma-1$,
-where $\gamma$ is the Fano factor.  Therefore
-$\kappa_{\!*}\ge\max\{0,\bar\kappa+\gamma-1\}$ as used in the following
-discussion.
+For $a\in\widehat{\mathcal Y}_{\varnothing}$, define the target-independent
+raw fallback
+
+\begin{equation}
+\nu^{\mathrm{can}}_{q,a}(C)
+:=
+\frac{1}{K-1}
+\sum_{\substack{z\in\mathcal Z_{\bot}:\\
+z\neq c_q(a)}}
+\mathbf 1\!\left\{\iota(q,z)\in C\right\},
+\qquad
+C\in\mathcal B(\widehat{\mathcal Y}_{\varnothing}).
+\end{equation}
+
+The fallback is uniform over the $K-1$ canonical labels other than the
+proposed label and emits the registered representative of the sampled label.
+We say that the policy families are \emph{budget-preserving finite-confidence
+complete} if, for every $\pi\in\Pi_{s,B}^{\mathrm{dec}}$ and every
+$0<\delta<1$, there exists a predictor wrapper
+$\rho_{\pi,\delta}^{\mathrm{can}}\in\Pi_{s,B}^{\mathrm{pred}}$ that preserves
+the complete joint law of $(Q,Y,H_\pi,\widehat Y_\pi)$ and adds only the
+terminal kernel
+
+\begin{align}
+V_{\pi,\delta}^{\mathrm{can}}(C\mid H_\pi)
+&:=
+(1-\delta)
+\mathbf 1\!\left\{\widehat Y_\pi\in C\right\}
+\notag\\
+&\quad+
+\frac{\delta}{K-1}
+\sum_{\substack{z\in\mathcal Z_{\bot}:\\
+z\neq\widehat Z_\pi}}
+\mathbf 1\!\left\{\iota(Q,z)\in C\right\}.
+\label{eq:raw-canonical-confidence-completion}
+\end{align}
+
+The copied wrapper history is identified with $H_\pi$ in this display.  The
+pushforward of the completed kernel is
+
+\begin{equation}
+\overline V_{\pi,\delta}^{\mathrm{can}}(z\mid H_\pi)
+=
+(1-\delta)
+\mathbf 1\!\left\{z=\widehat Z_\pi\right\}
++
+\frac{\delta}{K-1}
+\mathbf 1\!\left\{z\neq\widehat Z_\pi\right\}.
+\label{eq:canonical-confidence-completion}
+\end{equation}
+
+This wrapper copies the source policy's entire interaction experiment; it
+does not rerun the question under a different prompt, retrieval path, model
+call, tool sequence, or provider draw.  It uses $Q$ only through the public
+metadata $u(Q)$, together with the already selected output, and receives no
+new answer-relevant observation.  Computing the proposed canonical label,
+representing the uniform alternative distribution, evaluating or sampling it,
+and rendering the selected representative must be registered mechanical
+operations within $B$, not an uncharged second solver.  A compact indexed
+implementation may be used; the condition does not require materializing all
+$K-1$ alternatives.  Closure for every $0<\delta<1$ is a substantive
+family-level premise and is not established by the panel.
+
+For the registered finite fallback, the accepted mass is $1/(K-1)$ on
+every canonical error. Thus the error-event code cost is
+$\log_2(K-1)$ on that event and zero off it, giving the continuous,
+vanishing fallback-tail modulus
+\begin{equation}
+\mathbb E_{P^\pi}[G_{0,\pi}]
+=e_{s,B}^{\mathrm{can}}(\pi)\log_2(K-1),
+\qquad
+\Omega_{0,s,B}(r)=\overline\Omega_{0,s,B}(r)
+=r\log_2(K-1).
+\end{equation}
+For a decision policy with error $e=e_{s,B}^{\mathrm{can}}(\pi)$, the
+corresponding completion loss is
+\begin{equation}
+(1-e)[-\log_2(1-\delta)]
++e\log_2\!\left(\frac{K-1}{\delta}\right),
+\qquad 0<\delta<1.
+\label{eq:fixed-canonical-completion-loss}
+\end{equation}
+The general completion curve is therefore exactly $\phi_K$. These facts
+supply the modulus, not the separate law-preserving, same-budget closure
+premises.
+
+\paragraph{Remark (Finite canonical calibration).}
+\label{cor:formula-reasoning-canonical-calibration}
+For the registered finite alphabet ($2\leq K<\infty$), canonical-preimage
+acceptance, and representative renderer above,
+Proposition~\ref{prop:tolerance-accessibility-calibration} gives, under
+budget-preserving finite confidence completion,
+\begin{equation}
+ A_{s,B}^{\mathrm{can}}\leq\phi_K(R_{s,B}^{\star,\mathrm{can}}).
+ \label{eq:canonical-completion-bound}
+\end{equation}
+Under budget- and law-preserving sampling closure it gives
+\begin{equation}
+ R_{s,B}^{\star,\mathrm{can}}\leq 1-2^{-A_{s,B}^{\mathrm{can}}}.
+ \label{eq:canonical-sampling-bound}
+\end{equation}
+With both closures,
+\begin{equation}
+ A_{s,B}^{\mathrm{can}}=0
+ \quad\Longleftrightarrow\quad R_{s,B}^{\star,\mathrm{can}}=0.
+ \label{eq:canonical-zero-equivalence}
+\end{equation}
+For $0<c\leq\log_2 K$, the first crossing
+\begin{equation}
+ \Psi_K(c):=\inf\{r\in[0,1]:\phi_K(r)\geq c\}
+ \label{eq:canonical-inverse-calibration}
+\end{equation}
+is the inverse of $\phi_K$ on $[0,1-1/K]$ and is positive. Finite
+confidence completion alone therefore gives
+\begin{equation}
+ A_{s,B}^{\mathrm{can}}\geq c
+ \quad\Longrightarrow\quad R_{s,B}^{\star,\mathrm{can}}
+ \geq\Psi_K(c)>0.
+ \label{eq:canonical-accessibility-floor}
+\end{equation}
+
+Since $Q$ is in every $H_\rho$ and determines $Z$, the conditional law of
+$Z$ given $H_\rho$ is $\delta_Z$. The conditional cross-entropy identity then yields
 
 
-\paragraph{Discussion.}
-Write the bound as  
-\(\Err_{\mathrm{bar}}\!\ge(\tfrac12\delta T)\,\max\{0,\bar\kappa+\gamma-1\}\).
-Because \(\gamma>0\) whenever the transcript leaks
-fewer than \((H_{\star}-\log 2)\) bits, any validator that
-handles a non-trivial share of rounds automatically
-\((\bar\kappa>1-\gamma)\)
-faces a linear-in-$T$ unavoidable error floor.
-Escalating a larger fraction of rounds (making $\bar\kappa$ smaller) or
-relaxing the margin $\delta$ are the only ways to suppress this growth,
-precisely matching the “friction buys accuracy” narrative.
+\begin{align}
+\mathbb E_{P^\rho}\!\left[
+-\log_2\overline V_\rho(Z\mid H_\rho)
+\right]
+&=
+\mathbb E_{P^\rho}\!\left[
+D_{\mathrm{KL}}\!\left(
+\delta_Z
+\,\middle\|\,
+\overline V_\rho(\cdot\mid H_\rho)
+\right)
+\right],
+\notag\\
+A_{s,B}^{\mathrm{can}}
+&=
+\inf_{\rho\in\Pi_{s,B}^{\mathrm{pred}}}
+\mathbb E_{P^\rho}\!\left[
+D_{\mathrm{KL}}\!\left(
+\delta_Z
+\,\middle\|\,
+\overline V_\rho(\cdot\mid H_\rho)
+\right)
+\right].
+\label{eq:canonical-accessibility-gap}
+\end{align}
+
+Thus the infimum is over policy-specific KL risks, not under a common
+transcript law. Every implemented $\pi_{\mathrm{impl}}\in\Pi_{s,B}^{\mathrm{dec}}$
+provides an upper bound:
 
 
+\begin{equation}
+R_{s,B}^{\star,\mathrm{can}}
+\leq
+P^{\pi_{\mathrm{impl}}}\!\left\{
+\widehat Z_{\pi_{\mathrm{impl}}}\neq Z
+\right\}.
+\label{eq:implemented-risk-upper-bounds-optimum}
+\end{equation}
 
-\subsection{Sparse-memory bounds and tightness}
-\label{sec:sparse-memory-bound-tightness}
+Positive error by a tested policy does not lower-bound the family optimum
+or establish $A_{s,B}^{\mathrm{can}}\geq c$.
 
-We bound how many precedents a validator stores when it keeps only queries that
-are at least a distance~$\tau$ apart.  The first lemma gives a worst-case upper
-bound; the second shows that bound is tight under mild stochastic traffic.
+\subsection{An Idealized Model of Procedural Reuse}
+\label{subsec:verified-procedural-growth}
+% Legacy label retained while surrounding sections are revised.
+% References should name this subsection, not a proposition.
+\label{prop:verified-procedural-growth}
 
-\begin{lemma}[Sparse-memory upper bound]\label{lem:2}
-Let $\mathcal Q\subset\mathbb R^{d}$ be bounded with
-$\operatorname{diam}\mathcal Q=D<\infty$.
-Suppose the validator maintains a set $M_t$ that starts empty and, at each
-round $t$, inserts the query $q_t$ \emph{only if}
-\(\min_{m\in M_{t-1}}\lVert q_t-m\rVert_2>\tau\).
-Then for all $T\ge0$
+The family-level calibration does not, by itself, order the risks of two
+implemented systems. The following stage model describes a sufficient
+mechanism for improvement: increased useful coverage replaces some
+fallible baseline executions while preserving the other stage
+mechanisms. Here coverage concerns conditional use of the supported route
+at a valid interface, not inventory size or a count of recorded uses;
+route reliability is specified separately. The comparison uses full-solution loss from
+Equation~\eqref{eq:theory-full-solution-loss}, a common future-task law,
+and a common runtime budget. Its conclusions are elementary consequences
+of explicit local conditions, whose applicability is the substantive
+question for a deployed system. The model is therefore a conditional
+comparison of controllers, not a conclusion drawn from an admission record
+or successful trace.
+
+\paragraph{Stores, stages, and valid interfaces.}
+
+Fix a realized sequence of active stores
 \[
-  |M_T|
-  \;\le\;
-  \Bigl(\tfrac{\operatorname{diam}\mathcal Q}{\tau}\Bigr)^{d}.
+M_0\subseteq M_1\subseteq\cdots\subseteq M_T
 \]
-Hence total storage cost is \(O\!\bigl(\tau^{-d}\bigr)\).
-\end{lemma}
+and their registered controllers. This nested comparison is an idealized
+case; empirical releases may also revoke objects or change unrelated
+components. For each store, evaluate a new question under the same law
+$P_Q$, with $Y=f_{\mathrm{FR}}(Q)$. Equivalently, condition on an already
+realized development history and specify a common future-question law.
+The questions used to construct the stores are not thereby fresh
+evaluation draws.
 
-\begin{proof}[Proof sketch]
-The rule ensures $M_T$ is a $\tau$-packing of $\mathcal Q$.
-By a standard $\varepsilon$-net/volume argument, any $\tau$-packing inside a
-$D$-diameter set has size at most $(D/\tau)^{d}$.
-(In the worst‑case geometry one needs an extra factor \(2^{d}\); we omit it
-because all subsequent results depend only on the \(\tau^{-d}\) scaling.)
-\end{proof}
+Fix a finite number $m\geq1$ of semantic stages and a registered
+decomposition for each question. A stage can include several model calls,
+mechanical operations, and bounded local repairs. It ends with a committed
+stage output or a failure disposition. Let $E_{i,t}$ be the event that
+stage $i$ under store $M_t$ commits a mathematically valid output at its
+registered interface. After early termination, remaining stages are
+padded with failure dispositions. Set
+\[
+C_{0,t}:=\Omega_{\mathrm{prob}},
+\qquad
+C_{i,t}:=\bigcap_{j=1}^{i}E_{j,t},
+\]
+where $\Omega_{\mathrm{prob}}$ denotes the entire probability space.
+The last stage includes correct final-answer rendering and
+canonicalization. The decomposition must satisfy
+\begin{equation}
+\{O_t\in\mathcal A^{\mathrm{sol}}(Q,Y)\}=C_{m,t}
+\quad\text{almost surely}.
+\label{eq:reuse-solution-stage-equivalence}
+\end{equation}
+A repaired attempt discarded before commitment does not invalidate a stage.
+An invalid retained dependency precludes full-solution credit even when
+the final numerical answer is correct.
 
-\begin{lemma}[Stochastic tightness of $\tau$-packing]\label{lem:3}
-Let the setting of Lemma \ref{lem:2} hold, and assume in addition that the
-queries $(q_t)_{t\ge1}$ are i.i.d.\ with a density
-$f\ge\lambda>0$ on $\mathcal Q$.
+Equation~\eqref{eq:reuse-solution-stage-equivalence} is a substantive
+interface requirement, not a consequence of listing the architecture's
+operating functions. If a controller can revise an earlier
+commitment after later stages, the affected computation must be modeled
+by a stage or block whose output incorporates that repair. The simple
+comparison below does not automatically cover arbitrary backtracking or
+changing decompositions.
+
+\paragraph{Registered conditional kernels.}
+
+Write $P_t$ for the complete law induced by the specified controller,
+store, and interaction environment. Let $\mathcal H_{i-1,t}$ be its
+history before the stage-$i$ route is chosen, including $Q$. On a valid
+prefix, let $M_{i,t}\in\{0,1\}$ indicate use of the admitted-procedure
+route; $M_{i,t}=0$ invokes the registered baseline fallback. Routing
+occurs before stage execution using the observed history and permitted
+applicability checks. It does not require detecting an incorrect
+baseline answer before selecting stored support. Any bounded repair
+included in a stage is part of the registered route's behavior.
+This procedural fallback is distinct from the terminal probability
+kernel used in confidence completion.
+
+The following assumptions define the idealized comparison.
+\begin{enumerate}[label=(\roman*),itemsep=3pt,topsep=3pt]
+
+\item \textbf{Sound initial store and sound admission.}
+Every active object in $M_0$ satisfies its declared contract. Every
+subsequently admitted procedure and relation satisfies its declared
+contract, including scope and composition claims. Admission never
+silently changes an earlier object's meaning. These are assumptions of
+mathematical soundness; a finite test suite or an empirical
+\textsc{Accept} verdict alone does not establish them.
+
+\item \textbf{Correct supported use.}
+On every registered valid stage interface, the supported route selects
+an applicable object, supplies valid semantic bindings, respects its
+dependencies, and executes it correctly. Its final stage output is
+therefore valid:
+\begin{equation}
+P_t(E_{i,t}\mid\mathcal H_{i-1,t},M_{i,t}=1)=1
+\quad\text{on }C_{i-1,t}.
+\label{eq:reuse-supported-soundness}
+\end{equation}
+
+\item \textbf{Stable fallback and continuation interfaces.}
+There are measurable functions $p_i:\mathcal Q\to[0,1]$, common to all
+store versions, such that
+\begin{equation}
+P_t(E_{i,t}\mid\mathcal H_{i-1,t},M_{i,t}=0)=p_i(Q)
+\quad\text{on }C_{i-1,t}.
+\label{eq:reuse-stable-fallback}
+\end{equation}
+Valid outputs are normalized to the registered interfaces used by later
+stages. The comparison preserves the conditional stage mechanisms and
+remaining resources needed for all the displayed equalities. In
+particular, changing the route cannot reduce a later fallback's
+reliability through altered prompts, state, provider behavior, or
+displaced computation. Merely giving two intermediate values the same
+name or type does not establish this condition.
+
+\item \textbf{Monotone useful coverage.}
+There are measurable $a_{i,t}:\mathcal Q\to[0,1]$ such that
+\begin{equation}
+P_t(M_{i,t}=1\mid\mathcal H_{i-1,t})=a_{i,t}(Q)
+\quad\text{on }C_{i-1,t},
+\qquad
+a_{i,t+1}(q)\geq a_{i,t}(q)
+\label{eq:reuse-monotone-coverage}
+\end{equation}
+for $P_Q$-almost every $q$, every stage, and every compared update.
+Coverage concerns the probability of using the supported route at a
+valid interface. It is not the number of stored or retrieved objects.
+
+\item \textbf{Measurability, termination, and budget.}
+The stage kernels and registered interfaces are measurable, the
+controllers terminate almost surely, and their complete executions
+remain within the same resource specification $B$. Retrieval,
+applicability checking, validation, repair, execution, fallback, and
+terminal operations are charged. The comparison does not obtain the
+preserved fallback and continuation by adding uncharged work.
+
+\end{enumerate}
+
+The registered kernels specify behavior on valid interfaces, including
+unused routes. Conditioning on a valid prefix supplies no runtime oracle.
+The history-wise conditions exclude changes hidden by averaging over
+different prefixes; no independence of stage errors is required.
+
+\paragraph{Stage reliability and full-solution accuracy.}
+
+Soundness of active stores follows by induction from the initial-store
+and admission assumptions. Correct supported use then gives a valid
+stage output on the supported route. Conditional total probability over
+$M_{i,t}$ gives stage reliability
+\begin{equation}
+s_{i,t}(q):=p_i(q)+a_{i,t}(q)\bigl(1-p_i(q)\bigr).
+\label{eq:reuse-stage-reliability}
+\end{equation}
+Specifically, on $C_{i-1,t}$,
+$P_t(E_{i,t}\mid\mathcal H_{i-1,t})=s_{i,t}(Q)$.
+Because the valid-prefix event and $Q$ are measurable from the recorded
+history, the tower property gives
+\begin{align*}
+P_t(C_{i,t}\mid Q)
+&=\mathbb E_{P_t}\!\left[
+\mathbf 1_{C_{i-1,t}}
+P_t(E_{i,t}\mid\mathcal H_{i-1,t})\mid Q\right]\\
+&=s_{i,t}(Q)P_t(C_{i-1,t}\mid Q).
+\end{align*}
+Starting from $P_t(C_{0,t}\mid Q)=1$ and iterating proves
+\begin{align}
+S_t^{\mathrm{sol}}(q)
+&:=P_t\{O_t\in\mathcal A^{\mathrm{sol}}(Q,Y)\mid Q=q\}
+=\prod_{i=1}^{m}s_{i,t}(q),
+\label{eq:reuse-success-product}\\
+\operatorname{Acc}^{\mathrm{sol}}_t
+&:=P_t\{O_t\in\mathcal A^{\mathrm{sol}}(Q,Y)\}
+=\mathbb E_Q\!\left[\prod_{i=1}^{m}s_{i,t}(Q)\right].
+\label{eq:reuse-population-accuracy}
+\end{align}
+Equation~\eqref{eq:reuse-solution-stage-equivalence} identifies the final
+valid-prefix event with full-solution success. The recursion also covers
+zero-probability prefixes and does not require independent stage errors.
+
+\paragraph{Coverage gains.}
+
+Write $\Delta a_{i,t}(q):=a_{i,t+1}(q)-a_{i,t}(q)$. Under monotone
+useful coverage,
+\[
+s_{i,t+1}(q)-s_{i,t}(q)
+=\Delta a_{i,t}(q)\bigl(1-p_i(q)\bigr)\geq0.
+\]
+Every factor of the success product lies in $[0,1]$, so the product
+is nondecreasing pointwise. Hence
+\begin{equation}
+\operatorname{Acc}^{\mathrm{sol}}_{t+1}
+\geq\operatorname{Acc}^{\mathrm{sol}}_t.
+\label{eq:reuse-accuracy-monotonicity}
+\end{equation}
+For any fixed stage $j$, increasing the other factors can only increase
+the new product, giving
+\[
+\prod_i s_{i,t+1}(q)-\prod_i s_{i,t}(q)
+\geq\Delta a_{j,t}(q)\bigl(1-p_j(q)\bigr)
+\prod_{i\neq j}s_{i,t}(q).
+\]
+Integration yields the quantitative comparison
+\begin{equation}
+\operatorname{Acc}^{\mathrm{sol}}_{t+1}
+-\operatorname{Acc}^{\mathrm{sol}}_t
+\geq\mathbb E_Q\!\left[
+\Delta a_{j,t}(Q)\bigl(1-p_j(Q)\bigr)
+\prod_{i\neq j}s_{i,t}(Q)\right].
+\label{eq:reuse-single-stage-gain}
+\end{equation}
+Equality holds if only stage $j$ changes coverage. The gain is strictly
+positive whenever the nonnegative integrand is positive on a set of
+positive $P_Q$-probability.
+
+In particular, suppose a measurable region $\mathcal Q_+\subseteq\mathcal Q$ and
+constants $\alpha,r,b,\gamma>0$ satisfy $P_Q(\mathcal Q_+)\geq\alpha$ and, for
+almost every $q\in\mathcal Q_+$,
+\[
+\Delta a_{j,t}(q)\geq r,\qquad
+1-p_j(q)\geq b,\qquad
+\prod_{i\neq j}s_{i,t}(q)\geq\gamma.
+\]
+The integrand on that region is at least $rb\gamma$, so
+\begin{equation}
+\operatorname{Acc}^{\mathrm{sol}}_{t+1}
+-\operatorname{Acc}^{\mathrm{sol}}_t
+\geq\alpha r b\gamma>0.
+\label{eq:reuse-quantitative-gain}
+\end{equation}
+The empty product is one when $m=1$.
+
+\paragraph{Imperfect supported use.}
+The product and gain calculations also apply when the supported route
+has a registered measurable success kernel $w_i:\mathcal Q\to[0,1]$
+instead of certainty:
+\[
+P_t(E_{i,t}\mid\mathcal H_{i-1,t},M_{i,t}=1)=w_i(Q)
+\quad\text{on }C_{i-1,t}.
+\]
+This replaces the perfect-supported-route premise; the valid interfaces,
+fallback, routing, continuation, and budget conditions remain. Require
+the same $w_i$ at every registered valid history across the compared
+controllers. Then
+\begin{equation}
+s_{i,t}(q)=p_i(q)+a_{i,t}(q)\bigl(w_i(q)-p_i(q)\bigr).
+\label{eq:reuse-imperfect-stage-reliability}
+\end{equation}
+If $w_i(q)\geq p_i(q)$, increasing coverage is beneficial in the same
+sense, with $w_j-p_j$ replacing $1-p_j$ in the gain formula. Where
+$w_i<p_i$, additional supported use can be harmful. Admission tests
+alone do not establish this comparison of conditional kernels.
+
+\paragraph{Expected accuracy along the idealized sequence.}
+
+Suppose the model's premises hold for countably many releases on the
+same task law, with the same finite stage decomposition and fallback
+functions. Each $a_{i,t}(q)$ is bounded and nondecreasing in $t$, so it
+has a measurable limit $a_{i,\infty}(q)$ almost everywhere. The finite
+success product converges pointwise and stays in $[0,1]$. Dominated
+convergence therefore gives
+\begin{equation}
+\operatorname{Acc}^{\mathrm{sol}}_t
+\uparrow\operatorname{Acc}^{\mathrm{sol}}_{\infty}
+:=\mathbb E_Q\!\left[
+\prod_{i=1}^{m}
+\left(p_i(Q)+a_{i,\infty}(Q)(1-p_i(Q))\right)\right].
+\label{eq:reuse-accuracy-limit}
+\end{equation}
+The gains telescope:
+\[
+\sum_{t=0}^{\infty}
+\left(\operatorname{Acc}^{\mathrm{sol}}_{t+1}
+-\operatorname{Acc}^{\mathrm{sol}}_t\right)
+=\operatorname{Acc}^{\mathrm{sol}}_{\infty}
+-\operatorname{Acc}^{\mathrm{sol}}_0
+\leq1-\operatorname{Acc}^{\mathrm{sol}}_0.
+\]
+The limiting accuracy need not be one.
+
+This is expected accuracy under one task law, not a monotone sequence of
+binary outcomes on different questions. The same limit argument applies
+to stable imperfect-use kernels $w_i\geq p_i$, replacing $1-p_i$ by
+$w_i-p_i$. Adaptive changes to the kernels or stage decomposition are
+outside this comparison.
+
+\subsubsection{Complementarity of stage coverage}
+\label{subsubsec:reuse-complementarity}
+
+Consider the imperfect-use model, including perfect use as $w_i=1$.
+Fix $m\geq2$, the common task law, and all valid-interface kernels
+$p_i,w_i$ with $w_i\geq p_i$. For a measurable coverage profile
+$a=(a_1,\ldots,a_m)$, write
+\[
+s_i^a(q):=p_i(q)+a_i(q)(w_i(q)-p_i(q)),
+\qquad
+\operatorname{Acc}^{\mathrm{sol}}[a]
+:=\mathbb E_Q\!\left[\prod_{k=1}^{m}s_k^a(Q)\right].
+\]
+Choose distinct stages $i,j$ and measurable increments
+$0\leq\Delta a_i\leq1-a_i$, $0\leq\Delta a_j\leq1-a_j$.
+Let $a^{(i)}$, $a^{(j)}$, and $a^{(ij)}$ increase only coordinate $i$,
+only $j$, or both. All four profiles must be realized by controllers
+within the same $B$, with the displayed conditional kernels and
+continuation mechanisms preserved. Define
+\[
+d_i(q):=\Delta a_i(q)(w_i(q)-p_i(q)),
+\qquad
+d_j(q):=\Delta a_j(q)(w_j(q)-p_j(q)).
+\]
+The exact finite-difference identity is
+\begin{equation}
+\begin{split}
+&\operatorname{Acc}^{\mathrm{sol}}[a^{(ij)}]
+-\operatorname{Acc}^{\mathrm{sol}}[a^{(i)}]
+-\operatorname{Acc}^{\mathrm{sol}}[a^{(j)}]
++\operatorname{Acc}^{\mathrm{sol}}[a]\\
+&\qquad=\mathbb E_Q\!\left[
+d_i(Q)d_j(Q)\prod_{k\notin\{i,j\}}s_k^a(Q)\right]\geq0.
+\end{split}
+\label{eq:reuse-coverage-complementarity}
+\end{equation}
+For each question, expand the four products and cancel their common
+terms; the remaining factor is
+$d_i(q)d_j(q)\prod_{k\notin\{i,j\}}s_k^a(q)$. Integration proves the
+identity. The inequality is strict exactly when this integrand is
+positive on a set of positive task probability; an empty product is one.
+As with the stage-product derivation, independent stage errors are not
+required.
+
+Thus the marginal accuracy gain from improving stage $i$ is no smaller
+after stage $j$ has improved. Accuracy is affine in each coverage
+function separately, with the others fixed. For scalar coverage
+coordinates on a feasible product domain, the nonnegative mixed
+differences are the usual supermodularity property
+\citep[Section~2.6.1]{topkis1998supermodularity}. The finite-difference
+form accommodates query-dependent coverage directly.
+
+This complementarity concerns different stages with overlapping useful
+scope and viable remaining stages. It need not hold between arbitrary
+motifs: two motifs covering the same stage can be substitutes, and
+disjoint question scopes can give zero cross-effect. Changes that alter
+fallback reliability, retrieval, supported kernels, or resources do not
+automatically satisfy the four-profile comparison.
+
+\paragraph{Admission order and cumulative accuracy.}
+If different admission orders produce the same final coverage and
+conditional mechanisms, their final accuracy is equal by the product
+formula. For an order $\sigma$, let $a^{\sigma,t}$ be its profile after
+admission $t$ and let $n_t$ questions be answered under that profile.
+If each question has the declared task and execution marginals, the
+expected total number of fully correct solutions is
+\begin{equation}
+J(\sigma):=\sum_{t=1}^{T}n_t
+\operatorname{Acc}^{\mathrm{sol}}[a^{\sigma,t}].
+\label{eq:reuse-order-cumulative-accuracy}
+\end{equation}
+Linearity of expectation suffices; no independence across these uses is
+needed. Equal final accuracy does not determine $J(\sigma)$.
+
+\paragraph{Induced full-solution log loss.}
+\label{subsubsec:reuse-log-loss}
+For the implemented stage controller, define
+\begin{equation}
+\mathcal L_t^{\mathrm{sol}}
+:=\mathbb E_Q[-\log_2 S_t^{\mathrm{sol}}(Q)]
+=\mathbb E_Q\!\left[\sum_i-\log_2 s_{i,t}(Q)\right].
+\label{eq:reuse-induced-log-loss}
+\end{equation}
+This loss is nonincreasing under pointwise success improvement and strictly
+decreases if the initial loss is finite and success improves on a set of
+positive probability. Let $v_t(\cdot\mid q)$ be the induced distribution
+after mapping invalid records to $\bot$ and valid records to their
+canonical answer. Then $v_t(Z\mid Q)=S_t^{\mathrm{sol}}(Q)$, so
+\begin{equation}
+\mathcal L_t^{\mathrm{sol}}
+=\mathbb E_Q D_{\mathrm{KL}}\!\left(\delta_Z\,\middle\|\,v_t(\cdot\mid Q)\right).
+\label{eq:reuse-log-loss-kl}
+\end{equation}
+This is an induced expected log loss, not a prediction the controller must
+report or the optimum over a budgeted predictive family. Ordering this
+loss need not order average full-solution accuracy.
+
+
+\subsection{Restricted Risk for Versioned Systems}
+\label{subsec:restricted-risk}
+
+Real revisions need not satisfy the stage model's preservation assumptions.
+We distinguish implemented risk, family-optimal risk, and their
+difference, the realization gap. Fix the common task law $P_{Q,Y}$,
+registered canonicalizer, and terminal record space $\mathcal O$.
+Canonical loss is
+\begin{equation}
+\ell^{\mathrm{can}}(q,y,o)
+:=
+\mathbf 1\!\left\{
+c_q\!\left(\operatorname{ans}(o)\right)\neq c_q(y)
+\right\}.
+\label{eq:versioned-canonical-loss}
+\end{equation}
+The full-solution loss is
+Equation~\eqref{eq:theory-full-solution-loss}. Throughout this
+subsection, $\eta\in\{\mathrm{can},\mathrm{sol}\}$ selects the endpoint.
+The pointwise ordering $\ell^{\mathrm{can}}\leq\ell^{\mathrm{sol}}$ does not
+order changes in the corresponding risks across policies.
+
+For release $S_t$ in execution regime $\gamma$, retain the realized
+state $s_t$, budget $B_{t,\gamma}$, and environment $\mathsf E_{t,\gamma}$.
+Write $\mathsf E_{\mathrm{eval}}$ for a separately standardized environment.
+Let
+\begin{equation}
+\Pi_{t,\gamma}^{\mathrm{dec}}
+:=
+\Pi_{s_t,B_{t,\gamma},\mathsf E_{t,\gamma},P_{Q,Y}}^{\mathrm{dec}}
+\end{equation}
+be the registered nonempty family. The policy construction of
+Section~\ref{subsubsec:acceptance-set-accessibility} gives each $\pi$ its own law
+$P_{t,\gamma}^{\pi}$ and terminal record $O_{t,\gamma,\pi}$, with common
+marginal $P_{Q,Y}$.
+
 Define
-\[
-  T_0(\tau,\delta)\;=\;
-  \frac{2^{d}}{\lambda\,\nu_d}\,
-  \tau^{-d}\,
-  \Bigl[d\log\!\bigl(D/\tau\bigr)+\log(1/\delta)\Bigr],
-  \qquad
-  \nu_d=\frac{\pi^{d/2}}{\Gamma(d/2+1)}.
-\]
-Then, for any confidence level $0<\delta<1$ and all $T\ge T_0$,
-\[
-  \Pr\!\Bigl[\,|M_T|\;\ge\;
-        \tfrac12\,\nu_d^{-1}D^{-d}\,\tau^{-d}\Bigr]
-  \;\ge\;1-\delta.
-\]
-In particular, under full-support i.i.d.\ traffic the memory size scales
-\(\Theta(\tau^{-d})\) with high probability.
-\end{lemma}
+\begin{align}
+r_{t,\gamma}^{\eta}(\pi)
+&:=
+\mathbb E_{P_{t,\gamma}^{\pi}}\!
+\left[\ell^\eta(Q,Y,O_{t,\gamma,\pi})\right],
+\notag\\
+R_{t,\gamma}^{\star,\eta}
+&:=
+\inf_{\pi\in\Pi_{t,\gamma}^{\mathrm{dec}}}
+r_{t,\gamma}^{\eta}(\pi).
+\label{eq:restricted-optimal-risk}
+\end{align}
+Let
+$\pi_{t,\gamma}^{\mathrm{impl}}\in\Pi_{t,\gamma}^{\mathrm{dec}}$
+be the policy fixed by the release and execution manifest. Put
+\begin{equation}
+R_{t,\gamma}^{\eta}
+:=r_{t,\gamma}^{\eta}(\pi_{t,\gamma}^{\mathrm{impl}}),
+\qquad
+\varepsilon_{t,\gamma}^{\eta}
+:=R_{t,\gamma}^{\eta}-R_{t,\gamma}^{\star,\eta}\geq0.
+\label{eq:version-realization-gap}
+\end{equation}
+For compatibility with the canonical empirical summaries below,
+unadorned $R_{t,\gamma}^{\star}$, $R_{t,\gamma}$, and
+$\varepsilon_{t,\gamma}$ abbreviate their $\eta=\mathrm{can}$
+instances. The canonical optimum is the regime-specific
+$R_{s,B}^{\star,\mathrm{can}}$ above. The full-solution optimum uses
+its own loss and does not inherit the finite numerical calibration
+without the additional full-solution closure premises.
 
-\begin{proof}[Sketch]
-1.~Maximal \(3\tau\)-packing.\footnote{Using \(3\tau\) rather than \(\tau\) only
-shrinks the packing constant by \(3^{-d}\); the \(\Theta(\tau^{-d})\) scaling
-is unaffected.}
-Let \(\{c_i\}_{i=1}^{m}\subset\mathcal Q\) be maximal with pairwise
-distances \(>3\tau\).  Axis‑aligned cubes of side \(3\tau/\sqrt d\) give
-\(m\ge\alpha_d(D/\tau)^d\) with \(\alpha_d=3^{-d}2^{-d}\).
+When the common task law is denoted by $\mathcal P$, we may write
+$R_{\mathcal P,\gamma}^{\eta}(S_t):=R_{t,\gamma}^{\eta}$.
+If the same release is executed under branch-, episode-, time-, or
+provider-specific kernels, those indices must be retained. A release
+label alone does not determine a population risk.
 
-\noindent
-2.~Disjoint balls and guaranteed insertion.  
-Set \(B_i=B(c_i,\tfrac{\tau}{2})\).  
-For any query \(q_t\in B_i\) and any prior memory point \(m\in B_j\;(j\neq i)\),
-\[
-\lVert q_t-m\rVert
-\;>\; 3\tau-\tfrac{\tau}{2}-\tfrac{\tau}{2}
-\;=\;2\tau>\tau,
-\]
-so the insert-iff-distance \(>\tau\) rule is automatically satisfied.
-The
-balls are disjoint and lie inside \(\mathcal Q\).
+For either endpoint and any two releases evaluated under the common
+task law and the same registered regime, substituting
+$R_{u,\gamma}^{\eta}=R_{u,\gamma}^{\star,\eta}
++\varepsilon_{u,\gamma}^{\eta}$ for $u\in\{j,t\}$ gives
+\begin{equation}
+R_{j,\gamma}^{\eta}-R_{t,\gamma}^{\eta}
+=
+\left(R_{j,\gamma}^{\star,\eta}
+-R_{t,\gamma}^{\star,\eta}\right)
++
+\left(\varepsilon_{j,\gamma}^{\eta}
+-\varepsilon_{t,\gamma}^{\eta}\right).
+\label{eq:versioned-risk-accounting}
+\end{equation}
 
-\noindent
-3.~Uniform hit probability.
-By the density lower bound, each ball has
-$p_\tau=\lambda\nu_d2^{-d}\tau^{d}$
-probability mass; the value is the same for every $i$.
+Equation~\eqref{eq:versioned-risk-accounting} is an accounting identity,
+not an identified causal decomposition. If interaction environments
+differ, the optimal-risk difference is indexed by both family and
+environment. A release-only interpretation requires a standardized
+environment or an identifying design. If task laws, budgets, or
+endpoint definitions change, separately indexed arithmetic identities
+still hold, but they no longer compare the same evaluation problem.
 
-\noindent
-4.~Empty-ball tail.
-$\Pr(B_i\text{ empty})=(1-p_\tau)^T\le e^{-p_\tau T}$
-(using $\log(1-x)\le -x$).  Choosing $T\ge T_0$
-forces $e^{-p_\tau T}\le\delta/m$.
+Under its preservation assumptions, the stage model directly orders
+implemented full-solution risks. In general, the realization gap can
+increase even as the family optimum improves. The frozen panel does not identify the optimum and gap separately.
 
-\noindent
-5.~Union bound and memory lower bound.  
-With probability \(\ge 1-\delta\) every \(B_i\) is hit at least once.
-If the first hit is accepted, it is written to memory; if it is rejected, the
-blocking memory point \(m\) satisfies
-\(\lVert m-c_i\rVert<1.5\,\tau\) and therefore lies in the expanded ball
-\(\tilde{B}_i:=B(c_i,1.5\,\tau)\).
-Because the \(\tilde{B}_i\) are disjoint (centre separation \(>3\tau\)),
-each centre still accounts for one distinct stored point, so
-\(|M_T|\ge m\ge\alpha_d(D/\tau)^d\).
-\end{proof}
+\subsection{Frozen-Panel Estimands}
+\label{subsec:panel-estimands}
+
+Each question is scheduled in the populated-store, empty-store, and direct
+one-call arms (Section~\ref{subsec:panel-arms}). For arm $j$, let
+$\mathcal I_j$ consist of the question indices $i$ whose cells in that arm
+are launched, analysis-valid, and target-loss-eligible, with a sealed
+solver terminal action $O_{i,j}$.
+Write $\ell_{i,j}^{\mathrm{can}}=\ell^{\mathrm{can}}(Q_i,Y_i,O_{i,j})$.
+A sealed solver no-answer incurs loss one on this set; a cell without a
+sealed solver terminal action has no ordinary loss. The descriptive arm
+risk is the mean canonical loss over $\mathcal I_j$. On
+$\mathcal I_{j,k}:=\mathcal I_j\cap\mathcal I_k$, the observed paired
+correctness difference favoring $j$ is
+\begin{equation}
+\widehat\Delta_{j:k}^{\mathrm{can}}
+:=
+\frac{1}{|\mathcal I_{j,k}|}
+\sum_{i\in\mathcal I_{j,k}}
+\bigl[\ell_{i,k}^{\mathrm{can}}-\ell_{i,j}^{\mathrm{can}}\bigr].
+\label{eq:panel-paired-contrast}
+\end{equation}
+Populated versus empty is primary for canonical correctness and solve-time
+resources; the two comparisons with the direct arm are secondary. Each
+correctness contrast uses its own pair intersection. Empty-denominator summaries
+are undefined. Paired solve-time resource comparisons use separate,
+coordinate-specific sets with comparable, available measurements in both
+arms. Full-solution summaries retain the same eligible correctness pairs
+and report completion ranges for unresolved outcomes. The planned reports
+and noncompletion sensitivities are specified in
+Section~\ref{subsec:panel-outcomes}.
+
+\subsection{Accumulation, Order, and Adaptive Path Dependence}
+\label{subsec:adaptive-path-dependence}
+
+Unlike the fixed stage mechanisms in Section~\ref{subsubsec:reuse-complementarity}, adaptive revisions can change the artifacts, controller, or continuation resources. For a fixed artifact tuple in a counterfactual ensemble, let
+
+\begin{equation}
+\widetilde Z^\star
+:=
+c_{\widetilde Q^\star}(\widetilde Y^\star)
+\end{equation}
+
+be the finite canonical target for a future task, and let $G_1,\ldots,G_T$ be persistent support objects. For a permutation $\sigma$, write $G_{\sigma(1:t)}=(G_{\sigma(1)},\ldots,G_{\sigma(t)})$. The standard chain rule \citep[Section~2.5]{cover2006elements} gives
+
+\begin{align}
+I\!\left(
+\widetilde Z^\star;
+G_{\sigma(1:t)}
+\,\middle|\,
+\widetilde Q^\star,\Theta
+\right)
+&=
+\sum_{r=1}^{t}
+I\!\left(
+\widetilde Z^\star;
+G_{\sigma(r)}
+\,\middle|\,
+\widetilde Q^\star,\Theta,
+G_{\sigma(1:r-1)}
+\right).
+\label{eq:artifact-information-chain-rule}
+\end{align}
+
+The sum is nondecreasing in the prefix length. If orders expose the same final tuple up to permutation, the endpoint information is order-invariant, though increments can differ.
+
+That endpoint statement need not apply to adaptive development, whose artifacts and revisions can depend on earlier observations. If a counterfactual order analysis additionally specifies an updater $\mathfrak U_t$ for every admissible history and order, then for a hypothetical order $\sigma$ let $\mathcal H_t^\sigma$ denote the post-seal episode information made available to that updater after item $\sigma(t)$, including the permitted reference, canonical adjudication, diagnostic record, tests, and human decisions. One may then write schematically
+
+\begin{align}
+\Delta_t^\sigma
+&=
+\mathfrak U_t\!\left(
+S_{t-1}^\sigma,
+\mathcal H_t^\sigma
+\right),
+\notag\\
+S_t^\sigma
+&=
+\operatorname{Freeze}\!\left(
+S_{t-1}^\sigma\oplus\Delta_t^\sigma
+\right).
+\label{eq:adaptive-path}
+\end{align}
+
+Order may change the realized artifacts and code, admissible policies,
+execution environment, or realization gap. A study of adaptive development
+would need its own registered feedback rules; equal store hashes do not
+identify equal system states or induced laws.
+
+The frozen panel does not run an updater $\mathfrak U_t$ or compare
+alternative admission orders. On the operational FormulaReasoning task law,
+$Z=c_Q(Y)$ is determined by $Q$, so any jointly defined artifact packet
+$G$ satisfies
+
+\begin{equation}
+I(Z;G\mid Q)=0.
+\end{equation}
+
+This is compatible with the computational gain in Section~\ref{subsec:verified-procedural-growth}.
+
+\subsection{Prospective Resource and Lifecycle Accounting}
+\label{subsec:adaptive-resource-accounting}
+
+The accounting seal and reporting cutoff define the physical study cohort
+(Sections~\ref{subsec:panel-registration} and~\ref{subsec:ledger-resources}).
+For each instrumented event $e$ in that cohort, let
+\begin{equation}
+\mathbf r_e\in\mathbb R_+^{d_{\mathrm{res}}},
+\qquad
+\mathbf R(\mathcal E'):=\sum_{e\in\mathcal E'}\mathbf r_e .
+\label{eq:event-resource-total}
+\end{equation}
+The vector uses registered additive native coordinates, not a single
+cost unit. The ledger records failed and prelaunch work when performed;
+an unperformed action creates no event. Unknown coordinates are not
+zero, and elapsed time and peak storage are not additive event totals.
+
+For the disjoint adaptation, evaluation, deployment and overhead scopes,
+\begin{equation}
+\mathbf R_{\mathrm{study}}^{\mathrm{phys}}
+=\mathbf R(\mathcal E_{\mathrm{adapt}})
++\mathbf R(\mathcal E_{\mathrm{eval}})
++\mathbf R(\mathcal E_{\mathrm{deploy}})
++\mathbf R(\mathcal E_{\mathrm{over}}).
+\label{eq:physical-study-resources}
+\end{equation}
+Membership uses the registered dispatch/start time $t_e\leq T_{\mathrm{report}}$,
+not when usage settles. Count each physical event once; later
+reconciliation or analytical reuse does not retag it. Uninstrumented
+provider work lies outside the measurement boundary.
+
+For $N\geq1$ actual uses of frozen $S_t$, let
+$\mathcal E_{\mathrm{deploy},t}^{(N)}$ contain the logged use events and
+their allocated setup, hosting, maintenance, storage and teardown, counting
+shared events once. With
+$\mathcal E_{\mathrm{adapt},\leq t}$ the in-boundary adaptation before
+$S_t$ froze, define
+\begin{align}
+\mathbf R_{\mathrm{pros\text{-}life},t}(N)
+&=\mathbf R(\mathcal E_{\mathrm{adapt},\leq t})
++\mathbf R(\mathcal E_{\mathrm{deploy},t}^{(N)}),
+\label{eq:prospective-lifecycle-resources}\\
+\overline{\mathbf R}_{\mathrm{pros\text{-}life},t}(N)
+&=\mathbf R_{\mathrm{pros\text{-}life},t}(N)/N.
+\label{eq:average-prospective-lifecycle-resources}
+\end{align}
+Forecast uses are projections, not observations or evaluation relabelled
+as deployment. A full historical total additionally includes
+$\mathbf R_{\mathrm{hist}}$, the resources used to reach $S_0$;
+unrecorded coordinates remain unknown.
+
+A dated valuation may translate selected coordinates into common units:
+\begin{equation}
+C^\lambda(\mathcal E')
+:=\operatorname{Val}_\lambda(\mathbf R(\mathcal E')),
+\qquad
+C_t^\lambda:=C^\lambda(\mathcal E_{\mathrm{adapt},\leq t}).
+\label{eq:resource-valuation-map}
+\end{equation}
+For linear pricing the valuation is $\mathbf p_\lambda^\top\mathbf r$;
+native quantities, actual charges and imputed effort remain separate.
+For policy attribution, use
+\begin{equation}
+\mathbf R_p^{\mathrm{attr}}:=\sum_{e\in\mathcal E}w_{p,e}\mathbf r_e,
+\qquad w_{p,e}\in\{0,1\},
+\label{eq:policy-attributed-resources}
+\end{equation}
+where $\mathcal E$ is the full cohort and $w_{p,e}$ marks events required
+by policy $p$. Shared work may enter multiple policy totals but never
+multiple physical totals. For unexecuted policies, required events and
+their costs are counterfactual premises. The theory assumes no universal
+information--cost bridge, and observed loss--resource pairs do not
+establish a production frontier.
+
+\subsubsection{Conditional lifecycle value of reuse}
+\label{subsubsec:reuse-lifecycle-value}
+
+Fix two releases from the idealized reuse comparison, evaluated under
+its common task law, runtime budget, and registered interaction
+conditions. Write
+\begin{equation}
+\Delta_t^{\mathrm{sol}}
+:=\operatorname{Acc}^{\mathrm{sol}}_{t+1}
+-\operatorname{Acc}^{\mathrm{sol}}_t
+\geq g,
+\qquad g:=\alpha r b\gamma>0,
+\label{eq:lifecycle-accuracy-premise}
+\end{equation}
+when the strict-gain conditions in
+Equation~\eqref{eq:reuse-quantitative-gain} hold. The same calculation
+below applies to any independently justified uniform lower bound $g$
+on the expected per-question gain.
+
+Consider $N\geq1$ future questions evaluated under those comparison
+conditions. Let $I_{u,n}^{\mathrm{sol}}$ indicate full-solution success
+for release $u\in\{t,t+1\}$ on question $n$, and let
+\begin{equation}
+D_N:=\sum_{n=1}^{N}
+\left(I_{t+1,n}^{\mathrm{sol}}-I_{t,n}^{\mathrm{sol}}\right).
+\label{eq:lifecycle-additional-solutions}
+\end{equation}
+This is the signed difference in the number of fully correct solutions
+under a joint comparison with the specified marginals. Linearity of
+expectation gives
+\begin{equation}
+\mathbb E[D_N]=N\Delta_t^{\mathrm{sol}}\geq Ng.
+\label{eq:lifecycle-expected-gain}
+\end{equation}
+Independence across questions or between releases is unnecessary for
+this expectation identity. The required marginal success probabilities
+must nevertheless remain those of the declared comparison; a changing
+task mix or execution regime requires corresponding indexed gains.
+
+Fix a dated valuation scenario $\lambda$ and a comparator with the same
+cost boundary. Let $\Delta C_N^\lambda$ be the integrable incremental valued
+lifecycle cost of using the revised release for this cohort. Costs are
+valued for each alternative before taking their difference, so a
+nonlinear valuation need not be applied to a resource-vector difference.
+Include incremental construction and admission work, unsuccessful
+development, retrieval, instantiation, execution, runtime checking, and
+maintenance within the declared boundary. Shared physical work is
+counted once; historical common costs cancel only when they are
+actually common to the specified alternatives.
+
+Suppose finite constants $F\geq0$ and $c_{\mathrm{use}}\in\mathbb R$
+satisfy the scenario's expected incremental cost bound
+\begin{equation}
+\mathbb E[\Delta C_N^\lambda]
+\leq F+Nc_{\mathrm{use}}.
+\label{eq:lifecycle-incremental-cost-premise}
+\end{equation}
+Here $F$ bounds incremental upfront work and $c_{\mathrm{use}}$ bounds
+expected incremental recurring cost per question over the declared
+horizon. The latter can be negative when saved baseline work exceeds
+added costs. Track framework construction, continuing engineering, and
+upkeep separately from store construction, admission and assurance, and
+upkeep. Report research-only costs separately. The lifecycle comparison
+includes only costs incremental to the specified alternative. Continuing
+costs must fit a justified recurring-cost bound or be retained explicitly
+over the declared workload and calendar horizon. Their cost per use is
+not assumed to decline as reuse accumulates, and the ledger does not by
+itself justify the affine bound.
+
+Let $v\geq0$ be the declared value of one additional fully correct
+solution, in the same units as valued cost. Under this linear value
+scenario, define
+\begin{equation}
+\operatorname{NetValue}_N^\lambda
+:=vD_N-\Delta C_N^\lambda.
+\label{eq:lifecycle-net-value-definition}
+\end{equation}
+Combining Equations~\eqref{eq:lifecycle-expected-gain}
+and~\eqref{eq:lifecycle-incremental-cost-premise} gives
+\begin{equation}
+\mathbb E[\operatorname{NetValue}_N^\lambda]
+\geq N\bigl(vg-c_{\mathrm{use}}\bigr)-F.
+\label{eq:lifecycle-net-value-bound}
+\end{equation}
+If $vg>c_{\mathrm{use}}$, a sufficient expected break-even condition is
+\begin{equation}
+N\geq\left\lceil\frac{F}{vg-c_{\mathrm{use}}}\right\rceil,
+\qquad N\in\{1,2,\ldots\},
+\label{eq:lifecycle-break-even}
+\end{equation}
+provided the gain and cost premises hold through that horizon. This
+certifies nonnegative expected incremental value under the scenario.
+It is a sufficient count, not the optimal count or a probability
+guarantee. A positive margin is needed to recover a positive upfront
+cost through this bound. In the boundary case $F=0$ and
+$vg=c_{\mathrm{use}}$, the bound is already zero for every $N\geq1$.
+When the lower bound remains negative, it cannot certify break-even,
+but it does not establish an actual loss; the true gain may exceed $g$
+or the true cost may be below its bound.
 
 
-\paragraph{Discussion — from tightness to the trilemma.}
-Lemma~\ref{lem:2} caps memory by $O(\tau^{-d})$ for any query
-sequence.  Lemma~\ref{lem:3} shows that, under full-support
-i.i.d.\ traffic, the same $\Theta(\tau^{-d})$ rate is unavoidable.
-Together with the Fano-style information bound in
-Lemma~\ref{lem:ErrLower} we now have two orthogonal “laws of friction”:
+For an order $\sigma$ generated by a specified updater, let
+$\Delta_{\sigma,n}^{\mathrm{sol}}$ be the expected accuracy gain over a
+declared baseline at use $n$, and let $\Delta C_\sigma^\lambda(N)$
+include incremental lifecycle costs through that horizon. Then
 
-\begin{itemize}\setlength\itemsep{2pt}
-\item[\textbullet] Information ledger.
-  To keep transcripts short, the validator must tolerate a
-  Fano error floor.  
-\item[\textbullet] Memory ledger.
-  At granularity $\tau$ it must provision
-  $\Theta(\tau^{-d})$ precedent cells—no compression trick beats this
-  when queries explore the space fully.
-\end{itemize}
-
-\noindent
-What remains open—and is precisely what the next two conjectures tackle—is a
-joint lower bound that couples both ledgers plus the escalation
-(human-minutes) ledger when queries arrive in an open-world, potentially
-adaptive fashion.  The conjectures formulate that missing link.
+\begin{equation}
+\mathbb E[\operatorname{NetValue}_\sigma^\lambda(N)]
+=v\sum_{n=1}^{N}\Delta_{\sigma,n}^{\mathrm{sol}}
+-\mathbb E[\Delta C_\sigma^\lambda(N)].
+\label{eq:order-cumulative-net-value}
+\end{equation}
+Equation~\eqref{eq:reuse-order-cumulative-accuracy} supplies the accuracy term under the stage model. Costs, admission durations, and task mixes can change the ranking even at equal endpoint accuracy.
 
 
+A shared procedural commons additionally requires cross-user applicability, sound governance, manageable correlated failures, and sufficient reuse to cover continuing assurance and maintenance.
 
-\subsection{Core Conjectures}
-\label{sec:conjectures}
+\bibliography{refs}
+\bibliographystyle{tmlr}
 
-\newtheorem{conjecture}{Conjecture}
-\begin{conjecture}[Validation trilemma]\label{conjecture1}
-Let $\mathcal{S}=\langle s_1,\dots,s_T\rangle$ be an open-world data stream
-whose source has Shannon entropy rate at least $h$ bits per symbol
-(equivalently, $H(\mathcal S_{1:T})\ge hT$).
-For any system that\\[0.1em]
-\hspace*{1.5em}(i) stores at most $B$ bytes of persistent precedent and\\[0em]
-\hspace*{1.5em}(ii) budgets at most $\kappa$ bits of external validation per $N$ symbols,\\
-the prequential regret after it consumes $B$ bytes satisfies
-\[
-   R(B)\;\;\ge\;\;f\bigl(h,\kappa,B\bigr),
-\]
-for some monotone $f$ (non-increasing in $\kappa$, non-decreasing in $h$).
-\end{conjecture}
-
-\begin{conjecture}[No-free-lunch verifier]\label{conjecture2}
-Under the same entropy assumption,
-any fully automatic validator $V_\theta$ that never escalates to humans
-must either
-\begin{enumerate}[label=(\roman*)]
-\item mis-accept adversarially crafted claims with probability at least~$\varepsilon$, or
-\item write an unbounded amount of new precedent as $T\to\infty$.
-\end{enumerate}
-\end{conjecture}
-
-
-\begin{tcolorbox}[title=Falsify-Us]
-  Build an agent that—under the protocol of Section~\ref{sec:framework}—keeps
-  \begin{itemize}
-    \item cumulative error $\leq \varepsilon|Q|$
-    \item total precedent $\leq \kappa|Q|$
-    \item total human-escalation cost $\leq \beta|Q|$
-  \end{itemize}
-  for arbitrarily long open-world data streams $S$.
-\end{tcolorbox}
-
-\section{Future Work}
-\label{sec:conclusion}
-Breaking Conjecture 2 requires automating $V_\theta$ without humans. Another open direction is a principled pruning policy that minimises regret while keeping \(\kappa_{\text{rebuild}}\) finite.
-
-%========================================================
 \appendix
-\section{Limitations, Testability \& Anticipated Objections}
-\label{app:limits}
-%========================================================
 
-\subsection{\quad Degrees-of-Freedom That Threaten Falsifiability}
-\label{sec:knobs}
+\section{Prospective FormulaReasoning Frozen Three-Arm Panel}
+\label{sec:panel-design}
 
-\begin{center}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{|l|p{0.67\linewidth}|}
-\hline
-\textbf{Control knob} & \textbf{Risk if left unrestricted}\\ \hline
-\texttt{validation\_preference} (accuracy$\leftrightarrow$speed)
-    & Post-hoc tuning can guarantee perfect scores by cranking friction to~\(\infty\).\\ \hline
-\texttt{confidence\_threshold}
-    & Dropping the bar lets the system refuse hard queries instead of failing.\\ \hline
-Human override & Oracle patches hide systematic weaknesses; variance unbounded.\\ \hline
-Evolving memory store & If the FAISS/Parquet index grows during test, the model can memorise the benchmark.\\ \hline
-\end{tabular}
-}
-\end{center}
+The proposed study evaluates access to one fixed procedural store at solve
+time. The intended panel size is 100 questions, conditional on verifying
+the final eligible roster and count and completing prospective registration.
+The panel contains no adaptation or revision stage. This is a protocol
+design, not a registration or a report of prospective outcomes.
 
-Unless these knobs are frozen, the framework is empirically unfalsifiable.
+\subsection{Registration and Access Boundary}
+\label{subsec:panel-registration}
 
-%--------------------------------------------------------
-\subsection{\quad Benchmark Protocol}
-\label{app:benchmark}
-%--------------------------------------------------------
+A dated first seal fixes the accounting boundary, dataset and eligibility
+rules, exposure audit, sampling and arm-order procedures, releases and
+resource limits, numerical and solution contracts, access authority,
+stopping and sealing rules, and planned analyses before study-specific
+reference inspection. The second seal commits the realized eligible roster,
+order, manifests, public metadata, and privately verified references produced
+under those rules before any scheduled solver execution. Reference
+inspection does not permit changing sealed constants or inspecting
+prospective outputs. Missing prerequisites stop the design before execution;
+material amendments require a dated successor protocol and preserve
+prior records and expenditure. Appendix~\ref{app:ledgers-manifest} specifies
+the manifests and ledgers.
 
-Because precedent management is the model's hallmark, a static snapshot is not enough; a
-prequential (streaming) phase measures learning velocity under a cost cap.
+Conformance tests use permitted non-panel examples and cover the numerical
+evaluator, terminal interface, and derivation rubric. Keep references,
+exposure decisions, unreleased inputs, and allocation outside development
+and runtime. The question and shared public metadata enter the selected
+isolated runtime only at the scheduled launch. No live operator assistance,
+in-panel tuning, outcome-driven replacement, or return of panel evidence
+into any scheduled arm is allowed.
 
-\begin{center}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{|l|l|l|l|}
-\hline
-\textbf{Phase} & \textbf{Frozen} & \textbf{Allowed} & \textbf{Metric}\\ \hline
-Phase 1: Cold-start snapshot &
-\parbox{0.22\linewidth}{Validation policy\\confidence \& escalation rules initial memory \(M_0\)} &
-No index writes &
-Accuracy\(_0\), latency\(_0\) at cost\(=0\)\\ \hline
-Phase 2: Streaming (\(N\) batches) &
-Policy still fixed &
-\parbox{0.3\linewidth}{System may add / merge precedents; every write logged and charged (bytes + rebuild + human-minutes, \(\kappa_{\text{human}}{=}0\) if fully automated)} &
-Area under curve: error vs.\ cumulative friction cost \\ \hline
-\end{tabular}
-}
-\end{center}
+\subsection{Panel Eligibility and Reference-Isolated Adjudication}
+\label{subsec:panel-question-sets}
 
-\paragraph{Rules.}
-\begin{enumerate}\itemsep=2pt
-\item \textbf{Cost ledger:} each write incurs
-\[
-\WriteCost_t \;=\; \sum_i \kappa_i\,c_{i,t},\qquad
-\text{unused terms may take }\kappa_i=0.
-\]
-\item \textbf{Delayed grading:} batch \(k\) is scored before the system sees batch \(k{+}1\).
-\item \textbf{Full disclosure:} publish the write log, cost ledger and final memory snapshot so any team can replay the run.
+Register the exact FormulaReasoning release, repository revision, splits,
+file hashes, provenance, sampling rule, and any strata before drawing
+the panel \citep{li2026formulareasoning}. Apply an outcome-blind exposure
+census to available notebooks, run artifacts, caches, prompts, diagnostic
+logs, tests, and motif/store provenance. Exclude known development,
+tuning, and certification questions and their direct source, generated,
+and template siblings under the registered dependence-family rule.
+Record family identifiers, counts by stage, audit limitations, and
+possible remaining exposure. Shared formula families may remain and
+induce dependence; public benchmark use does not establish absence from
+pretraining or undocumented development. Overlap in reusable procedure
+scope is permitted; item storage and direct source leakage are not.
+
+\paragraph{Public inputs and verified references.}
+The custodian fixes finite public metadata $u(q)$ from named public fields
+or sealed reference-blind annotation before access to hidden reference
+values, programs, canonical labels, adjudication, or solver outputs.
+Keep annotation provenance and the frozen conflict rule. The metadata
+contains only the registered quantity kind, dimension, canonical unit,
+bare-number and missing-unit rules, and percentage--ratio scale. Supply
+the complete question, public metadata, and common output schema, unit
+vocabulary, and scale conventions identically to all arms. The finite
+terminal renderer uses only the public projection and the chosen label.
+Keep dataset, source, variant, template, allocation, reference, grading,
+and target identifiers in custodied ledgers; runtime items carry opaque cell
+identifiers and safe nonidentifying metadata. Keep scoring and runtime
+records in separate partitions, with disclosure under
+Appendix~\ref{app:panel-execution}.
+
+The output-blind custodian independently derives and verifies each typed
+reference. For item $i$, $Y_i=Y_i^{\mathrm{ver}}$ is the verified
+pre-canonical value; $Y_i^{\mathrm{pub}}$ remains a reconciliation field.
+Treat displayed numerals as exact task constants. Check formula, bound
+inputs, quantity kind, dimensions, units, and agreement with the
+published value using exact rational or decimal arithmetic or certified
+intervals. A coarse published value is never padded: recomputation
+must agree with its implied rounding cell under the frozen
+preallocation rule. Keep guard digits in the reference renderer and
+apply explicit problem rounding as part of the reference function,
+not as an item-specific canonicalization choice. A certified interval
+must determine a unique six-digit cell or establish an exact tie.
+Exclude candidates without a certified reference with reasons before
+allocation. Apply the registered sampling rule to eligible items,
+commit the roster before solver access, and report any shortfall;
+report 100 questions only if the committed count is 100.
+
+\paragraph{Exact numerical contract.}
+Freeze extraction, schema, and scorer before reference inspection and
+execution. The map $\operatorname{ans}$ reads only the registered
+terminal answer fields. It returns $\varnothing$ for a sealed solver
+no-answer, including a registered deferral, cap exhaustion, or handled
+runtime failure that seals such a disposition. Multiple candidate or
+extra answer-bearing fields are malformed; extraction does not choose
+a favorable value or promote an intermediate result. The same
+$c_q=\bar c_{u(q)}$ processes the raw answer and typed reference renderer
+using exact unit, scale, affine, and percentage--ratio conversions.
+Register the conversion factors, grammar, quantity kind, and
+absolute-temperature versus interval semantics. The scorer may not
+inspect a hidden value or reference program, execute task formulas,
+or choose item-specific precision, exponent bounds, or plausibility
+ranges.
+
+The primary precision is $p_{\mathrm{FR}}=6$ significant decimal digits.
+Normalize typed nonzero values to decimal scientific form, round once
+using round-to-nearest, ties-to-even, renormalize any significand carry,
+then check the global exponent interval $[e_{\min},e_{\max}]$. Do not
+use binary floating-point rounding. Signed zeros share one label;
+malformed, ambiguous, nonfinite, incompatible, and out-of-range
+outputs map to $\bot$, without clipping or replacing nonzero values
+with zero. Both exponent bounds are fixed from a publicly specified
+finite decimal representation before reference inspection. The
+execution manifest records bounds, associated exclusions, $K$ from
+Equation~\eqref{eq:theory-canonical-alphabet-size}, $\log_2(K-1)$,
+and the conditional $\Psi_K$ curve; it does not infer an empirical
+floor without an estimate of $A_{s,B}^{\mathrm{can}}$.
+Test cardinality, equivalent units, percentage--ratio and affine
+temperature forms, bare and missing units, trailing and signed zeros,
+rounding and ties, carry, exponent boundaries, and malformed,
+ambiguous, nonfinite, incompatible, and out-of-range forms.
+
+For each eligible item, $Z_i:=c_{Q_i}(Y_i)\neq\bot$. The primary score
+and answer-release flag are
+\begin{align}
+\operatorname{ok}^{\mathrm{can}}_i(o)
+&:=\mathbf1\{c_{Q_i}(\operatorname{ans}(o))=Z_i\},
+&
+\ell_i^{\mathrm{can}}(o)&:=1-\operatorname{ok}^{\mathrm{can}}_i(o),
+\label{eq:panel-item-loss}\\
+I_i^{\mathrm{ans}}(o)&:=\mathbf1\{\operatorname{ans}(o)\neq\varnothing\}.
+\notag
+\end{align}
+This is the item-level loss $\ell^{\mathrm{can}}(Q_i,Y_i,o)$ from
+Section~\ref{subsec:restricted-risk}. Canonical equality has no further tolerance. A supplied malformed answer
+is answered-incorrect; a sealed solver no-answer is unanswered. Both
+incur loss one on analysis-valid eligible executions. Eligibility
+ignores solver outputs, verdicts, releases, and arms; an output parse,
+ambiguity, range, or grammar failure is a scored output, not an
+item exclusion. Coverage, conditional answered risk, dispositions,
+and resources are separate reports; any composite utility is secondary
+and prospectively specified.
+
+\paragraph{Secondary scoring and deviations.}
+After the panel-wide sealing gate, the isolated evaluator applies the
+preregistered wider-bound sensitivity, five- and seven-significant-digit
+scores, and the strict $1\%$ relative-error check
+\citep[Section~3.3]{li2026formulareasoning} as implemented in the released
+\href{https://github.com/nju-websoft/FormulaReasoning/blob/ce2418e6ed42225ed3ae9b998328fa43772494ea/baselines/LLMs/eval_results.py#L93-L96}{FormulaReasoning LLM baseline evaluator},
+with its own edge cases (including a zero denominator).
+List changed verdicts by item. These scores do not replace the primary
+rule or reach a scheduled solver. Historical outputs scored only at
+$5\%$ are labelled noncomparable and excluded from primary denominators.
+
+Retain later contamination and all original scheduled cells in the
+public as-run record; apply the registered deviation and analysis rules without
+replacement. Exclude a later-discovered ill-posed item, $\bot$
+reference, or inapplicable item-level contract only under frozen
+output-independent criteria, without access to solver outcomes wherever
+operationally possible. Record effects on planned, launched, analysis-valid,
+target-loss-eligible, included, and paired denominators, leaving
+scheduled and planned totals fixed. Handle scorer defects by deviation
+and sensitivity, not output-conditioned eligibility. For late-exclusion
+sensitivity, vary affected binary losses jointly within pairs and report
+the range separately; item ineligibility takes precedence over
+noncompletion in the intended eligible denominator.
+
+\subsection{Retained Solutions and Full-Solution Adjudication}
+\label{subsec:panel-solution-adjudication}
+
+The full-solution loss (Equation~\eqref{eq:theory-full-solution-loss})
+requires canonical correctness and a valid retained derivation. The frozen
+assessment rubric provides fallible evidence about retained validity.
+
+\paragraph{Terminal evidence contract.}
+The accounting seal fixes the same contract for all launched policies and
+discloses it to every arm. A sealed solution records the target, givens,
+assumptions, unit/sign conventions, retained claims, bindings, inputs and
+justifications. Document a dependency path from the answer to the givens
+and registered mathematical or physical primitives, with object/relation
+versions, scopes, checks, and identifiable certificates and records, not assurances
+inferred from a release name or admission verdict. Record expressions,
+code and results supporting tool-derived claims. Distinguish the final
+retained state from discarded and repaired work.
+Distinguish exact values, approximations and intervals; justify
+approximations at the claimed resolution.
+
+Assess the observable submission, not hidden model reasoning. The direct
+arm is asked to submit an answer and brief supporting derivation in its one call;
+no second call fills omissions. Repairs replace or justify affected claims
+and recompute or revalidate surviving dependencies; changes to flags,
+stale dependencies and cancelling mistakes are not repairs. Charge
+runtime construction, selection, rendering and checking to execution. A sealed
+failure may retain a partial or empty derivation with reasons. A cell with
+no terminal action has no fabricated solution or assessment
+(Section~\ref{subsec:execution-launch}).
+
+\paragraph{Frozen rubric and review.}
+At the accounting seal, register assessor qualifications or automated
+configurations, evidence, tools, reconciliation and records, with a common
+per-record cap $B_{\mathrm{assess}}$ across arms for comparable evidence.
+Post-seal checking is evaluation work, not extra runtime budget or a
+reason for a corrective solver call. Assessment is separate from runtime
+validation, admission and trace coding. It cannot change eligibility,
+supply missing work, or switch or revise the sealed submission.
+
+Check interpretation and assumptions, formula scope, bindings,
+dimensions/units/signs, arithmetic or justified approximation, dependency
+and repair integrity, and support for the answer. Accept valid alternative
+derivations without requiring the reference's wording or order.
+Each read-only pseudonymized packet contains the question, public metadata,
+submitted derivation and permitted evidence, with neutral identifiers
+linked to custodied hashes. Mask arm, release and comparative outcomes
+where unnecessary and the canonical verdict throughout the first pass.
+Do not give the assessor a counterpart solution as a template. Record
+recognizable content and other blinding limits; disclose role overlap
+with operator, model or reference functions without treating it as
+independent error control.
+
+Record checked evidence and invalid or unresolved dependencies before
+joining the canonical verdict. Reference-assisted checking requires its
+registered procedure and release gate; all review follows the panel-wide
+sealing and disclosure rules in Section~\ref{subsec:execution-disclosure}.
+Log gates, actual evidence access, findings, checking and reconciliation
+resources, reasons, identities/configurations and initial and reconciled
+judgments. The operator and diagnostic coder cannot override a judgment.
+Assessors cannot change an arm or reopen a scheduled cell. Seal the
+assessment after permitted checks; dated, linked corrections preserve
+earlier verdicts and their reported effects.
+
+For a sealed record $o$, the completed derivation assessment is
+\begin{equation}
+d_i(o)\in\{\mathrm{valid},\mathrm{invalid},\mathrm{unassessable}\}.
+\label{eq:panel-derivation-assessment}
+\end{equation}
+Validity requires completed checking and affirmative evidence for all
+required retained claims and dependencies. Tool success, validator or
+admission endorsement, numerical agreement and unsupported LLM approval
+do not suffice. An invalid judgment requires a located false retained
+claim, invalid inference or violated applicability or dependency condition.
+Where meaningful, identify earliest invalid dependencies and affected
+descendants; there may be several minimal defects, with no partial credit.
+
+\paragraph{Reporting at the cutoff.}
+Declare the cutoff and record review as not started, in progress, completed
+or a failed attempt, with timestamps, any gate awaited and failed-attempt
+reasons and costs. For the reporting value $\widetilde d_i(o)$, apply
+the following order:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt,topsep=2pt]
+\item An established retained defect under the registered rubric and
+access gates takes precedence, even if other checks remain unresolved.
+Report \emph{invalid}.
+\item Otherwise use the supported completed judgment. Missing evidence,
+unresolved ambiguity or disagreement, unavailable necessary checks and
+exhaustion of the assessment cap can leave it \emph{unassessable}.
+\item Without a supported completed judgment, report \emph{pending}
+only while assessment work is still allowed under the original gates,
+cap and retry rules. Otherwise report \emph{unassessable}. Cap exhaustion
+and assessment-procedure violations keep their registered dispositions;
+they are not relabelled pending. Pending is not a completed judgment.
 \end{enumerate}
 
-Phase 1 provides a reproducible baseline; Phase 2 tests what is novel: when to
-file a new precedent, when to reuse, and how fast error falls given a finite friction budget.
+Define the assessed full-solution status at that cutoff by
+\begin{equation}
+\operatorname{status}^{\mathrm{sol}}_i(o)
+:=
+\begin{cases}
+\mathrm{pass},
+&\operatorname{ok}^{\mathrm{can}}_i(o)=1,\
+\widetilde d_i(o)=\mathrm{valid},\\
+\mathrm{fail},
+&\operatorname{ok}^{\mathrm{can}}_i(o)=0
+\ \text{or}\ \widetilde d_i(o)=\mathrm{invalid},\\
+\mathrm{unresolved},
+&\operatorname{ok}^{\mathrm{can}}_i(o)=1,\
+\widetilde d_i(o)\in\{\mathrm{unassessable},\mathrm{pending}\}.
+\end{cases}
+\label{eq:panel-solution-status}
+\end{equation}
+Missing or unresolved evidence does not change eligibility, remove a
+cell from the canonical denominator, or turn it into nonlaunch.
+The ranges in Equations~\eqref{eq:solution-assessment-range}
+and~\eqref{eq:solution-paired-assessment-range} vary unresolved
+outcomes under this status rule.
 
-%--------------------------------------------------------
-\subsection{\quad Comparative Landscape}
-%--------------------------------------------------------
+\subsection{Arm Definitions}
+\label{subsec:panel-arms}
 
-\begin{center}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{|l|c|c|c|}
-\hline
-\textbf{Axis} & \textbf{End-to-End Brain} & \textbf{Neuro-symbolic} & \textbf{Courtroom Model}\\ \hline
-Core ambition & Single monolith handles everything & NN $+$ logic engine & LLM generates; external friction validates \\ \hline
-Strength & No human loop & Explainability, deductive power & Halts hallucination without retraining \\ \hline
-Weakness & Brittle world-model, hallucination & Heavy logic engineering & Testability collapses if knobs are free \\ \hline
-Ideal use case & Simulated-world agents & Formal maths, compliance & High-risk domains where trust outranks latency \\ \hline
-\end{tabular}
-}
-\end{center}
+Every question is scheduled in each of the following three arms, with the
+same requested base model, exact reference-stripped question, shared public
+metadata, and frozen numerical scoring contract.
 
-%--------------------------------------------------------
-\subsection{\quad Residual Limitations}
-\label{sec:residual-limitations}
-%--------------------------------------------------------
+\begin{enumerate}[leftmargin=*,itemsep=3pt,topsep=3pt]
+\item \textbf{Courtroom with the populated store ($\mathrm{on}$).}
+The frozen workflow can retrieve, bind, validate, and execute the admitted
+procedures and relations under its registered policy. The ordinary fallback
+remains available.
+\item \textbf{Courtroom with an empty store ($\mathrm{empty}$).}
+Use the same controller, prompt policy, model settings, permitted tools,
+runtime checks, caps, and fallback, except that no stored procedure,
+relation, index content or menu from the populated arm is accessible.
+The workflow can propose and bind procedures using the ordinary fallback.
+Disclose any additional difference as a deviation rather than attributing
+it to the store.
+\item \textbf{Direct one-call baseline ($\mathrm{direct}$).}
+The same model receives the question and common output instructions in
+one API call, without the Courtroom controller, procedural store or
+external tools. The model may reason within that call. This is a
+different workflow and has its own registered call and resource limits;
+the comparison does not assert equal actual compute.
+\end{enumerate}
 
-Even under a frozen policy:
+\subsection{Resources and Procedural-Use Evidence}
+\label{subsec:panel-resources}
 
-\begin{itemize}\itemsep=2pt
-\item Long-tail error modes can slip through if the cost budget forces approximate checks.
-\item The framework gives no universal recipe for setting \verb|validation_preference|; domain tuning remains open.
-\item Human reviewers inject bias; mitigation (diverse panels, blind review) is future work.
+Compare native solve-time resource coordinates of paired arms on the
+registered comparability and measurement-availability sets. Log all
+actual consumption, including failed calls, prelaunch work, and
+unsettled usage, without assigning zero to unknown quantities. Report
+panel evaluation and research-only overhead separately from framework
+construction and upkeep, store construction and admission assurance,
+and actual deployment. Historical work is unknown unless supported by
+records; any lifecycle scenario needs a comparator, horizon, gain and
+cost premises and is reported separately
+(Section~\ref{subsec:adaptive-resource-accounting};
+Appendix~\ref{app:ledgers-manifest}).
+
+Apply the registered outcome-blind applicability rule to the frozen store
+and eligible roster before assessors see arm outcomes. Do not expose the
+resulting item-level annotations to any arm or feed them into solving,
+repair or promotion. Report the number assessed, applicable, without
+applicable support and unresolved. Report observed exposure or retrieval,
+selection, binding, execution, retention and assessed valid use separately,
+with explicit denominators and trace gaps
+(Appendix~\ref{app:panel-trace-audit}). Availability is not use or proof
+of benefit. The primary contrast is not restricted to items with retrieved
+or used motifs.
+
+\subsection{Outcomes and Planned Analysis}
+\label{subsec:panel-outcomes}
+
+Report one planned item-by-arm matrix and counts of planned, launched,
+analysis-valid, target-eligible, sealed, included and matched cells or
+pairs as applicable. For each eligible analysis-valid execution with a
+sealed terminal action, distinguish correct, answered-incorrect, and
+unanswered. Report the arm means, paired correctness contrasts and
+transitions using the sets in Section~\ref{subsec:panel-estimands}.
+Do not condition the primary comparison on success, use, or derivation
+availability. Report native arm resource totals and measured and unavailable
+counts by coordinate, including work that cannot enter a paired comparison.
+Disclose comparability restrictions. Failed attempts can consume resources;
+unknown consumption or charges are not zero. Post-seal study assessment and
+historical construction are not solve-time consumption
+(Section~\ref{subsec:panel-resources}).
+
+Report a separate pessimistic planned-cell sensitivity that assigns loss
+one to missing otherwise eligible records. This is neither a scored solver
+outcome nor a replacement for the observed-pair comparison. Report paired
+completion/exclusion sensitivities under the registered rules. Record
+denominator changes, data exclusions and unresolved assessments with
+reasons. Report deviations without retrospective substitution or a
+different primary evaluator.
+
+\paragraph{Answer release.}
+For a registered evaluated set $\mathcal I\subseteq\mathcal I_j$, write
+$I_{i,j}^{\mathrm{ans}}:=I_i^{\mathrm{ans}}(O_{i,j})$ using the
+answer-presence rule in Section~\ref{subsec:panel-question-sets}.
+Answer-release coverage and canonical error conditional on answering are
+\begin{align}
+\widehat{\operatorname{Cov}}_{\mathcal I}(j)
+&:=
+\frac{1}{|\mathcal I|}
+\sum_{i\in\mathcal I}I_{i,j}^{\mathrm{ans}},
+\label{eq:empirical-coverage}\\
+\widehat R_{\mathcal I}^{\mathrm{accepted}}(j)
+&:=
+\frac{\sum_{i\in\mathcal I}
+I_{i,j}^{\mathrm{ans}}\,\ell_{i,j}^{\mathrm{can}}}
+{\sum_{i\in\mathcal I}I_{i,j}^{\mathrm{ans}}}.
+\label{eq:empirical-accepted-risk}
+\end{align}
+The second quantity is undefined if no answer is released. An answer
+that is supplied but malformed is answered-incorrect; sealed solver
+no-answer remains an error in the end-to-end loss. Neither summary
+measures useful procedural coverage $a_{i,t}(q)$.
+
+\paragraph{Full-solution reports.}
+For each arm or registered analysis stratum $g$, let $\mathcal C_g$ be the
+same eligible executed cells used for canonical loss in that collection,
+with $n_g:=|\mathcal C_g|$. Partition them into
+$\mathcal P_g^{\mathrm{sol}}$, $\mathcal F_g^{\mathrm{sol}}$, and
+$\mathcal U_g^{\mathrm{sol}}$ by the pass, fail, and unresolved status
+defined in Equation~\eqref{eq:panel-solution-status}. Report the three
+counts, the common denominator, and the assessed-pass fraction
+$|\mathcal P_g^{\mathrm{sol}}|/n_g$, separating pending from completed
+unassessable judgments. For $n_g>0$, the bounds on the error fraction over completions
+of unresolved judgments are
+\begin{equation}
+\left[
+\frac{|\mathcal F_g^{\mathrm{sol}}|}{n_g},
+\frac{|\mathcal F_g^{\mathrm{sol}}|+|\mathcal U_g^{\mathrm{sol}}|}{n_g}
+\right].
+\label{eq:solution-assessment-range}
+\end{equation}
+
+In the paired analysis, unresolved outcomes do not exclude a pair.
+For each cell, set $\underline\ell_{i,j}$ to one for status fail
+and zero otherwise, and set $\overline\ell_{i,j}$ to zero for
+status pass and one otherwise. On a nonempty $\mathcal I_{j,k}$,
+the full-solution completion range has the same comparator-minus-evaluated
+orientation as Equation~\eqref{eq:panel-paired-contrast}:
+\begin{equation}
+\left[
+\frac{1}{|\mathcal I_{j,k}|}\sum_{i\in\mathcal I_{j,k}}
+(\underline\ell_{i,k}-\overline\ell_{i,j}),
+\quad
+\frac{1}{|\mathcal I_{j,k}|}\sum_{i\in\mathcal I_{j,k}}
+(\overline\ell_{i,k}-\underline\ell_{i,j})
+\right].
+\label{eq:solution-paired-assessment-range}
+\end{equation}
+These ranges condition on resolved judgments. They are not confidence
+intervals and do not correct for adjudicator error. Empty-denominator
+reports are undefined.
+
+\subsection{Scope of Inference}
+\label{subsec:panel-scope}
+
+The primary contrast describes observed paired differences in canonical
+correctness and solve-time resources with and without access to this
+store under the fixed workflow and registered operating conditions.
+The secondary contrasts compare complete workflows at their specified
+budgets. For a bundled release change, even exact risks for two releases
+under a common evaluation law do not identify individual effects or
+interactions without sufficiently informative partial-update contrasts or
+other identifying assumptions. Under additivity, one bundle contrast
+identifies only the sum of the component effects.
+
+Report the remaining risks from differing noncompletion,
+provider variation, imperfect blinding, and residual exposure.
+Single realizations cannot estimate decoding variability. Population
+inference would require a declared task law, justified sampling and
+execution assumptions, and a justified treatment of missingness; this
+panel does not establish population superiority. It does not test sequential acquisition,
+alternative admission orders, the separate contribution of individual
+objects or assurance channels, or lifecycle break-even. No planned
+comparison is reported as an observed result.
+
+\section{Panel Execution, Isolation, and Sealing}
+\label{app:panel-execution}
+
+\subsection{Scheduled Cells, Launch, and Stopping}
+\label{subsec:execution-launch}
+
+Register one cell per roster item and arm and freeze the order, roster,
+workflows, requested model, limits and disclosure rules before execution.
+Use the arm definitions in Section~\ref{subsec:panel-arms} and the
+fresh-state controls in Section~\ref{subsec:execution-isolation}.
+The two Courtroom arms share finite action, call, timeout and repair
+limits. If transport retries are allowed, keep them separate from semantic
+action retries: use the same request hash, retry only on registered
+service conditions independent of content, charge the attempts, and take
+the first eligible usable response. The direct arm makes no second
+request in a primary cell. An independently authorized repeat is not a
+substitute for a scheduled record.
+
+Launch is the earliest durable question-bearing handoff or start of an
+arm-specific inference operation. Seal an execution or control record
+for each planned cell; distinguish nonlaunch, post-launch interruption
+without a terminal action, and a sealed solver answer or no-answer.
+An eligible analysis-valid sealed solver no-answer counts as an error,
+including one issued after a handled failure. Absence of a terminal action
+supplies no ordinary loss even when the transport or infrastructure incident
+has settled. Under the registered transport reconciliation and stopping
+rules, record attempted work, dispatch/response/usage identifiers, known
+or unknown remote execution and charges, and evidence of operator or
+provider dispositions. An unresolved request is neither presumed unbilled
+nor retried as a new execution. Never promote a late response or retry
+output into an earlier committed record.
+
+\subsection{Sealed Evidence and Separate Assessment Records}
+\label{subsec:execution-evidence}
+
+Seal raw outputs (including malformed responses) or dispositions,
+retained derivation and dependency links, trace, manifests, and native
+resource events before external adjudication. Seal the pre-validation
+proposal when applicable and link its validation/repair history, separating
+discarded, superseded, repaired and retained work. The isolated evaluator
+joins verified reference and sealed output without changing either record.
+Derivation assessment follows the common rubric for comparable evidence
+(Section~\ref{subsec:panel-solution-adjudication}); unavailable evidence
+is not an established defect. Preserve originals under dated corrections
+or usage settlement.
+
+\subsection{Disclosure and Deviation Handling}
+\label{subsec:execution-disclosure}
+
+No reference, eligibility rationale, comparative result, or other arm's
+evidence may enter a solver context. Keep outcome and cross-arm evidence
+embargoed until every scheduled cell has sealed or a registered irrevocable
+abort closes the unfinished cells with reasons. Diagnose only under the
+permitted post-seal access rules; restricted assessor access must have
+no return path into execution. Preserve actual access logs. Mark affected
+cells and downstream exposure when information becomes available out of
+scope; withdraw affected cells and pair interpretations under the integrity
+rule even if use cannot be proven. Preserve original and unaffected
+evidence; no replacement, primary rerun or workflow update is permitted.
+
+\subsection{Fresh-State and Cache Invariant}
+\label{subsec:execution-isolation}
+
+Start each cell from its read-only arm manifest with fresh session and
+working state, isolated storage, and only the allowed retrieval and tool
+interfaces. No writable cross-cell cache, persistent conversation, trace,
+reference or study-identifier lookup may carry question content or evidence
+between cells. Register any allowed immutable shared cache with provenance,
+content hash, and access scope; record provider cache settings and reported
+hits without claiming visibility into hidden provider state. Scope provider
+credentials, projects and observability access so dashboards, request
+histories, shared quota/usage/billing signals, alerts and other return
+paths cannot reveal embargoed evidence across arms or roles. Before the
+gate, only registered content-independent control messages may leave
+an embargoed partition. Record effective reset, cache, isolation, and
+deviations for each cell.
+
+\subsection{Release and Execution Manifests}
+\label{subsec:execution-manifests}
+
+A content-addressed manifest identifies each arm's prompts, controller and
+tools as applicable, store/index or absence thereof, validators, fallback,
+requested provider/model, settings, limits, and isolation configuration.
+The execution record binds the cell, order, timestamps, effective versions,
+exact prompts, requests, responses and tool records or their commitments,
+actual returned model and request identifiers, native usage and, separately,
+controllable seed status. The evaluation manifest
+separately fixes the scoring contract and permitted assessor evidence. A frozen client
+manifest does not guarantee fixed provider internals; disclose drift,
+substitutions, incomplete metadata, inconclusive integrity checks, and
+their consequences under registered rules.
+
+\section{Trace-Supported Failure and Derivation Coding}
+\label{app:panel-trace-audit}
+
+\subsection{Authority and Disclosure}
+\label{subsec:audit-authority}
+
+Registered auditors use only immutable, sealed evidence permitted for
+their role under Section~\ref{subsec:execution-disclosure}; log access and
+evidence lineage and share only authorized records. Audit outputs do not
+themselves revise scores, runs or releases and are not available to panel arms.
+
+\subsection{Numerical Outcomes, Derivation Judgments, and Audit Codes}
+\label{subsec:audit-endpoints}
+
+Keep numerical verdicts, retained-derivation assessments
+(Section~\ref{subsec:panel-solution-adjudication}), evidence availability
+and audit codes separate. Preserve registered dispositions and denominators
+for unresolved, ineligible or incomplete cases.
+
+\subsection{Frozen Trace-Supported Taxonomy}
+\label{subsec:audit-taxonomy}
+
+The codebook separates substantive defects from dispositions,
+outcome transitions, and evidence limitations. Its substantive
+categories are:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item solver target- or subgoal-declaration error;
+    \item motif retrieval or selection error;
+    \item graph composition or formula-order error;
+    \item variable-role or semantic-binding error;
+    \item applicability or precondition error;
+    \item unit, scale, precision, schema, or structured-specification
+    error;
+    \item deterministic-execution, raw-answer rendering, or
+    answer-packaging error;
+    \item runtime-validator or routing error, when that channel is
+    present in the frozen release;
+    \item an identified false retained claim, invalid inference,
+    contradictory retained state, or broken dependency; and
+    \item repair-integrity error, including a surviving dependency
+    on a superseded or invalid value without the required correction
+    or revalidation.
+\end{enumerate}
+
+Each substantive code requires a located event or claim and the
+evidence supporting the classification. Codes do not assert an
+internal mental state, latent knowledge deficit, or missing
+information in model weights. Failure to retrieve a useful packet
+is not automatically a retrieval error: the code must identify the
+relevant trace-supported availability, matching, or selection
+condition that was violated. An absent justification is coded as
+an evidence limitation unless checking establishes a substantive
+defect.
+
+The form separately records:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item repair attempts, fallback, deferral, escalation, cap
+    exhaustion, and terminal dispositions;
+    \item reference, canonicalizer, adjudication, eligibility, or
+    ill-posed-item issues, with the responsible review record;
+    \item infrastructure failures, nonlaunch, incomplete execution,
+    and protocol deviations; and
+    \item missing evidence, unassessable dependencies, unresolved
+    disagreements, and canonical failures without a supported
+    substantive classification.
 \end{itemize}
+These fields are not substantive defect codes.
 
-%--------------------------------------------------------
-\subsection{\quad Anticipated Objections}
-\label{sec:objections}
-%--------------------------------------------------------
+Multiple substantive codes may apply. Each carries its event or
+dependency identifier and retained, discarded, superseded, or
+repaired status. For execution-level indexing, the primary defect
+code is the earliest supported substantive code under the frozen
+event ordering and tie rule; all other supported codes are secondary.
+For summaries of the submitted solution, a separate primary
+\emph{retained} defect is selected only from defects still supporting
+that solution. These are annotation conventions, not identified
+causal orderings. If no substantive category is supported for a
+canonical failure, it remains unclassified.
 
-\begin{itemize}
-\item \emph{“Show us the leaderboard!”} The conjecture precedes the benchmark. Until someone beats or disproves Conjecture~\ref{conjecture1}, a public ranking would optimise for the wrong signal (grading leniency, not epistemic risk).
+\subsection{Coding Procedure, Coverage, and Disagreement}
+\label{subsec:audit-coding-procedure}
 
-\item \emph{“Nothing fundamentally new.”} Yet the missing piece in public discourse is how these parts inter-lock at run time. The Courtroom meta-configuration specifies that interface for the first time. The ingredients exist; what is novel is (i) treating both the friction dial $\theta$ and the retention dial $\tau$ as first-class, measurable hyper-parameters, and (ii) publishing a meta-configuration file so any lab can replay, ablate, or retune the system.
+At the accounting seal fix the codebook, form, trace-order and tie
+rules, coder roles and independence, allowed evidence and tools, caps,
+reconciliation and role overlap. Two coders independently assign initial
+codes to each auditable record before exchanging judgments. Mask arm, release, comparative outcomes
+and other diagnostic judgments where possible; log necessary unmasking
+and prior access. Preserve coder identities or model configurations,
+evidence packets, initial codes, disagreements and reconciliation.
+Hypotheses need located evidence to become substantive codes; leave
+unsupported or unreconciled assignments unresolved. A coder also assessing
+derivations follows the separate rubric, budget and first-pass rule in
+Section~\ref{subsec:panel-solution-adjudication}.
 
-\item \emph{“Without a public benchmark the Courtroom Model is just arm-chair philosophy.”} A benchmark that mixes automated checks with open-world human escalation is inherently non-canonical: reviewers differ in domain expertise, risk tolerance, and even sleep. Two laboratories can “reproduce” the same run-log yet obtain different adjudications simply because their reviewers notice different corner-cases. The resulting variance swamps any signal from the wrapper itself. In other words, the benchmark would be measuring humans, not the architecture. Publishing a noisy leaderboard now would mislead the community into optimising for the wrong axis: humour the graders rather than reduce epistemic risk.
+Attempt coding on all launched terminal actions with surviving evidence,
+including numerically correct, incorrect, target-ineligible and
+analysis-invalid records, and on every deviation. Use control records for
+nonlaunch and incomplete executions without inventing a derivation or
+imputing unsupported scores. Report scheduled cells, available actions
+and traces, completed codes, missing or insufficient evidence, category denominators
+and release-specific observability. This descriptive audit subset neither
+determines correctness inclusion nor measures answer-release or useful
+procedural coverage. Only authorized roles apply eligibility and
+deviation rules. Seal initial and reconciled codes separately from
+execution; date corrections and charge all checking and coding, counting
+shared events once.
 
-\item \emph{“Just freeze the humans, then!”} Freezing humans defeats the point. The Courtroom cycle exists precisely because some domains contain irreducible judgment calls (e.g., fraud indicators in SEC filings). Replacing humans with a static rubric re-introduces brittle heuristics— the very failure mode we are trying to avoid.
+\Needspace{7\baselineskip}
+\subsection{Interpreting Reuse Findings}
+\label{subsec:audit-interpretation}
 
-\item \emph{"But without numbers you cannot prove progress."} The claim is architectural, not empirical: \textsc{Claim A}: persistent precedent + adaptive friction is necessary for bounded-error knowledge bases in an open world; \textsc{Claim B}: current “bigger-is-better” pipelines violate \textsc{Claim A}. Both claims are falsifiable: show a practical system that achieves low hallucination without any external precedent store or escalation dial, and the Courtroom premise collapses. Until such a counter-example exists, producing another decimal improvement on the latest benchmark leaderboard is beside the point.
+Section~\ref{subsec:panel-resources} defines outcome-blind applicability.
+For actual use, record trace-supported exposure, selection, scope,
+binding, execution, validation and retention separately. Neither a
+correct final number nor absence of a defect code establishes valid
+reuse, and a witnessed defect does not identify the effect of a motif
+or certification step, or what another arm would have done. Keep the
+registered paired denominators rather than selecting for use or correctness;
+do not assume the direct arm exposes
+equivalent intermediate events.
 
-\item \emph{“Isn't this just a dressed-up retrieval-augmented loop?”} Retrieval-augmented generation (RAG) treats the store as a context-window scoped evidence buffer flushed between prompts. The Courtroom store is jurisprudential—each write becomes precedent and must pay rent (friction) forever. That difference, though conceptually small, flips the optimisation target from “accuracy at \(k = 1\)” to “prequential regret under a cost budget.” No existing RAG benchmark measures that regime.
+\section{Prospective Ledgers and Registration Manifest}
+\label{app:ledgers-manifest}
 
-\item \emph{“Validator still needs humans—won't scale.”}  Baseline validator uses humans today; our conjecture invites automated judges that meet the same friction budget. Section~\ref{app:benchmark} logs $\kappa_{\text{human}}>0$ until automated checkers emerge.
+The ledgers reconstruct the panel from immutable records. Register schemas,
+field definitions, reason codes and rules for joins, access, missingness and
+correction before execution. The names below denote required information,
+not a mandatory database layout. Preserve old records; a correction links
+to its predecessor, names its author, time and reason, and supplies one active
+version for each as-of analysis. An unavailable value is not zero or an
+inapplicable field. Keep the sealed roster, references, execution records,
+assessments and outcome joins in permission-separated partitions.
 
-\item \emph{“Unfalsifiable if the dial is tuned post-hoc.”}
-      The evaluation protocol (Section~\ref{app:benchmark}) freezes the validation policy
-      before scoring and logs every write, so any attempt to
-      retune after seeing the test set is detectable.
+\subsection{System-Version and Revision Ledger}
+\label{subsec:ledger-versions}
 
-\item \emph{“Memory blow-up defeats latency budgets.”}  Section~\ref{sec:performance-measures} already prices FAISS rebuild time.  Setting $\kappa_{\text{rebuild}}$ higher turns slow writes into economic friction that discourages runaway growth.
+Pin immutable arm/release IDs, configuration and artifact hashes, store
+snapshots and authority, and resource, scoring and audit manifests. Verify
+and record arm differences under Section~\ref{subsec:panel-arms}; record
+manifest and cache/access policy under
+Sections~\ref{subsec:execution-manifests} and~\ref{subsec:execution-isolation}.
+Log revision supersession, scope, reason, tests and authority. Panel records
+cannot inform tuning or alter scored releases; successors require dated
+registration and renewed eligibility and exposure checks.
+
+\subsection{Execution and Evaluation Ledger}
+\label{subsec:ledger-executions}
+
+Key planned cells by opaque item and arm; link assignment, order, release,
+limits, isolation and execution or control records
+(Sections~\ref{subsec:execution-launch} and~\ref{subsec:execution-manifests}).
+Record the launch boundary, retry/fallback evidence, native resources,
+terminal status, and seal identity and time. Do not impute unresolved remote work or charges.
+
+The separate evaluation partition retains authorized reference and
+canonicalizer versions, canonical values, scoring dispositions, access
+principals and times, endpoint-specific eligibility, inclusion, exclusions,
+pending reasons and denominator effects of failed or missing cells. Joins
+follow Section~\ref{subsec:execution-disclosure}.
+
+\subsection{Retained-Solution, Assessment, and Coding Records}
+\label{subsec:ledger-solution-records}
+
+Link the sealed action, submitted derivation, retained dependency closure,
+observations and hashes to the cell. Separate the use stages in
+Section~\ref{subsec:audit-interpretation} from outcome-blind applicability
+(Section~\ref{subsec:panel-resources}); the direct arm need not expose
+Courtroom trace fields. Distinguish retrieval attempts from exposure
+and execution attempts from success.
+
+Keep assessment and coding separate. Record rubric and evidence versions,
+assessor identity, role, access, reasons, disposition and reconciliation
+(Section~\ref{subsec:panel-solution-adjudication}). After the authorized
+join, compute full-solution status under Equation~\eqref{eq:panel-solution-status}.
+Record taxonomy version, coding unit, evidence spans or event links, coder role,
+observability, alternative explanations and disagreement disposition
+(Section~\ref{subsec:audit-coding-procedure}); distinguish absent from
+unobservable evidence.
+
+\subsection{Resource-Event Ledger}
+\label{subsec:ledger-resources}
+
+Use one row per physically executed, instrumented atomic event at the
+finest grain of native measurement. Workflow containers link to, but do
+not duplicate, their child consumption. Each event at or after the
+accounting seal has one immutable \texttt{physical\_scope}:
+\begin{description}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item[\texttt{adapt}] In-boundary pre-freeze framework or store construction,
+diagnosis, revision, and admission or release tests, excluding panel attempts.
+\item[\texttt{eval}] Panel attempts in all arms, including failures, and
+authorized scoring, post-seal assessment and coding.
+\item[\texttt{deploy}] Actual non-adaptation, non-evaluation uses of a fixed
+release and their cohort's setup, index loading, runtime hosting,
+maintenance or governance, storage and teardown.
+\item[\texttt{over}] Registration, reference/evaluator and rubric
+construction, conformance tests, manifests, audit logging, archive
+maintenance, integrity checks and analysis not assigned to another scope.
+\end{description}
+Charge solution construction to runtime, post-seal checks to their
+authorized use, and all incurred work including failed revisions, rejected
+or unresolved candidates, failed tests, retries and unused admissions.
+A mechanically ineligible candidate can stop before certification; an
+incurred certificate check is charged whatever its verdict. Outcome-bearing
+resource fields follow their archive's embargo. Work before the seal is
+historical; unknown historical quantities remain unknown.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{8pt}
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.72\linewidth-2\tabcolsep\relax}@{}}
+\caption{Required physical resource-event information. Native units and exact-once identity are retained.}\label{tab:resource-event-ledger}\\
+\toprule
+Information & Requirement and interpretation \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable\ continued}}\\
+\toprule
+Information & Requirement and interpretation \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+Identity and scope & Atomic event, workflow/parent links, accounting boundary, protocol/measurement/scope-rule versions and one immutable adapt/eval/deploy/over scope; applicable item, arm, run, release, assessment or coding links. Workflow containers do not duplicate child consumption. \\
+Activity and measurement & Responsible actor/component and action; completion/failure/timeout state; native measurement units, availability and provenance. Record observed, registered reconstructed and unavailable values distinctly, including unknown remote completion. \\
+Model and tool use & Provider/model/request and usage-schema identity; native input/output and cache token quantities, model/tool calls and applicable compute duration. Cached/uncached parts are not added again to input total; unsettled usage is not zero. \\
+Human work, time and storage & Active human effort by role; start/end and latency evidence; separate bytes read/written and persistent bytes added/removed. Elapsed time, concurrent intervals and peak storage are not additive event consumptions. \\
+Charges and reconciliation & Amount/currency, observed or reconstructed basis and dated billing schedule; cohort time, report cutoff, measurement supplements and deviations. One active charge per event replaces, rather than adds to, its superseded reconstruction. \\
+\end{longtable}
+\endgroup
+
+Keep native coordinates separate across provider, model, cache convention,
+human role, currency, price schedule and measurement unit. A coordinate
+total is complete only when every applicable event has an observed or
+registered reconstructed value. Otherwise report the known subtotal and
+unavailable-event count; unknown is not zero. Keep measurement history
+with one active value as of each report.
+
+The accounting seal sets an event-defined or calendar-dated cutoff
+$T_{\mathrm{report}}$ after registered analysis and artifact assembly.
+Include in-boundary events whose dispatch or start time
+$t_e\leq T_{\mathrm{report}}$, whether or not usage or billing has settled.
+Later settlements are dated reconciliation supplements, not cohort changes.
+Post-cutoff events, archival work, amendments, reanalyses and releases
+remain supplements.
+
+Separate component attribution (framework, store, shared, research-only)
+from physical scope; retain ambiguous allocations and distinguish research
+from deployable assurance. Analytical reuse is a distinct append-only
+link from an event to its use, affected releases/executions, rationale,
+time and superseded attribution; record downstream exposure or
+contamination without changing the physical classification. Count each
+physical event once. Optional policy scenarios retain policy, event,
+$w_{p,e}$, rationale, version and actual-execution status, with one active
+indicator per policy--event pair. Shared events can enter several scenario
+totals, not the physical total more than once. Forecast deployments,
+unexecuted policies and state-dependent costs are projections; date
+projections and valuations without relabelling evaluation as deployment
+or replacing native measurements.
+
+\paragraph{Optional lifecycle-value projection records.}
+If reported, register scenario selection and valuation rules, schemas
+and horizons. Identify versions, compared releases, common cost boundary,
+dated valuation, future task and execution assumptions, and as-of sources.
+For $F$, $c_{\mathrm{use}}$, $g$ and $v$, retain units, provenance, applicable
+horizons and whether measured, derived, independently supported, assumed
+or unavailable. Separate upfront and recurring incremental costs; do not
+treat bundle expenditure as a motif's incremental cost or cancel costs
+not common to both alternatives. Report the premises, conditional bound
+and any sufficient reuse count under
+Section~\ref{subsubsec:reuse-lifecycle-value}.
+
+\Needspace{7\baselineskip}
+\subsection{Registration Manifest}
+\label{subsec:ledger-registration}
+
+Use the two seals in Section~\ref{subsec:panel-registration}. Before
+reference inspection, lock actual decision rules, forms, schemas, caps,
+exponent bounds, selection and scheduling algorithms, and seeds or
+explicit deterministic rules. Commit the realized roster, order, exclusions
+with provenance, manifests and private references before solver access.
+Use dated immutable commitments with an independent custodian or immutable
+third-party deposit. Public commitments to low-entropy fields, including item
+identities, orders and answers, must use a keyed construction or high-entropy
+secret salt held through embargo; an unsalted hash does not conceal them.
+Reconcile committed and released versions at authorized disclosure.
+
+The manifest pins the following specifications, including instantiated
+values and artifact versions:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item Source, eligibility, exposure and numerical contract
+(Section~\ref{subsec:panel-question-sets}); derivation rubric, allowed
+evidence and review windows (Section~\ref{subsec:panel-solution-adjudication});
+and the outcome-blind support rubric (Section~\ref{subsec:panel-resources}).
+\item Arms, releases, common settings and any differences
+(Section~\ref{subsec:panel-arms}); order, isolation, provider evidence,
+retry and stopping rules (Appendix~\ref{app:panel-execution}); integrity
+pauses (Section~\ref{subsec:ledger-deviations}).
+\item Primary and secondary paired estimands, eligibility, missingness,
+denominators and sensitivities (Sections~\ref{subsec:panel-estimands}
+and~\ref{subsec:panel-outcomes}); accounting boundary, scope and measurement
+versions, cutoff, native units, comparators and optional valuation
+(Section~\ref{subsec:ledger-resources}).
 \end{itemize}
+Specify separate numerators, denominators and missingness for coverage,
+retrieval, execution, use, assessment and cost. Lock disclosure timing and
+roles for execution, reference, assessment, coding, independent checks,
+analysis and publication. If invoking finite
+raw-interface calibration, register the public-metadata representative
+renderer and conformance tests
+(Section~\ref{subsubsec:formula-reasoning-finite-specialization}); this
+does not establish family closure or a budget-feasible wrapper.
 
-\section*{Acknowledgments}
+\subsection{Contingency and Deviation Handling}
+\label{subsec:ledger-deviations}
 
-Large-language-model assistance: Some portions of the manuscript—
-in particular early wording suggestions, reference formatting, and a toy-demo
-code sketch—were drafted or refined with the aid of OpenAI ChatGPT
-(model o3, June 2025). All ideas, experiments, and final text were reviewed,
-verified, and are the sole responsibility of the author.
+Pause affected work and quarantine compromised records; preserve originals
+and unaffected evidence under Section~\ref{subsec:execution-disclosure}.
+Log authority, affected cells, pairs, analyses and cutoffs, rule, time,
+parties, hashes, evidence, disposition, reason and downstream exposure.
+Retain provider failures, suspected serving changes and request/model
+identifiers without inferring causes from error codes. Distinguish
+scorer/reference defects from solver errors; date corrections. Preserve
+cap events, prelaunch charges, unsettled usage and reasons for
+nonlaunch, interruption or missing evidence with attempted work
+(Sections~\ref{subsec:execution-launch} and~\ref{subsec:ledger-resources}).
+Registered resumption forbids limit resets, retrying settled failures as
+missing, or off-protocol substitution and reruns. Trace gaps or unresolved
+disagreements alone do not change numerical outcomes.
 
-% ---------- references ----------
-\printbibliography
+\subsection{Cross-Ledger Consistency Requirements}
+\label{subsec:ledger-consistency}
+
+Verify planned cell keys are unique and arm/release identities consistent;
+check authorized joins, release and scoring hashes, event identities,
+chronology, seals, counts against plan and inclusion denominators. Each
+scored cell needs an eligible reference and authorized sealed action;
+each pair uses the same roster item. Count each physical event once across
+scopes, separate from attributions, projections and reconciliation
+supplements.
+
+\section{General Courtroom Operating Rules}
+\label{app:courtroom-operations}
+
+This appendix describes the general development loop, not additional
+stages of the frozen panel. The panel-specific controls are in
+Appendices~\ref{sec:panel-design}--\ref{app:ledgers-manifest}.
+
+\subsection{Versioned State, Manifests, and Isolation}
+\label{subsec:courtroom-state}
+
+Pin the complete client-visible $S_t$ ($S_0$ initially) in release and
+execution manifests, including components, tools, contracts, active store,
+permissions, execution regime, and internal and outer budgets. Provenance does not grant access to
+restricted artifacts. Parsers and validators may change across releases
+only in conformity with the separate evaluation contract and while
+remaining reference-blind during execution. Seal each question's read-only
+clone configuration with its execution record; local state cannot propagate
+to other sessions or the release. Adjudication and corrections are linked, append-only records.
+
+\subsection{Inner Loop: Question-Specific Use}
+\label{subsec:courtroom-inner-loop}
+
+Under frozen stopping rules, identify targets, quantities, open subproblems
+and dependencies. Select applicable motifs and relations, bind evidence to
+semantic roles, and log exposed and selected versions, applicability,
+bindings and composition dependencies. Mechanical checks alone do not
+establish semantic validity. Choose support or fallback before execution
+without a baseline-failure oracle, and execute only permitted operations.
+Both routes use the same evidence
+contract for inputs, outputs, versions and checks.
+A sealed pre-validation proposal is available read-only to the optional
+validator; this seal does not open the external adjudication gate.
+Under the frozen policy the validator may recommend release, bounded
+repair, deferral or escalation. Repair preserves the original proposal
+and uses only permitted evidence and budget. The final seal links the
+terminal action, retained derivation, validation, repair and resources
+before external assessment or revision. These functions need not coincide
+with the theory's semantic stages.
+
+\subsection{Working Graph and Retained Derivation}
+\label{subsec:courtroom-derivations}
+
+Distinguish hypotheses, attempts, rejected bindings and superseded values
+from the submitted dependency closure. Record discarded work and its
+costs. Preserve versions and recompute or revalidate affected surviving
+dependencies after repair. Post-seal
+assessment may judge, but not complete or replace, that submission.
+
+\subsection{Outer Loop: Revision, Admission, and Release}
+\label{subsec:courtroom-outer-loop}
+
+Under authorized post-seal access, diagnose defects, propose revisions
+and test scoped reusable procedures and relations. Record accepted,
+rejected and unresolved candidates with evidence, reasons and costs.
+Each reusable claim needs its own admission evidence; neither graph
+membership nor a correct answer is an admission criterion. Apply the
+candidate's governing policy before admission; a co-bundled policy change
+cannot lower its standard retroactively. Only the release controller can
+publish persistent state after verifying verdicts, permissions, tests,
+anti-leakage controls, study invariants, records and immutable outer caps.
+Other roles may propose changes, not write the release. Record no-change
+positions as well as accepted revisions. Bar runtime item identifiers,
+literal or paraphrased questions, reference answers and source-instance
+lookups or their equivalents; reference-derived fixtures stay in an isolated test partition.
+No revision may use frozen-panel evidence or alter a scored arm.
+
+\subsection{Assurance-Bearing Store}
+\label{subsec:courtroom-store}
+
+A motif records its payload, semantic input/output contract, conditions
+and limitations, tests including failures, evidence scope, provenance
+and admission/revision history. Relations carry separate dependency,
+applicability, composition, conflict or supersession claims; matching
+units or names alone does not establish compatibility. Retrieval exposes
+active admitted versions only. Revoke or roll back by a new release
+without erasing history. Mechanical checks establish only their specified
+properties; admission can draw on proof, recomputation, tests, provenance
+and uncertainty assessment within scope. Runtime validation and escalation act only under the released policy;
+escalation may request permitted evidence or review without bypassing
+sealing or release control. Channels may share models, tools and blind spots.
+Empirical acceptance does not establish the idealized model's assumption
+of soundness on the whole scope.
+
+\subsection{Resource Trail}
+\label{subsec:courtroom-resources}
+
+Link proposals, checks, executions, verdicts and releases to native
+resource events, including retrieval, repair, record construction, active
+human effort, and failed or inconclusive work. See Section~\ref{subsec:adaptive-resource-accounting}
+for valuation and Section~\ref{subsec:ledger-resources} for the panel ledger.
+
 \end{document}

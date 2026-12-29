@@ -1,38 +1,9 @@
-# Courtroom Model
+# The Courtroom Loop: Accounting for Reusable Procedural Knowledge
 
-This repository accompanies the paper  
-**“The Courtroom Challenge — A Conjecture on the Unavoidable Cost of LLM Verification”**  
-[local `paper/main.pdf`](paper/main.pdf)) &nbsp;© 2025.
+**John Repsys** · [Read the preprint](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-| Folder / file | Purpose |
-|---------------|---------|
-| `paper/` | LaTeX sources, figures, and bibliography |
-| `notebooks/courtroom.ipynb` | Reproducibility notebook that<br>• fetches SEC data via EDGAR<br>• builds the 100-query ground-truth set<br>• reproduces all KPI figures |
-| `data/inputs/benchmark_queries_100_FY2021_FY2023.csv` | Static benchmark ledger (ticker × metric queries) |
-| `data/outputs/ground_truth.csv` | Canonical answers scraped from EDGAR |
-| `results/` | Frozen snapshots of the executed notebook — e.g.<br>&nbsp;&nbsp;• `courtroom-20250620.html` (rendered view)<br>&nbsp;&nbsp;• `courtroom-20250620.pdf` |
-| `requirements.txt` | Minimal Python dependencies |
-| `LICENSE` | MIT License |
+The Courtroom loop is an accounting framework for reusable procedural knowledge. It distinguishes whether a stored procedure is certified for a stated scope, whether it was used correctly in a particular solution, and whether reuse improves performance enough to justify its costs. The preprint presents the theoretical framework and a prospective evaluation protocol using FormulaReasoning.
 
----
+## Earlier finance benchmark
 
-## Quick start
-
-```bash
-git clone https://github.com/johnrepsys/courtroom-model.git
-cd courtroom-model
-python -m venv venv                # optional virtualenv
-source venv/bin/activate
-pip install -r requirements.txt
-jupyter lab notebooks/courtroom.ipynb
-```
-
-The notebook will prompt for two values:
-| Variable         | Purpose                                         | How to supply                                                    |
-| ---------------- | ----------------------------------------------- | ---------------------------------------------------------------- |
-| `USER_AGENT`     | Polite identifier for EDGAR requests            | `export USER_AGENT="Ada <ada@ex.com>"` **or** type when prompted |
-| `OPENAI_API_KEY` | Needed only if you run the GPT explanation cell | `export OPENAI_API_KEY="sk-..."` **or** paste when prompted      |
-
-
-Requires Python 3.10+.
-All code and data released under the MIT License; see LICENSE for terms.
+The SEC/EDGAR notebook, data, and results in this repository are from the earlier finance study. They do not reproduce the FormulaReasoning evaluation. See the [archived README and reproduction instructions](https://github.com/johnrepsys/courtroom-model/blob/c4308916d81a1d3b40f61cc6f15945ed7ad16101/README.md) for that work.
