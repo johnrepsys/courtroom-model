@@ -86,9 +86,10 @@ the \emph{Courtroom loop}, an accounting framework for reusable procedural
 knowledge across system releases. Admission-time certification concerns a reusable
 procedure or relation within its declared scope; runtime validation
 concerns a particular application. Complete system releases and resource
-ledgers retain successful, failed, rejected, and unused work. A broader
-aim is to motivate a procedural knowledge commons of scoped, versioned
-procedures and evidence-bearing relationships.
+ledgers retain successful, failed, rejected, and unused work. The broader
+aim is to motivate a cross-disciplinary commons of scoped procedures and
+evidence-bearing relationships by making the costs and benefits of
+accumulation and reuse measurable.
 
 The theory distinguishes representation, bounded policy-family
 accessibility, and realized performance. Standard representation results
@@ -111,8 +112,9 @@ scheduled for populated-store Courtroom, the same workflow with an
 comparison measures the difference in canonical correctness and solve-time
 resources between the two Courtroom arms; comparisons with the one-call
 baseline are secondary. Retained-derivation assessments are separate and
-fallible. The panel does not measure the effect of building a store or
-establish lifecycle value. No prospective outcomes are reported.
+fallible. This fixed-store comparison does not measure acquisition-order
+effects or the costs of building the store. No prospective outcomes are
+reported.
 
 \end{abstract}
 
@@ -122,9 +124,12 @@ establish lifecycle value. No prospective outcomes are reported.
 A formula, transformation, or solution strategy can be constructed and
 checked once, then instantiated on later questions. When does that reuse
 improve bounded reasoning enough to justify the costs of construction,
-assurance, retrieval, execution, and maintenance? A longer-term aim is a procedural
-knowledge commons: a shared, versioned graph in which both procedures and
-their relationships carry scope, provenance, and assurance evidence.
+assurance, retrieval, execution, and maintenance? Different acquisition
+orders can lead to the same final store but different paths of accuracy,
+potential reuse, and cost. Physics is a testbed for this question. The
+longer-term motivation is a procedural knowledge commons across the
+sciences, in which procedures and their relationships carry scope,
+provenance, and assurance evidence.
 
 Accumulation alone does not answer this question. A correct procedure can
 be selected for the wrong target, applied outside its scope, bound
@@ -158,9 +163,13 @@ phase-specific token, monetary, and runtime costs, and discusses
 construction amortization \citep[Appendix~B.4 and Table~5]{kong2026alphaopt}.
 LeanDojo's ReProver retrieves premises from Mathlib to guide tactic generation
 and runs candidate tactics in Lean \citep{yang2023leandojo,mathlib2020lean}.
-Lean checks proofs against formal statements and assumptions; in the proposed
-Courtroom study, assessments of whether a stored procedure was correctly
-applied remain fallible.
+Lean4Physics compares proof generation on supplied formal physics statements
+with and without its own domain library \citep{li2026lean4physics}.
+FormalScience documents semantic drift in physics formalizations that
+still compile \citep[Section~5]{meadows2026formalscience}.
+A proof checker verifies that a conclusion follows from a formal model and
+its stated assumptions. It does not by itself establish that the model applies, that the
+measurements are reliable, or that the inputs denote the intended quantities.
 Executable skills, evolving memory, and strategy or code revision are
 established directions \citep{wang2024voyager,ace2026,wei2025evomemory,mi2026skillpro,aria2025,darwingodel2026}.
 Selective updates, matched-rollout validation, evidence-bearing contracts,
@@ -180,8 +189,8 @@ analysis of memory compaction addresses a complementary question
 shared skill repositories motivates the commons \citep{skillclaw2026,skillx2026}.
 Courtroom connects assurance of scoped procedures and relations,
 evidence of their use, comparative performance, and lifecycle costs
-across complete releases. It does not introduce reusable stores or their
-individual mechanisms.
+across complete releases. This accounting applies whether a release builds
+its own store or adapts an existing formal library.
 
 \paragraph{Prospective comparison.}
 Section~\ref{sec:panel-design} proposes a frozen FormulaReasoning panel,
@@ -189,13 +198,24 @@ targeting 100 questions subject to verification of the eligible roster and
 prospective registration. The primary paired comparison is between
 populated and empty stores under the same workflow and caps. It measures
 canonical correctness and comparable solve-time resources, with separate
-assessment of retained derivations. Comparisons with a direct one-call
-baseline using the same requested model are secondary. Panel questions do
-not inform development. The design does not estimate the effect of building
-a store, a policy-family optimum, or lifecycle value. No prospective
-outcomes are reported. Section~\ref{sec:courtroom-orientation} defines the
-loop, Section~\ref{sec:theory} develops the theory, and the appendices
-specify the panel and its records.
+assessment of retained derivations. The panel tests procedure use in supplied
+textbook situations, not the collection of new observations or the validation
+of physical models against them. Comparisons with a direct one-call baseline
+using the same requested model are secondary. Panel questions do
+not inform development. The comparison is one fixed-store intervention,
+not a test of acquisition order or lifecycle value.
+
+An acquisition-order study would instead compare accuracy at matched
+checkpoints on a common evaluation set excluded from development, and
+distinguish applicable support from valid reuse in retained solutions.
+Under a fixed workflow and resource limits, comparing admissible orders of
+the same inventory separates when procedures become available from what
+it cost to create them. A
+prospective development study would also record construction, assurance,
+and repair separately from solve-time resources
+(Equations~\eqref{eq:reuse-order-cumulative-accuracy}
+and~\eqref{eq:order-cumulative-net-value}). No prospective outcomes are
+reported.
 
 \section{The Courtroom Loop}
 \label{sec:courtroom-orientation}
