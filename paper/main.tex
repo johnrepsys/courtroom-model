@@ -461,17 +461,15 @@ case. Hence $h_1\leq\phi_{|\mathcal W|}(\epsilon)$ and the information
 gain is at least $[h_0-\phi_{|\mathcal W|}(\epsilon)]_+$
 \citep[Sections~2.5 and~2.10]{cover2006elements}.
 
-If $\Theta$ is latent and the representation class permits appending
-$U$, set $\Theta^+=(\Theta,U)$ and let the system and audit kernels
-ignore the added coordinate. This reproduces the observable law and
-preserves $\Theta^+\perp\widetilde Q\mid U$. Since
-$\widetilde Z=c_{\widetilde Q}(\widetilde f(U,\widetilde Q))$ is determined
-by $(\widetilde Q,U)$, both $H(\widetilde Z\mid\widetilde Q,\Theta^+)$ and
-$I(\widetilde Z;\widetilde E\mid\widetilde Q,\Theta^+)$ vanish. Observed
-canonical errors or gains from exposed support therefore cannot by
-themselves establish a positive representation residual or information
-gain. An independently justified rate, capacity, or structural restriction
-can exclude this construction.
+If the latent representation class permits $\Theta^+=(\Theta,U)$, the
+system and audit kernels can ignore the added coordinate, preserving the
+observable law and $\Theta^+\perp\widetilde Q\mid U$, while the canonical
+target $\widetilde Z=c_{\widetilde Q}(\widetilde f(U,\widetilde Q))$
+is determined by $(\widetilde Q,\Theta^+)$.
+Both $H(\widetilde Z\mid\widetilde Q,\Theta^+)$ and
+$I(\widetilde Z;\widetilde E\mid\widetilde Q,\Theta^+)$ then vanish, so
+observations alone cannot establish either as positive unless an
+independently justified restriction excludes this construction.
 
 Certification, correctness, and use are not implied by mutual information.
 An assurance transcript counts as side information only if exposed. For
@@ -486,7 +484,9 @@ derivation or enabling a binding or composition.
 
 For a discrete label $Y$ and a nonempty family $\mathcal V$ of
 measurable mass kernels $v(\cdot\mid X)$ under a common,
-predictor-independent law $P_{X,Y}$, conditional cross-entropy gives
+predictor-independent law $P_{X,Y}$, let
+$H_P(Y\mid X)=\mathbb E_P[-\log_2 P_{Y\mid X}(Y\mid X)]$.
+Conditional cross-entropy gives
 \begin{equation}
 L_{\mathcal V}^{P}(Y\mid X)
 :=\inf_{v\in\mathcal V}\mathbb E_P[-\log_2 v(Y\mid X)]
