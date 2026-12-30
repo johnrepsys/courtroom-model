@@ -382,10 +382,19 @@ For a finite target with admissible labels, exact sufficiency is
 equivalent to $h_{\mathrm{rep}}:=H(\widetilde Y\mid\widetilde Q,\Theta)=0$.
 Recoverability does not require verbatim storage.
 
-For $R\geq0$, let $D_{\mathsf T}(R)$ be the infimum of
-$\mathbb E[d_{\mathsf T}(\widetilde Q,\widetilde Y,g(\widetilde Q,\Xi))]$
-over measurable decoders $g$ and standard-Borel channels $P_{\Xi\mid U}$
-with $\Xi\perp\widetilde Q\mid U$ and $I(U;\Xi\mid\widetilde Q)\leq R$.
+For the fixed counterfactual law and $R\geq0$, define
+\[
+D_{\mathsf T}(R)
+:=
+\inf_{\substack{
+P_{\Xi\mid U},\,g\\
+\Xi\perp\widetilde Q\mid U\\
+I(U;\Xi\mid\widetilde Q)\leq R}}
+\mathbb E\bigl[d_{\mathsf T}(\widetilde Q,\widetilde Y,g(\widetilde Q,\Xi))\bigr].
+\]
+The infimum ranges over measurable channels with standard-Borel
+auxiliary output spaces and measurable decoders $g$ that use only
+$(\widetilde Q,\Xi)$ and return values in $\widehat{\mathcal Y}$.
 If $I(U;\Theta\mid\widetilde Q)\leq R$, every decoder of
 $(\widetilde Q,\Theta)$ has distortion at least $D_{\mathsf T}(R)$:
 the actual channel is feasible in this infimum. The channel may not
@@ -482,11 +491,11 @@ derivation or enabling a binding or composition.
 \subsubsection{Discrete singleton-label log-loss background}
 \label{subsubsec:discrete-v-background}
 
-For a discrete label $Y$ and a nonempty family $\mathcal V$ of
-measurable mass kernels $v(\cdot\mid X)$ under a common,
-predictor-independent law $P_{X,Y}$, let
+For a discrete label $Y$ under a fixed, predictor-independent law
+$P_{X,Y}$, the conditional Shannon entropy in bits is
 $H_P(Y\mid X)=\mathbb E_P[-\log_2 P_{Y\mid X}(Y\mid X)]$.
-Conditional cross-entropy gives
+For a nonempty family $\mathcal V$ of measurable mass kernels
+$v(\cdot\mid X)$ evaluated under that law, conditional cross-entropy gives
 \begin{equation}
 L_{\mathcal V}^{P}(Y\mid X)
 :=\inf_{v\in\mathcal V}\mathbb E_P[-\log_2 v(Y\mid X)]
